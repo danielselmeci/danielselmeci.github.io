@@ -466,12 +466,11 @@
         .g-series-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-md); }
         .g-series-head h2 { margin: 0; }
         .g-series-head p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
-        .g-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md) var(--space-sm); align-items: start; }
+        .g-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md) var(--space-sm); }
         .g-card { margin: 0; min-width: 0; }
-        .g-wide { grid-column: span 2; }
-        .g-open { display: block; width: 100%; padding: 0; border: 1px solid var(--border); background: var(--bg-secondary); cursor: zoom-in; overflow: hidden; }
-        .g-open img { display: block; width: 100%; height: auto; transition: transform var(--ease-slow); }
-        .g-open:hover img, .g-open:focus-visible img { transform: scale(1.02); }
+        .g-open { display: block; width: 100%; padding: 0; border: 1px solid var(--border); background: var(--bg-secondary); cursor: zoom-in; overflow: hidden; aspect-ratio: 4 / 5; }
+        .g-open img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform var(--ease-slow); }
+        .g-open:hover img, .g-open:focus-visible img { transform: scale(1.03); }
         .g-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
         .g-card figcaption { padding-top: 0.85rem; }
         .g-card h3 { font-size: 1.25rem; margin: 0 0 0.25rem; }
@@ -482,31 +481,42 @@
         .g-geo a:hover { border-bottom-color: var(--accent); }
         .g-note { margin-top: var(--space-lg); color: var(--text-muted); font-size: 0.85rem; text-align: center; }
         .g-note a { color: var(--text-secondary); }
-        dialog.g-box { width: min(96vw, 1400px); max-height: 96vh; padding: 0; border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-primary); }
-        dialog.g-box::backdrop { background: rgba(5, 7, 6, 0.9); }
-        .g-box-inner { display: grid; grid-template-columns: minmax(0, 1fr) 320px; max-height: 96vh; }
-        .g-box-img { display: flex; align-items: center; justify-content: center; background: #070908; min-height: 0; }
-        .g-box-img img { display: block; max-width: 100%; max-height: 96vh; width: auto; height: auto; object-fit: contain; }
-        .g-box-info { padding: var(--space-md); overflow-y: auto; border-left: 1px solid var(--border); }
-        .g-box-info h2 { font-size: 1.8rem; margin: 0 0 0.5rem; }
-        .g-box-info p { margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.95rem; }
-        .g-box-info dl { margin: 0; display: grid; gap: 0.7rem; }
+
+        /* Viewer: full screen, normal cursor (the site's custom cursor sits below the top layer) */
+        dialog.g-box { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(7, 9, 8, 0.97); color: var(--text-primary); overflow: hidden; }
+        dialog.g-box, dialog.g-box * { cursor: auto; }
+        dialog.g-box button, dialog.g-box a { cursor: pointer; }
+        dialog.g-box::backdrop { background: rgba(5, 7, 6, 0.95); }
+        .g-box-inner { display: grid; grid-template-columns: minmax(0, 1fr) 340px; width: 100%; height: 100%; }
+        .g-stage { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 3.5rem 4.5rem; touch-action: pan-y; }
+        .g-stage img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
+        .g-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); background: rgba(15, 18, 16, 0.7); color: var(--text-primary); font-size: 1.3rem; line-height: 1; display: flex; align-items: center; justify-content: center; }
+        .g-arrow:hover, .g-arrow:focus-visible { border-color: var(--accent); color: var(--accent); }
+        .g-prev { left: 1rem; }
+        .g-next { right: 1rem; }
+        .g-x { position: absolute; top: 1rem; right: 1rem; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: rgba(15, 18, 16, 0.8); color: var(--text-primary); font-size: 1.4rem; line-height: 1; display: flex; align-items: center; justify-content: center; }
+        .g-x:hover, .g-x:focus-visible { border-color: var(--accent); color: var(--accent); }
+        .g-count { position: absolute; left: 1.25rem; top: 1.2rem; font-size: 0.75rem; letter-spacing: 0.12em; color: var(--text-muted); }
+        .g-box-info { padding: 4.5rem var(--space-md) var(--space-md); overflow-y: auto; border-left: 1px solid var(--border); background: var(--bg-primary); }
+        .g-box-info h2 { font-size: 1.9rem; margin: 0 0 0.6rem; }
+        .g-box-info p { margin: 0 0 1.25rem; color: var(--text-secondary); font-size: 0.95rem; }
+        .g-box-info dl { margin: 0; display: grid; gap: 0.85rem; }
         .g-box-info dt { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
         .g-box-info dd { margin: 0.15rem 0 0; font-size: 0.9rem; }
         .g-box-info dd a { color: var(--text-primary); }
-        .g-box-nav { display: flex; gap: 0.5rem; margin-top: var(--space-md); }
-        .g-btn { font: inherit; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; background: transparent; color: var(--text-secondary); border: 1px solid var(--border); padding: 0.5rem 0.9rem; cursor: pointer; }
-        .g-btn:hover, .g-btn:focus-visible { color: var(--accent); border-color: var(--accent); }
-        .g-close { margin-left: auto; }
         @media (max-width: 900px) {
             .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .g-box-inner { grid-template-columns: 1fr; overflow-y: auto; }
-            .g-box-img img { max-height: 70vh; }
-            .g-box-info { border-left: 0; border-top: 1px solid var(--border); }
+            dialog.g-box { overflow-y: auto; }
+            .g-box-inner { display: block; height: auto; min-height: 100%; }
+            .g-stage { height: 68vh; height: 68dvh; padding: 3.5rem 0.75rem 0.75rem; }
+            .g-arrow { top: auto; bottom: 1rem; transform: none; width: 42px; height: 42px; }
+            .g-prev { left: auto; right: 4rem; }
+            .g-next { right: 1rem; }
+            .g-stage img { box-shadow: none; }
+            .g-box-info { border-left: 0; border-top: 1px solid var(--border); padding: var(--space-md) 1rem var(--space-lg); }
         }
         @media (max-width: 560px) {
             .g-grid { grid-template-columns: 1fr; }
-            .g-wide { grid-column: auto; }
         }
     </style>
 </head>
@@ -546,7 +556,7 @@
                 <p>5 photographs · Cuba, United States, Germany</p>
             </div>
             <div class="g-grid">
-                <figure class="g-card g-tall" id="golden-capitolio-havana">
+                <figure class="g-card" id="golden-capitolio-havana">
                     <button class="g-open" type="button" data-index="0" aria-label="Open Golden Capitolio full size">
                         <img src="../images/photography/daniel-selmeci-golden-capitolio-havana-800.webp" alt="The golden dome of El Capitolio in Havana under a peach sunset sky, with the angel of the Gran Teatro in front" width="800" height="1201" loading="eager" decoding="async">
                     </button>
@@ -557,7 +567,7 @@
                         <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=23.1352&mlon=-82.3596#map=17/23.1352/-82.3596" target="_blank" rel="noopener">23.1352° N, 82.3596° W</a></p>
                     </figcaption>
                 </figure>
-                <figure class="g-card g-tall" id="telephone-tower-havana">
+                <figure class="g-card" id="telephone-tower-havana">
                     <button class="g-open" type="button" data-index="1" aria-label="Open The Telephone Tower full size">
                         <img src="../images/photography/daniel-selmeci-telephone-tower-havana-800.webp" alt="Ornate tower of the old telephone company building in Havana glowing warm above a weathered facade" width="800" height="1000" loading="eager" decoding="async">
                     </button>
@@ -565,10 +575,10 @@
                         <h3>The Telephone Tower</h3>
                         <p class="g-place">Edificio de Teléfonos · Havana, Cuba</p>
                         <p class="g-meta">April 2024 · Nikon D780 · Sigma 150–600mm · 360mm · f/5.6 · 1/500s · ISO 280</p>
-                        <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=23.1363&mlon=-82.3576#map=17/23.1363/-82.3576" target="_blank" rel="noopener">23.1363° N, 82.3576° W (approx.)</a></p>
+                        <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=23.1363&mlon=-82.3576#map=17/23.1363/-82.3576" target="_blank" rel="noopener">23.1363° N, 82.3576° W</a></p>
                     </figcaption>
                 </figure>
-                <figure class="g-card g-tall" id="hobart-at-dusk-san-francisco">
+                <figure class="g-card" id="hobart-at-dusk-san-francisco">
                     <button class="g-open" type="button" data-index="2" aria-label="Open Hobart at Dusk full size">
                         <img src="../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-800.webp" alt="The historic Hobart Building in San Francisco in warm dusk light between modern glass towers" width="800" height="1201" loading="lazy" decoding="async">
                     </button>
@@ -576,10 +586,10 @@
                         <h3>Hobart at Dusk</h3>
                         <p class="g-place">Hobart Building, Market Street · San Francisco, United States</p>
                         <p class="g-meta">September 2023 · Nikon D780 · Sigma 150–600mm · 150mm · f/5 · 1/250s · ISO 14400</p>
-                        <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=37.7891&mlon=-122.4016#map=17/37.7891/-122.4016" target="_blank" rel="noopener">37.7891° N, 122.4016° W (approx.)</a></p>
+                        <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=37.7891&mlon=-122.4016#map=17/37.7891/-122.4016" target="_blank" rel="noopener">37.7891° N, 122.4016° W</a></p>
                     </figcaption>
                 </figure>
-                <figure class="g-card g-tall" id="red-dome-san-francisco">
+                <figure class="g-card" id="red-dome-san-francisco">
                     <button class="g-open" type="button" data-index="3" aria-label="Open The Red Dome full size">
                         <img src="../images/photography/daniel-selmeci-red-dome-san-francisco-800.webp" alt="Beaux-Arts tower with a red dome between modern skyscrapers in San Francisco" width="800" height="1201" loading="lazy" decoding="async">
                     </button>
@@ -587,10 +597,10 @@
                         <h3>The Red Dome</h3>
                         <p class="g-place">Humboldt Bank Building, Market Street · San Francisco, United States</p>
                         <p class="g-meta">September 2023 · Nikon D780 · Sigma 150–600mm · 165mm · f/5 · 1/500s · ISO 3200</p>
-                        <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=37.7856&mlon=-122.4054#map=17/37.7856/-122.4054" target="_blank" rel="noopener">37.7856° N, 122.4054° W (approx.)</a></p>
+                        <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=37.7856&mlon=-122.4054#map=17/37.7856/-122.4054" target="_blank" rel="noopener">37.7856° N, 122.4054° W</a></p>
                     </figcaption>
                 </figure>
-                <figure class="g-card g-wide" id="gold-above-the-frost-berlin">
+                <figure class="g-card" id="gold-above-the-frost-berlin">
                     <button class="g-open" type="button" data-index="4" aria-label="Open Gold Above the Frost full size">
                         <img src="../images/photography/daniel-selmeci-gold-above-the-frost-berlin-900.webp" alt="Aerial view of the golden Victory Column in Berlin above the frost-covered trees of the Tiergarten on a foggy winter morning" width="900" height="506" loading="lazy" decoding="async">
                     </button>
@@ -608,7 +618,12 @@
 
     <dialog class="g-box" id="gBox" aria-labelledby="gTitle">
         <div class="g-box-inner">
-            <div class="g-box-img"><img id="gImg" src="" alt=""></div>
+            <div class="g-stage" id="gStage">
+                <span class="g-count" id="gCount"></span>
+                <img id="gImg" src="" alt="">
+                <button class="g-arrow g-prev" type="button" id="gPrev" aria-label="Previous photo">&#8592;</button>
+                <button class="g-arrow g-next" type="button" id="gNext" aria-label="Next photo">&#8594;</button>
+            </div>
             <div class="g-box-info">
                 <h2 id="gTitle"></h2>
                 <p id="gStory"></p>
@@ -618,13 +633,9 @@
                     <div><dt>Date</dt><dd id="gDate"></dd></div>
                     <div><dt>Camera &amp; settings</dt><dd id="gSet"></dd></div>
                 </dl>
-                <div class="g-box-nav">
-                    <button class="g-btn" type="button" id="gPrev" aria-label="Previous photo">← Prev</button>
-                    <button class="g-btn" type="button" id="gNext" aria-label="Next photo">Next →</button>
-                    <button class="g-btn g-close" type="button" id="gClose">Close</button>
-                </div>
             </div>
         </div>
+        <button class="g-x" type="button" id="gClose" aria-label="Close">&#215;</button>
     </dialog>
 
     <footer class="footer">
@@ -655,34 +666,53 @@
     <script src="../main.js?v=20261114a" defer></script>
     <script>
     (function () {
-        var photos = [{"title": "Golden Capitolio", "src": "../images/photography/daniel-selmeci-golden-capitolio-havana-large.webp", "alt": "The golden dome of El Capitolio in Havana under a peach sunset sky, with the angel of the Gran Teatro in front", "story": "The renovated gold dome catching the last warm light, with the bronze angel of the Gran Teatro rising in front of it.", "place": "El Capitolio · Havana, Cuba", "date": "April 2024", "settings": "Nikon D780 · Sigma 150–600mm · 150mm · f/5.6 · 1/500s · ISO 200", "coords": "23.1352° N, 82.3596° W", "map": "https://www.openstreetmap.org/?mlat=23.1352&mlon=-82.3596#map=17/23.1352/-82.3596", "slug": "golden-capitolio-havana", "w": 1332, "h": 2000}, {"title": "The Telephone Tower", "src": "../images/photography/daniel-selmeci-telephone-tower-havana-large.webp", "alt": "Ornate tower of the old telephone company building in Havana glowing warm above a weathered facade", "story": "The ornate crown of the 1927 telephone building glows above a weathered, peeling facade: Havana’s beauty and decay in one frame.", "place": "Edificio de Teléfonos · Havana, Cuba", "date": "April 2024", "settings": "Nikon D780 · Sigma 150–600mm · 360mm · f/5.6 · 1/500s · ISO 280", "coords": "23.1363° N, 82.3576° W (approx.)", "map": "https://www.openstreetmap.org/?mlat=23.1363&mlon=-82.3576#map=17/23.1363/-82.3576", "slug": "telephone-tower-havana", "w": 1600, "h": 2000}, {"title": "Hobart at Dusk", "src": "../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-large.webp", "alt": "The historic Hobart Building in San Francisco in warm dusk light between modern glass towers", "story": "A 1914 tower holding its ground between glass and steel on Market Street, lit warm against the cool blue of dusk.", "place": "Hobart Building, Market Street · San Francisco, United States", "date": "September 2023", "settings": "Nikon D780 · Sigma 150–600mm · 150mm · f/5 · 1/250s · ISO 14400", "coords": "37.7891° N, 122.4016° W (approx.)", "map": "https://www.openstreetmap.org/?mlat=37.7891&mlon=-122.4016#map=17/37.7891/-122.4016", "slug": "hobart-at-dusk-san-francisco", "w": 1332, "h": 2000}, {"title": "The Red Dome", "src": "../images/photography/daniel-selmeci-red-dome-san-francisco-large.webp", "alt": "Beaux-Arts tower with a red dome between modern skyscrapers in San Francisco", "story": "The red copper dome of the Humboldt Bank Building, framed by the skyscrapers that grew up around it.", "place": "Humboldt Bank Building, Market Street · San Francisco, United States", "date": "September 2023", "settings": "Nikon D780 · Sigma 150–600mm · 165mm · f/5 · 1/500s · ISO 3200", "coords": "37.7856° N, 122.4054° W (approx.)", "map": "https://www.openstreetmap.org/?mlat=37.7856&mlon=-122.4054#map=17/37.7856/-122.4054", "slug": "red-dome-san-francisco", "w": 1332, "h": 2000}, {"title": "Gold Above the Frost", "src": "../images/photography/daniel-selmeci-gold-above-the-frost-berlin-large.webp", "alt": "Aerial view of the golden Victory Column in Berlin above the frost-covered trees of the Tiergarten on a foggy winter morning", "story": "A frozen December morning from above: the gilded Victoria shines over the frost-white Tiergarten, with the avenue leading into the fog.", "place": "Victory Column, Tiergarten · Berlin, Germany", "date": "December 2022", "settings": "DJI Mavic 2 Pro (Hasselblad L1D-20c) · 28mm · f/4.5 · 1/120s · ISO 100 · −0.7 EV", "coords": "52.5145° N, 13.3501° E", "map": "https://www.openstreetmap.org/?mlat=52.5145&mlon=13.3501#map=17/52.5145/13.3501", "slug": "gold-above-the-frost-berlin", "w": 2000, "h": 1125}];
+        var photos = [{"title": "Golden Capitolio", "src": "../images/photography/daniel-selmeci-golden-capitolio-havana-large.webp", "alt": "The golden dome of El Capitolio in Havana under a peach sunset sky, with the angel of the Gran Teatro in front", "story": "The renovated gold dome catching the last warm light, with the bronze angel of the Gran Teatro rising in front of it.", "place": "El Capitolio · Havana, Cuba", "date": "April 2024", "settings": "Nikon D780 · Sigma 150–600mm · 150mm · f/5.6 · 1/500s · ISO 200", "coords": "23.1352° N, 82.3596° W", "map": "https://www.openstreetmap.org/?mlat=23.1352&mlon=-82.3596#map=17/23.1352/-82.3596", "slug": "golden-capitolio-havana", "thumb": "../images/photography/daniel-selmeci-golden-capitolio-havana-800.webp"}, {"title": "The Telephone Tower", "src": "../images/photography/daniel-selmeci-telephone-tower-havana-large.webp", "alt": "Ornate tower of the old telephone company building in Havana glowing warm above a weathered facade", "story": "The ornate crown of the 1927 telephone building glows above a weathered, peeling facade: Havana’s beauty and decay in one frame.", "place": "Edificio de Teléfonos · Havana, Cuba", "date": "April 2024", "settings": "Nikon D780 · Sigma 150–600mm · 360mm · f/5.6 · 1/500s · ISO 280", "coords": "23.1363° N, 82.3576° W", "map": "https://www.openstreetmap.org/?mlat=23.1363&mlon=-82.3576#map=17/23.1363/-82.3576", "slug": "telephone-tower-havana", "thumb": "../images/photography/daniel-selmeci-telephone-tower-havana-800.webp"}, {"title": "Hobart at Dusk", "src": "../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-large.webp", "alt": "The historic Hobart Building in San Francisco in warm dusk light between modern glass towers", "story": "A 1914 tower holding its ground between glass and steel on Market Street, lit warm against the cool blue of dusk.", "place": "Hobart Building, Market Street · San Francisco, United States", "date": "September 2023", "settings": "Nikon D780 · Sigma 150–600mm · 150mm · f/5 · 1/250s · ISO 14400", "coords": "37.7891° N, 122.4016° W", "map": "https://www.openstreetmap.org/?mlat=37.7891&mlon=-122.4016#map=17/37.7891/-122.4016", "slug": "hobart-at-dusk-san-francisco", "thumb": "../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-800.webp"}, {"title": "The Red Dome", "src": "../images/photography/daniel-selmeci-red-dome-san-francisco-large.webp", "alt": "Beaux-Arts tower with a red dome between modern skyscrapers in San Francisco", "story": "The red copper dome of the Humboldt Bank Building, framed by the skyscrapers that grew up around it.", "place": "Humboldt Bank Building, Market Street · San Francisco, United States", "date": "September 2023", "settings": "Nikon D780 · Sigma 150–600mm · 165mm · f/5 · 1/500s · ISO 3200", "coords": "37.7856° N, 122.4054° W", "map": "https://www.openstreetmap.org/?mlat=37.7856&mlon=-122.4054#map=17/37.7856/-122.4054", "slug": "red-dome-san-francisco", "thumb": "../images/photography/daniel-selmeci-red-dome-san-francisco-800.webp"}, {"title": "Gold Above the Frost", "src": "../images/photography/daniel-selmeci-gold-above-the-frost-berlin-large.webp", "alt": "Aerial view of the golden Victory Column in Berlin above the frost-covered trees of the Tiergarten on a foggy winter morning", "story": "A frozen December morning from above: the gilded Victoria shines over the frost-white Tiergarten, with the avenue leading into the fog.", "place": "Victory Column, Tiergarten · Berlin, Germany", "date": "December 2022", "settings": "DJI Mavic 2 Pro (Hasselblad L1D-20c) · 28mm · f/4.5 · 1/120s · ISO 100 · −0.7 EV", "coords": "52.5145° N, 13.3501° E", "map": "https://www.openstreetmap.org/?mlat=52.5145&mlon=13.3501#map=17/52.5145/13.3501", "slug": "gold-above-the-frost-berlin", "thumb": "../images/photography/daniel-selmeci-gold-above-the-frost-berlin-900.webp"}];
         var box = document.getElementById('gBox'), i = 0;
         if (!box || typeof box.showModal !== 'function') return;
         function $(id) { return document.getElementById(id); }
+        var root = document.documentElement, lastFocus = null, tx = null;
         function show(n) {
             i = (n + photos.length) % photos.length;
             var p = photos[i], img = $('gImg');
-            img.src = p.src; img.alt = p.alt; img.width = p.w; img.height = p.h;
+            img.removeAttribute('width'); img.removeAttribute('height');
+            img.src = p.thumb; img.alt = p.alt;
+            var full = new Image(); full.onload = function () { if (photos[i] === p) img.src = p.src; }; full.src = p.src;
+            [i - 1, i + 1].forEach(function (k) { var q = photos[(k + photos.length) % photos.length]; (new Image()).src = q.src; });
+            $('gCount').textContent = (i + 1) + ' / ' + photos.length;
             $('gTitle').textContent = p.title; $('gStory').textContent = p.story;
             $('gPlace').textContent = p.place; $('gDate').textContent = p.date; $('gSet').textContent = p.settings;
             var m = $('gMap'); m.href = p.map; m.textContent = p.coords + ' · open map';
             try { history.replaceState(null, '', '#' + p.slug); } catch (e) {}
         }
+        function open(n) {
+            lastFocus = document.activeElement; show(n);
+            root.style.overflow = 'hidden'; document.body.classList.remove('cursor-hover');
+            box.showModal(); $('gClose').focus();
+        }
         document.querySelectorAll('.g-open').forEach(function (b) {
-            b.addEventListener('click', function () { show(+b.dataset.index); box.showModal(); });
+            b.addEventListener('click', function () { open(+b.dataset.index); });
         });
         $('gPrev').addEventListener('click', function () { show(i - 1); });
         $('gNext').addEventListener('click', function () { show(i + 1); });
         $('gClose').addEventListener('click', function () { box.close(); });
-        box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
-        box.addEventListener('close', function () { try { history.replaceState(null, '', location.pathname); } catch (e) {} });
+        $('gStage').addEventListener('click', function (e) { if (e.target.id === 'gStage') box.close(); });
+        $('gStage').addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+        $('gStage').addEventListener('touchend', function (e) {
+            if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
+            if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+        });
+        box.addEventListener('close', function () {
+            root.style.overflow = '';
+            try { history.replaceState(null, '', location.pathname); } catch (e) {}
+            if (lastFocus && lastFocus.focus) lastFocus.focus();
+        });
         document.addEventListener('keydown', function (e) {
             if (!box.open) return;
             if (e.key === 'ArrowRight') show(i + 1);
             if (e.key === 'ArrowLeft') show(i - 1);
         });
         var h = location.hash.slice(1);
-        photos.forEach(function (p, n) { if (p.slug === h) { show(n); box.showModal(); } });
+        photos.forEach(function (p, n) { if (p.slug === h) open(n); });
     })();
     </script>
 </body>
