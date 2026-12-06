@@ -38,6 +38,7 @@
         "@id": "https://danielselmeci.com/#person",
         "name": "Daniel Selmeci",
         "alternateName": "Selmeci Dániel",
+        "knowsLanguage": ["en", "de", "hu"],
         "url": "https://danielselmeci.com/",
         "image": {
           "@type": "ImageObject",
@@ -161,14 +162,19 @@
                 <div class="bio-card">
                     <div class="bio-card-head"><h3>Short · about 100 words</h3><button class="copy-btn" type="button" data-copy="bio-2">Copy</button></div>
                     <div id="bio-2">
-                        <p>Daniel Selmeci is a tech entrepreneur and photographer born in Miskolc, Hungary, and based in the United States. He founded Polymath Sphere LLC, an Arkansas software and design studio, and created Go: TravelApp, an iOS journey planner, and TripLog Mini, a one-photo-a-night travel journal.</p>
+                        <p>Daniel Selmeci is a tech entrepreneur and photographer born in Miskolc, Hungary, and based in the United States. He founded Polymath Sphere LLC, an Arkansas software and design studio, and created Go: TravelApp, an iOS journey planner, and TripLog Mini, a one-photo-a-night travel journal. He previously worked as a flight attendant.</p>
                         <p>As a photographer he works across wildlife, landscape and architecture with a Nikon D780 and a DJI Mavic 2 Pro drone. He was a four-time finalist in the 2024 Shoot The Frame monthly photography awards, appears in the printed anthology The 2024–2025 Monthly Awards, and has had work selected for 20 group exhibitions in 16 cities since 2022.</p>
                     </div>
                 </div>
 
                 <div class="bio-card" lang="hu">
                     <div class="bio-card-head"><h3>Magyarul · rövid</h3><button class="copy-btn" type="button" data-copy="bio-3">Másolás</button></div>
-                    <p id="bio-3">Selmeci Dániel miskolci születésű, az Egyesült Államokban élő technológiai vállalkozó és fotós. Ő alapította a Polymath Sphere LLC-t, amely a Go: TravelApp és a TripLog Mini iOS-alkalmazásokat fejleszti. Fotóival 2024-ben négyszer jutott be a Shoot The Frame havi fotópályázat döntőjébe, és 2022 óta 16 város 20 csoportos kiállításán szerepeltek a képei.</p>
+                    <p id="bio-3">Selmeci Dániel miskolci születésű, az Egyesült Államokban élő technológiai vállalkozó és fotós. Ő alapította a Polymath Sphere LLC-t, amely a Go: TravelApp és a TripLog Mini iOS-alkalmazásokat fejleszti. Korábban légiutas-kísérőként dolgozott. Fotóival 2024-ben négyszer jutott be a Shoot The Frame havi fotópályázat döntőjébe, és 2022 óta 16 város 20 csoportos kiállításán szerepeltek a képei.</p>
+                </div>
+
+                <div class="bio-card" lang="de">
+                    <div class="bio-card-head"><h3>Deutsch · kurz</h3><button class="copy-btn" type="button" data-copy="bio-4">Kopieren</button></div>
+                    <p id="bio-4">Daniel Selmeci ist ein in Miskolc (Ungarn) geborener, in den USA lebender Technologieunternehmer und Fotograf. Er gründete die Polymath Sphere LLC, ein Software- und Designstudio, das die iOS-Reise-Apps Go: TravelApp und TripLog Mini entwickelt. Zuvor arbeitete er als Flugbegleiter. Als Fotograf war er 2024 viermal Finalist beim monatlichen Fotowettbewerb Shoot The Frame, und seit 2022 wurden seine Bilder in 20 Gruppenausstellungen in 16 Städten gezeigt.</p>
                 </div>
             </div>
 
@@ -181,6 +187,7 @@
                     <li><span class="fact-label">Company</span><span class="fact-value"><a href="https://polymathsphere.com" target="_blank" rel="noopener">Polymath Sphere LLC</a> (founded in Rogers, Arkansas)</span></li>
                     <li><span class="fact-label">Apps</span><span class="fact-value"><a href="https://apps.apple.com/us/app/go-travelapp/id6747101413" target="_blank" rel="noopener">Go: TravelApp</a> · <a href="https://apps.apple.com/no/app/triplog-mini-travel-journal/id6834604078" target="_blank" rel="noopener">TripLog Mini</a> (iOS)</span></li>
                     <li><span class="fact-label">Photography</span><span class="fact-value">4× Shoot The Frame finalist (2024) · 20 group exhibitions in 16 cities (2022–2027)</span></li>
+                    <li><span class="fact-label">Previously</span><span class="fact-value">Flight attendant</span></li>
                     <li><span class="fact-label">Education</span><span class="fact-value">Southern New Hampshire University</span></li>
                     <li><span class="fact-label">Languages</span><span class="fact-value">English, German, Hungarian</span></li>
                 </ul>
@@ -190,7 +197,7 @@
                 <h2>Story angles</h2>
                 <ul class="angle-list">
                     <li><strong>From Miskolc to Arkansas</strong><span>A Hungarian-born founder building software in Northwest Arkansas’s startup scene.</span></li>
-                    <li><strong>A photographer who builds travel apps</strong><span>Why years of shooting on the road turned into a journey planner and a one-photo-a-night travel journal.</span></li>
+                    <li><strong>A photographer who builds travel apps</strong><span>A photographer who also worked as a flight attendant, now building a journey planner and a one-photo-a-night travel journal.</span></li>
                     <li><strong>Ground and air</strong><span>Wildlife and landscapes shot with both a DSLR and a drone, and what each one sees that the other can’t.</span></li>
                     <li><strong>The solo studio</strong><span>Running an independent app studio without outside investment: design, code and photography under one roof.</span></li>
                 </ul>
@@ -266,7 +273,8 @@
                 if (!el || !navigator.clipboard) return;
                 var label = btn.textContent;
                 navigator.clipboard.writeText(el.innerText.trim()).then(function () {
-                    btn.textContent = btn.closest('[lang="hu"]') ? 'Másolva' : 'Copied';
+                    var lang = (btn.closest('[lang]') || {}).lang;
+                    btn.textContent = lang === 'hu' ? 'Másolva' : lang === 'de' ? 'Kopiert' : 'Copied';
                     setTimeout(function () { btn.textContent = label; }, 1600);
                 }).catch(function () {});
             });
