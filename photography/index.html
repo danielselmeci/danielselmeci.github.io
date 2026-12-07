@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Photography by Daniel Selmeci: architecture and city views from Havana, San Francisco and Berlin, with location and camera details for every frame.">
+    <meta name="description" content="Photography by Daniel Selmeci: the Golden series (Havana, San Francisco, Berlin) and the Blue series (Blautopf, San Francisco), with location and camera details for every frame.">
     <meta name="author" content="Daniel Selmeci">
     <meta name="theme-color" content="#0f1210">
 
     <meta property="og:title" content="Photography — Daniel Selmeci">
-    <meta property="og:description" content="Golden series: Havana, San Francisco and Berlin, photographed by Daniel Selmeci.">
+    <meta property="og:description" content="Golden and Blue series: Havana, San Francisco, Berlin and the Blautopf, photographed by Daniel Selmeci.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://danielselmeci.com/photography/">
     <meta property="og:image" content="https://danielselmeci.com/images/photography/daniel-selmeci-gold-above-the-frost-berlin-large.webp">
@@ -45,27 +45,47 @@
         "name": "Daniel Selmeci",
         "url": "https://danielselmeci.com/"
       },
-      "mainEntity": {
-        "@type": "ImageGallery",
-        "name": "Golden series",
-        "hasPart": [
-          {
-            "@id": "https://danielselmeci.com/photography/#golden-capitolio-havana"
-          },
-          {
-            "@id": "https://danielselmeci.com/photography/#telephone-tower-havana"
-          },
-          {
-            "@id": "https://danielselmeci.com/photography/#hobart-at-dusk-san-francisco"
-          },
-          {
-            "@id": "https://danielselmeci.com/photography/#red-dome-san-francisco"
-          },
-          {
-            "@id": "https://danielselmeci.com/photography/#gold-above-the-frost-berlin"
-          }
-        ]
-      }
+      "mainEntity": [
+        {
+          "@type": "ImageGallery",
+          "name": "Golden series",
+          "hasPart": [
+            {
+              "@id": "https://danielselmeci.com/photography/#golden-capitolio-havana"
+            },
+            {
+              "@id": "https://danielselmeci.com/photography/#telephone-tower-havana"
+            },
+            {
+              "@id": "https://danielselmeci.com/photography/#hobart-at-dusk-san-francisco"
+            },
+            {
+              "@id": "https://danielselmeci.com/photography/#red-dome-san-francisco"
+            },
+            {
+              "@id": "https://danielselmeci.com/photography/#gold-above-the-frost-berlin"
+            }
+          ]
+        },
+        {
+          "@type": "ImageGallery",
+          "name": "Blue series",
+          "hasPart": [
+            {
+              "@id": "https://danielselmeci.com/photography/#the-blue-spring-blaubeuren"
+            },
+            {
+              "@id": "https://danielselmeci.com/photography/#red-in-the-blue-blaubeuren"
+            },
+            {
+              "@id": "https://danielselmeci.com/photography/#yew-over-blue-water-blaubeuren"
+            },
+            {
+              "@id": "https://danielselmeci.com/photography/#blue-hour-salesforce-tower-san-francisco"
+            }
+          ]
+        }
+      ]
     },
     {
       "@type": "Person",
@@ -457,13 +477,319 @@
           }
         ]
       }
+    },
+    {
+      "@type": "Photograph",
+      "@id": "https://danielselmeci.com/photography/#the-blue-spring-blaubeuren",
+      "name": "The Blue Spring",
+      "description": "Straight down onto the Blautopf: the karst spring glows turquoise in the middle of the forest, with the old mill roofs at its outflow.",
+      "creator": {
+        "@id": "https://danielselmeci.com/#person"
+      },
+      "author": {
+        "@id": "https://danielselmeci.com/#person"
+      },
+      "copyrightHolder": {
+        "@id": "https://danielselmeci.com/#person"
+      },
+      "copyrightNotice": "© Daniel Selmeci. All rights reserved.",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Blautopf, Blaubeuren, Germany",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Blaubeuren",
+          "addressCountry": "Germany"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 48.4173,
+          "longitude": 9.7848
+        }
+      },
+      "image": {
+        "@type": "ImageObject",
+        "contentUrl": "https://danielselmeci.com/images/photography/daniel-selmeci-the-blue-spring-blaubeuren-large.webp",
+        "thumbnailUrl": "https://danielselmeci.com/images/photography/daniel-selmeci-the-blue-spring-blaubeuren-900.webp",
+        "width": 1500,
+        "height": 844,
+        "caption": "Aerial view of the Blautopf spring in Blaubeuren, a deep turquoise pool surrounded by dense green forest and red-roofed mill buildings",
+        "creditText": "Daniel Selmeci",
+        "creator": {
+          "@id": "https://danielselmeci.com/#person"
+        },
+        "copyrightNotice": "© Daniel Selmeci. All rights reserved.",
+        "acquireLicensePage": "https://danielselmeci.com/#contact",
+        "exifData": [
+          {
+            "@type": "PropertyValue",
+            "name": "Camera",
+            "value": "DJI Mavic 2 Pro (Hasselblad L1D-20c)"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Focal length",
+            "value": "10.26mm (28mm equiv.)"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Aperture",
+            "value": "f/4"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Shutter speed",
+            "value": "1/100s"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "ISO",
+            "value": "100"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Photograph",
+      "@id": "https://danielselmeci.com/photography/#red-in-the-blue-blaubeuren",
+      "name": "Red in the Blue",
+      "description": "One red yew berry against the turquoise of the spring, the only warm colour in the frame.",
+      "creator": {
+        "@id": "https://danielselmeci.com/#person"
+      },
+      "author": {
+        "@id": "https://danielselmeci.com/#person"
+      },
+      "copyrightHolder": {
+        "@id": "https://danielselmeci.com/#person"
+      },
+      "copyrightNotice": "© Daniel Selmeci. All rights reserved.",
+      "dateCreated": "2022-08",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Blautopf, Blaubeuren, Germany",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Blaubeuren",
+          "addressCountry": "Germany"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 48.4173,
+          "longitude": 9.7848
+        }
+      },
+      "image": {
+        "@type": "ImageObject",
+        "contentUrl": "https://danielselmeci.com/images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-large.webp",
+        "thumbnailUrl": "https://danielselmeci.com/images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-900.webp",
+        "width": 2000,
+        "height": 1332,
+        "caption": "A single red yew berry hanging from a branch, with the turquoise water of the Blautopf behind it",
+        "creditText": "Daniel Selmeci",
+        "creator": {
+          "@id": "https://danielselmeci.com/#person"
+        },
+        "copyrightNotice": "© Daniel Selmeci. All rights reserved.",
+        "acquireLicensePage": "https://danielselmeci.com/#contact",
+        "exifData": [
+          {
+            "@type": "PropertyValue",
+            "name": "Camera",
+            "value": "Nikon D780"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Lens",
+            "value": "Sigma 150–600mm"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Focal length",
+            "value": "600mm"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Aperture",
+            "value": "f/6.3"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Shutter speed",
+            "value": "1/250s"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "ISO",
+            "value": "2200"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Photograph",
+      "@id": "https://danielselmeci.com/photography/#yew-over-blue-water-blaubeuren",
+      "name": "Yew over Blue Water",
+      "description": "Yew branches leaning out over the spring, with the water turned into a soft field of cyan.",
+      "creator": {
+        "@id": "https://danielselmeci.com/#person"
+      },
+      "author": {
+        "@id": "https://danielselmeci.com/#person"
+      },
+      "copyrightHolder": {
+        "@id": "https://danielselmeci.com/#person"
+      },
+      "copyrightNotice": "© Daniel Selmeci. All rights reserved.",
+      "dateCreated": "2022-08",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Blautopf, Blaubeuren, Germany",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Blaubeuren",
+          "addressCountry": "Germany"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 48.4173,
+          "longitude": 9.7848
+        }
+      },
+      "image": {
+        "@type": "ImageObject",
+        "contentUrl": "https://danielselmeci.com/images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-large.webp",
+        "thumbnailUrl": "https://danielselmeci.com/images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-900.webp",
+        "width": 2000,
+        "height": 1332,
+        "caption": "Yew branches reaching over the deep cyan water of the Blautopf, which fades into soft blur",
+        "creditText": "Daniel Selmeci",
+        "creator": {
+          "@id": "https://danielselmeci.com/#person"
+        },
+        "copyrightNotice": "© Daniel Selmeci. All rights reserved.",
+        "acquireLicensePage": "https://danielselmeci.com/#contact",
+        "exifData": [
+          {
+            "@type": "PropertyValue",
+            "name": "Camera",
+            "value": "Nikon D780"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Lens",
+            "value": "Sigma 150–600mm"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Focal length",
+            "value": "290mm"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Aperture",
+            "value": "f/5.6"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Shutter speed",
+            "value": "1/250s"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "ISO",
+            "value": "1000"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Photograph",
+      "@id": "https://danielselmeci.com/photography/#blue-hour-salesforce-tower-san-francisco",
+      "name": "Blue Hour, Salesforce Tower",
+      "description": "Salesforce Tower at blue hour: the blue-lit floors match the sky, while a few warm office windows are still on.",
+      "creator": {
+        "@id": "https://danielselmeci.com/#person"
+      },
+      "author": {
+        "@id": "https://danielselmeci.com/#person"
+      },
+      "copyrightHolder": {
+        "@id": "https://danielselmeci.com/#person"
+      },
+      "copyrightNotice": "© Daniel Selmeci. All rights reserved.",
+      "dateCreated": "2023-09",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Salesforce Tower, Mission Street, San Francisco, United States",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "San Francisco",
+          "addressCountry": "United States"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 37.7897,
+          "longitude": -122.3972
+        }
+      },
+      "image": {
+        "@type": "ImageObject",
+        "contentUrl": "https://danielselmeci.com/images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-large.webp",
+        "thumbnailUrl": "https://danielselmeci.com/images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-800.webp",
+        "width": 1332,
+        "height": 2000,
+        "caption": "Salesforce Tower in San Francisco at blue hour, with blue-lit floors and warm office windows, next to a dark neighbouring tower",
+        "creditText": "Daniel Selmeci",
+        "creator": {
+          "@id": "https://danielselmeci.com/#person"
+        },
+        "copyrightNotice": "© Daniel Selmeci. All rights reserved.",
+        "acquireLicensePage": "https://danielselmeci.com/#contact",
+        "exifData": [
+          {
+            "@type": "PropertyValue",
+            "name": "Camera",
+            "value": "Nikon D780"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Lens",
+            "value": "Sigma 150–600mm"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Focal length",
+            "value": "150mm"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Aperture",
+            "value": "f/5"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Shutter speed",
+            "value": "1/200s"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "ISO",
+            "value": "25600"
+          }
+        ]
+      }
     }
   ]
 }
     </script>
 
     <style>
-        .g-series-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-md); }
+        .g-blurb { margin: 0 0 var(--space-md); color: var(--text-secondary); max-width: 42rem; }
+        .g-jump { margin-top: var(--space-sm); font-size: 0.9rem; }
+        .g-jump a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+        .g-end { padding-top: 0; }
+        .g-series-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: 0.5rem; }
         .g-series-head h2 { margin: 0; }
         .g-series-head p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
         .g-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md) var(--space-sm); }
@@ -544,17 +870,19 @@
     <section class="about-hero">
         <div class="container-narrow">
             <span class="page-label">Photography</span>
-            <h1 class="page-title">Golden series</h1>
-            <p class="page-subtitle">Old towers, gold and warm light, from Havana and San Francisco to a frozen Berlin. Every frame lists where it was taken and how.</p>
+            <h1 class="page-title">Gold and Blue</h1>
+            <p class="page-subtitle">Two series: warm light on old towers, and the cool blues of water and dusk. Every frame lists where it was taken and how.</p>
+            <p class="g-jump"><a href="#golden-series">Golden series</a> · <a href="#blue-series">Blue series</a></p>
         </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="golden-series">
         <div class="container">
             <div class="g-series-head">
                 <h2>Cities in gold</h2>
-                <p>5 photographs · Cuba, United States, Germany</p>
+                <p>Golden series · 5 photographs · Cuba, United States, Germany</p>
             </div>
+            <p class="g-blurb">Old towers, gold and warm light, from Havana and San Francisco to a frozen Berlin.</p>
             <div class="g-grid">
                 <figure class="g-card" id="golden-capitolio-havana">
                     <button class="g-open" type="button" data-index="0" aria-label="Open Golden Capitolio full size">
@@ -612,6 +940,65 @@
                     </figcaption>
                 </figure>
             </div>
+        </div>
+    </section>
+    <section class="section" id="blue-series">
+        <div class="container">
+            <div class="g-series-head">
+                <h2>Into the blue</h2>
+                <p>Blue series · 4 photographs · Germany, United States</p>
+            </div>
+            <p class="g-blurb">Turquoise water, cool shadows and blue hour, from the Blautopf spring to San Francisco.</p>
+            <div class="g-grid">
+                <figure class="g-card" id="the-blue-spring-blaubeuren">
+                    <button class="g-open" type="button" data-index="5" aria-label="Open The Blue Spring full size">
+                        <img src="../images/photography/daniel-selmeci-the-blue-spring-blaubeuren-900.webp" alt="Aerial view of the Blautopf spring in Blaubeuren, a deep turquoise pool surrounded by dense green forest and red-roofed mill buildings" width="900" height="506" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption>
+                        <h3>The Blue Spring</h3>
+                        <p class="g-place">Blautopf · Blaubeuren, Germany</p>
+                        <p class="g-meta">DJI Mavic 2 Pro (Hasselblad L1D-20c) · 10.26mm (28mm equiv.) · f/4 · 1/100s · ISO 100</p>
+                        <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=48.4173&mlon=9.7848#map=17/48.4173/9.7848" target="_blank" rel="noopener">48.4173° N, 9.7848° E</a></p>
+                    </figcaption>
+                </figure>
+                <figure class="g-card" id="red-in-the-blue-blaubeuren">
+                    <button class="g-open" type="button" data-index="6" aria-label="Open Red in the Blue full size">
+                        <img src="../images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-900.webp" alt="A single red yew berry hanging from a branch, with the turquoise water of the Blautopf behind it" width="900" height="600" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption>
+                        <h3>Red in the Blue</h3>
+                        <p class="g-place">Blautopf · Blaubeuren, Germany</p>
+                        <p class="g-meta">August 2022 · Nikon D780 · Sigma 150–600mm · 600mm · f/6.3 · 1/250s · ISO 2200</p>
+                        <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=48.4173&mlon=9.7848#map=17/48.4173/9.7848" target="_blank" rel="noopener">48.4173° N, 9.7848° E</a></p>
+                    </figcaption>
+                </figure>
+                <figure class="g-card" id="yew-over-blue-water-blaubeuren">
+                    <button class="g-open" type="button" data-index="7" aria-label="Open Yew over Blue Water full size">
+                        <img src="../images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-900.webp" alt="Yew branches reaching over the deep cyan water of the Blautopf, which fades into soft blur" width="900" height="600" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption>
+                        <h3>Yew over Blue Water</h3>
+                        <p class="g-place">Blautopf · Blaubeuren, Germany</p>
+                        <p class="g-meta">August 2022 · Nikon D780 · Sigma 150–600mm · 290mm · f/5.6 · 1/250s · ISO 1000</p>
+                        <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=48.4173&mlon=9.7848#map=17/48.4173/9.7848" target="_blank" rel="noopener">48.4173° N, 9.7848° E</a></p>
+                    </figcaption>
+                </figure>
+                <figure class="g-card" id="blue-hour-salesforce-tower-san-francisco">
+                    <button class="g-open" type="button" data-index="8" aria-label="Open Blue Hour, Salesforce Tower full size">
+                        <img src="../images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-800.webp" alt="Salesforce Tower in San Francisco at blue hour, with blue-lit floors and warm office windows, next to a dark neighbouring tower" width="800" height="1201" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption>
+                        <h3>Blue Hour, Salesforce Tower</h3>
+                        <p class="g-place">Salesforce Tower, Mission Street · San Francisco, United States</p>
+                        <p class="g-meta">September 2023 · Nikon D780 · Sigma 150–600mm · 150mm · f/5 · 1/200s · ISO 25600</p>
+                        <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=37.7897&mlon=-122.3972#map=17/37.7897/-122.3972" target="_blank" rel="noopener">37.7897° N, 122.3972° W</a></p>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+    <section class="section g-end">
+        <div class="container">
             <p class="g-note">All photographs © Daniel Selmeci. For prints, licensing or publication, <a href="../#contact">get in touch</a>. Award-selected work: <a href="../#photography">Shoot The Frame finalists</a>.</p>
         </div>
     </section>
@@ -666,7 +1053,7 @@
     <script src="../main.js?v=20261114a" defer></script>
     <script>
     (function () {
-        var photos = [{"title": "Golden Capitolio", "src": "../images/photography/daniel-selmeci-golden-capitolio-havana-large.webp", "alt": "The golden dome of El Capitolio in Havana under a peach sunset sky, with the angel of the Gran Teatro in front", "story": "The renovated gold dome catching the last warm light, with the bronze angel of the Gran Teatro rising in front of it.", "place": "El Capitolio · Havana, Cuba", "date": "April 2024", "settings": "Nikon D780 · Sigma 150–600mm · 150mm · f/5.6 · 1/500s · ISO 200", "coords": "23.1352° N, 82.3596° W", "map": "https://www.openstreetmap.org/?mlat=23.1352&mlon=-82.3596#map=17/23.1352/-82.3596", "slug": "golden-capitolio-havana", "thumb": "../images/photography/daniel-selmeci-golden-capitolio-havana-800.webp"}, {"title": "The Telephone Tower", "src": "../images/photography/daniel-selmeci-telephone-tower-havana-large.webp?v=2", "alt": "Ornate tower of the old telephone company building in Havana glowing warm above a weathered facade", "story": "The ornate crown of the 1927 telephone building glows above a weathered, peeling facade: Havana’s beauty and decay in one frame.", "place": "Edificio de Teléfonos · Havana, Cuba", "date": "April 2024", "settings": "Nikon D780 · Sigma 150–600mm · 360mm · f/5.6 · 1/500s · ISO 280", "coords": "23.1363° N, 82.3576° W", "map": "https://www.openstreetmap.org/?mlat=23.1363&mlon=-82.3576#map=17/23.1363/-82.3576", "slug": "telephone-tower-havana", "thumb": "../images/photography/daniel-selmeci-telephone-tower-havana-800.webp?v=2"}, {"title": "Hobart at Dusk", "src": "../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-large.webp", "alt": "The historic Hobart Building in San Francisco in warm dusk light between modern glass towers", "story": "A 1914 tower holding its ground between glass and steel on Market Street, lit warm against the cool blue of dusk.", "place": "Hobart Building, Market Street · San Francisco, United States", "date": "September 2023", "settings": "Nikon D780 · Sigma 150–600mm · 150mm · f/5 · 1/250s · ISO 14400", "coords": "37.7891° N, 122.4016° W", "map": "https://www.openstreetmap.org/?mlat=37.7891&mlon=-122.4016#map=17/37.7891/-122.4016", "slug": "hobart-at-dusk-san-francisco", "thumb": "../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-800.webp"}, {"title": "The Red Dome", "src": "../images/photography/daniel-selmeci-red-dome-san-francisco-large.webp", "alt": "Beaux-Arts tower with a red dome between modern skyscrapers in San Francisco", "story": "The red copper dome of the Humboldt Bank Building, framed by the skyscrapers that grew up around it.", "place": "Humboldt Bank Building, Market Street · San Francisco, United States", "date": "September 2023", "settings": "Nikon D780 · Sigma 150–600mm · 165mm · f/5 · 1/500s · ISO 3200", "coords": "37.7856° N, 122.4054° W", "map": "https://www.openstreetmap.org/?mlat=37.7856&mlon=-122.4054#map=17/37.7856/-122.4054", "slug": "red-dome-san-francisco", "thumb": "../images/photography/daniel-selmeci-red-dome-san-francisco-800.webp"}, {"title": "Gold Above the Frost", "src": "../images/photography/daniel-selmeci-gold-above-the-frost-berlin-large.webp", "alt": "Aerial view of the golden Victory Column in Berlin above the frost-covered trees of the Tiergarten on a foggy winter morning", "story": "A frozen December morning from above: the gilded Victoria shines over the frost-white Tiergarten, with the avenue leading into the fog.", "place": "Victory Column, Tiergarten · Berlin, Germany", "date": "December 2022", "settings": "DJI Mavic 2 Pro (Hasselblad L1D-20c) · 28mm · f/4.5 · 1/120s · ISO 100 · −0.7 EV", "coords": "52.5145° N, 13.3501° E", "map": "https://www.openstreetmap.org/?mlat=52.5145&mlon=13.3501#map=17/52.5145/13.3501", "slug": "gold-above-the-frost-berlin", "thumb": "../images/photography/daniel-selmeci-gold-above-the-frost-berlin-900.webp"}];
+        var photos = [{"title": "Golden Capitolio", "src": "../images/photography/daniel-selmeci-golden-capitolio-havana-large.webp", "alt": "The golden dome of El Capitolio in Havana under a peach sunset sky, with the angel of the Gran Teatro in front", "story": "The renovated gold dome catching the last warm light, with the bronze angel of the Gran Teatro rising in front of it.", "place": "El Capitolio · Havana, Cuba", "date": "April 2024", "settings": "Nikon D780 · Sigma 150–600mm · 150mm · f/5.6 · 1/500s · ISO 200", "coords": "23.1352° N, 82.3596° W", "map": "https://www.openstreetmap.org/?mlat=23.1352&mlon=-82.3596#map=17/23.1352/-82.3596", "slug": "golden-capitolio-havana", "thumb": "../images/photography/daniel-selmeci-golden-capitolio-havana-800.webp"}, {"title": "The Telephone Tower", "src": "../images/photography/daniel-selmeci-telephone-tower-havana-large.webp?v=2", "alt": "Ornate tower of the old telephone company building in Havana glowing warm above a weathered facade", "story": "The ornate crown of the 1927 telephone building glows above a weathered, peeling facade: Havana’s beauty and decay in one frame.", "place": "Edificio de Teléfonos · Havana, Cuba", "date": "April 2024", "settings": "Nikon D780 · Sigma 150–600mm · 360mm · f/5.6 · 1/500s · ISO 280", "coords": "23.1363° N, 82.3576° W", "map": "https://www.openstreetmap.org/?mlat=23.1363&mlon=-82.3576#map=17/23.1363/-82.3576", "slug": "telephone-tower-havana", "thumb": "../images/photography/daniel-selmeci-telephone-tower-havana-800.webp?v=2"}, {"title": "Hobart at Dusk", "src": "../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-large.webp", "alt": "The historic Hobart Building in San Francisco in warm dusk light between modern glass towers", "story": "A 1914 tower holding its ground between glass and steel on Market Street, lit warm against the cool blue of dusk.", "place": "Hobart Building, Market Street · San Francisco, United States", "date": "September 2023", "settings": "Nikon D780 · Sigma 150–600mm · 150mm · f/5 · 1/250s · ISO 14400", "coords": "37.7891° N, 122.4016° W", "map": "https://www.openstreetmap.org/?mlat=37.7891&mlon=-122.4016#map=17/37.7891/-122.4016", "slug": "hobart-at-dusk-san-francisco", "thumb": "../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-800.webp"}, {"title": "The Red Dome", "src": "../images/photography/daniel-selmeci-red-dome-san-francisco-large.webp", "alt": "Beaux-Arts tower with a red dome between modern skyscrapers in San Francisco", "story": "The red copper dome of the Humboldt Bank Building, framed by the skyscrapers that grew up around it.", "place": "Humboldt Bank Building, Market Street · San Francisco, United States", "date": "September 2023", "settings": "Nikon D780 · Sigma 150–600mm · 165mm · f/5 · 1/500s · ISO 3200", "coords": "37.7856° N, 122.4054° W", "map": "https://www.openstreetmap.org/?mlat=37.7856&mlon=-122.4054#map=17/37.7856/-122.4054", "slug": "red-dome-san-francisco", "thumb": "../images/photography/daniel-selmeci-red-dome-san-francisco-800.webp"}, {"title": "Gold Above the Frost", "src": "../images/photography/daniel-selmeci-gold-above-the-frost-berlin-large.webp", "alt": "Aerial view of the golden Victory Column in Berlin above the frost-covered trees of the Tiergarten on a foggy winter morning", "story": "A frozen December morning from above: the gilded Victoria shines over the frost-white Tiergarten, with the avenue leading into the fog.", "place": "Victory Column, Tiergarten · Berlin, Germany", "date": "December 2022", "settings": "DJI Mavic 2 Pro (Hasselblad L1D-20c) · 28mm · f/4.5 · 1/120s · ISO 100 · −0.7 EV", "coords": "52.5145° N, 13.3501° E", "map": "https://www.openstreetmap.org/?mlat=52.5145&mlon=13.3501#map=17/52.5145/13.3501", "slug": "gold-above-the-frost-berlin", "thumb": "../images/photography/daniel-selmeci-gold-above-the-frost-berlin-900.webp"}, {"title": "The Blue Spring", "src": "../images/photography/daniel-selmeci-the-blue-spring-blaubeuren-large.webp", "alt": "Aerial view of the Blautopf spring in Blaubeuren, a deep turquoise pool surrounded by dense green forest and red-roofed mill buildings", "story": "Straight down onto the Blautopf: the karst spring glows turquoise in the middle of the forest, with the old mill roofs at its outflow.", "place": "Blautopf · Blaubeuren, Germany", "date": "Not recorded", "settings": "DJI Mavic 2 Pro (Hasselblad L1D-20c) · 10.26mm (28mm equiv.) · f/4 · 1/100s · ISO 100", "coords": "48.4173° N, 9.7848° E", "map": "https://www.openstreetmap.org/?mlat=48.4173&mlon=9.7848#map=17/48.4173/9.7848", "slug": "the-blue-spring-blaubeuren", "thumb": "../images/photography/daniel-selmeci-the-blue-spring-blaubeuren-900.webp"}, {"title": "Red in the Blue", "src": "../images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-large.webp", "alt": "A single red yew berry hanging from a branch, with the turquoise water of the Blautopf behind it", "story": "One red yew berry against the turquoise of the spring, the only warm colour in the frame.", "place": "Blautopf · Blaubeuren, Germany", "date": "August 2022", "settings": "Nikon D780 · Sigma 150–600mm · 600mm · f/6.3 · 1/250s · ISO 2200", "coords": "48.4173° N, 9.7848° E", "map": "https://www.openstreetmap.org/?mlat=48.4173&mlon=9.7848#map=17/48.4173/9.7848", "slug": "red-in-the-blue-blaubeuren", "thumb": "../images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-900.webp"}, {"title": "Yew over Blue Water", "src": "../images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-large.webp", "alt": "Yew branches reaching over the deep cyan water of the Blautopf, which fades into soft blur", "story": "Yew branches leaning out over the spring, with the water turned into a soft field of cyan.", "place": "Blautopf · Blaubeuren, Germany", "date": "August 2022", "settings": "Nikon D780 · Sigma 150–600mm · 290mm · f/5.6 · 1/250s · ISO 1000", "coords": "48.4173° N, 9.7848° E", "map": "https://www.openstreetmap.org/?mlat=48.4173&mlon=9.7848#map=17/48.4173/9.7848", "slug": "yew-over-blue-water-blaubeuren", "thumb": "../images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-900.webp"}, {"title": "Blue Hour, Salesforce Tower", "src": "../images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-large.webp", "alt": "Salesforce Tower in San Francisco at blue hour, with blue-lit floors and warm office windows, next to a dark neighbouring tower", "story": "Salesforce Tower at blue hour: the blue-lit floors match the sky, while a few warm office windows are still on.", "place": "Salesforce Tower, Mission Street · San Francisco, United States", "date": "September 2023", "settings": "Nikon D780 · Sigma 150–600mm · 150mm · f/5 · 1/200s · ISO 25600", "coords": "37.7897° N, 122.3972° W", "map": "https://www.openstreetmap.org/?mlat=37.7897&mlon=-122.3972#map=17/37.7897/-122.3972", "slug": "blue-hour-salesforce-tower-san-francisco", "thumb": "../images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-800.webp"}];
         var box = document.getElementById('gBox'), i = 0;
         if (!box || typeof box.showModal !== 'function') return;
         function $(id) { return document.getElementById(id); }
