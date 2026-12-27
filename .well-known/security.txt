@@ -1,0 +1,4 @@
+Contact: mailto:info@danielselmeci.com
+Expires: 2027-12-26T00:00:00.000Z
+Preferred-Languages: en, de, hu
+Canonical: https://danielselmeci.com/.well-known/security.txt

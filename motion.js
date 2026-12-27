@@ -53,8 +53,20 @@
       .fromTo(hero, { "--dive": 0 }, { "--dive": 1, duration: 0.45 }, 0.55);
 
     /* the branch hangs in a light wind */
-    gsap.fromTo(front, { rotation: -0.45 }, { rotation: 0.55, duration: 4.5, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    gsap.fromTo(back, { rotation: 0.3 }, { rotation: -0.35, duration: 6, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    const sway = [gsap.fromTo(front, { rotation: -0.45 }, { rotation: 0.55, duration: 4.5, ease: "sine.inOut", yoyo: true, repeat: -1 }),
+      gsap.fromTo(back, { rotation: 0.3 }, { rotation: -0.35, duration: 6, ease: "sine.inOut", yoyo: true, repeat: -1 })];
+
+    /* anything that moves by itself can be stopped */
+    const stop = document.createElement("button");
+    stop.type = "button";
+    stop.className = "motion-toggle";
+    stop.textContent = "Stop background motion";
+    stop.addEventListener("click", () => {
+      const calm = root.classList.toggle("is-calm");
+      sway.forEach((t) => t.paused(calm));
+      stop.textContent = calm ? "Start background motion" : "Stop background motion";
+    });
+    $(".footer").append(stop);
 
     if (fine) {
       const layers = [[back, 10], [title, -12], [front, -34]].map(([el, d]) => [
@@ -70,7 +82,7 @@
   /* ----- Home: the statement lights up word by word ----- */
   const lead = $(".statement .lead");
   if (lead) {
-    gsap.fromTo(words(lead, false), { opacity: 0.16 }, {
+    gsap.fromTo(words(lead, false), { opacity: 0.5 }, {
       opacity: 1, stagger: 0.1, ease: "none",
       scrollTrigger: { trigger: lead, start: "top 78%", end: "bottom 45%", scrub: 0.4 },
     });
@@ -307,7 +319,7 @@
 
   /* ----- Links that jump within the page glide there ----- */
   document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href^="#"]');
+    const a = e.target.closest('a[href^="#"]:not(.skip)');
     const to = a && a.hash.length > 1 && document.getElementById(a.hash.slice(1));
     if (!to || e.metaKey || e.ctrlKey) return;
     e.preventDefault();

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3onyUbrQ7BDA9QljSYNcDxR3ACFiZoBZtfWZbHg2buk='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Press kit for Daniel Selmeci — approved bios, fast facts, high-resolution photos, story angles and media contact.">
     <meta name="author" content="Daniel Selmeci">
@@ -21,8 +23,8 @@
     <link rel="apple-touch-icon" href="../images/icon512x512.png">
     <link rel="preload" href="../fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");</script>
-    <link rel="stylesheet" href="../style.css?v=20261227e">
+    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); addEventListener("error", (e) => { if (e.target.tagName === "SCRIPT") document.documentElement.classList.remove("anim"); }, true);</script>
+    <link rel="stylesheet" href="../style.css?v=20261227f">
     <link rel="canonical" href="https://danielselmeci.com/press/">
 
     <script type="application/ld+json">
@@ -57,6 +59,7 @@
     </script>
 </head>
 <body>
+    <a class="skip" href="#main">Skip to content</a>
     <nav class="nav" aria-label="Main">
         <a href="../" class="nav-brand">
             <img src="../images/icon512x512.png" alt="" width="36" height="36">
@@ -76,7 +79,7 @@
         </ul>
     </nav>
 
-    <main>
+    <main id="main" tabindex="-1">
     <img class="room" src="../images/photography/daniel-selmeci-gold-above-the-frost-berlin-large.webp" alt="" width="2000" height="1125" draggable="false">
     <header class="press-top">
         <h1>Press kit</h1>
@@ -91,12 +94,12 @@
             </div>
             <div>
                 <div class="bio-card">
-                    <div class="bio-card-head"><h3>One line</h3><button class="copy-btn" type="button" data-copy="bio-1">Copy</button></div>
+                    <div class="bio-card-head"><h3>One line</h3><button class="copy-btn" type="button" data-copy="bio-1" aria-label="Copy the one-line bio">Copy</button></div>
                     <p id="bio-1">Daniel Selmeci is a Hungarian-born, US-based tech entrepreneur and photographer, and the founder of Polymath Sphere LLC, the studio behind the iOS travel apps Go: TravelApp and TripLog Mini.</p>
                 </div>
 
                 <div class="bio-card">
-                    <div class="bio-card-head"><h3>Short · about 100 words</h3><button class="copy-btn" type="button" data-copy="bio-2">Copy</button></div>
+                    <div class="bio-card-head"><h3>Short · about 100 words</h3><button class="copy-btn" type="button" data-copy="bio-2" aria-label="Copy the short bio">Copy</button></div>
                     <div id="bio-2">
                         <p>Daniel Selmeci is a tech entrepreneur and photographer born in Miskolc, Hungary, and based in the United States. He founded Polymath Sphere LLC, an Arkansas software and design studio, and created Go: TravelApp, an iOS journey planner, and TripLog Mini, a one-photo-a-night travel journal. He lived in Mannheim, Germany, from 2018 to 2026 and previously worked as a flight attendant.</p>
                         <p>As a photographer he works across wildlife, landscape and architecture with a Nikon D780 and a DJI Mavic 2 Pro drone. He was a four-time finalist in the 2024 Shoot The Frame monthly photography awards, appears in the printed anthology The 2024–2025 Monthly Awards, and has had work selected for 20 group exhibitions in 16 cities since 2022.</p>
@@ -104,13 +107,13 @@
                 </div>
 
                 <div class="bio-card" lang="hu">
-                    <div class="bio-card-head"><h3>Magyarul · rövid</h3><button class="copy-btn" type="button" data-copy="bio-3">Másolás</button></div>
-                    <p id="bio-3">Selmeci Dániel miskolci születésű, az Egyesült Államokban élő technológiai vállalkozó és fotós. Ő alapította a Polymath Sphere LLC-t, amely a Go: TravelApp és a TripLog Mini iOS-alkalmazásokat fejleszti. 2018 és 2026 között Mannheimben élt, és korábban légiutas-kísérőként dolgozott. Fotóival 2024-ben négyszer jutott be a Shoot The Frame havi fotópályázat döntőjébe, és 2022 óta 16 város 20 csoportos kiállításán szerepeltek a képei.</p>
+                    <div class="bio-card-head"><h3>Magyarul · rövid</h3><button class="copy-btn" type="button" data-copy="bio-3" aria-label="Másolás: magyar életrajz">Másolás</button></div>
+                    <p id="bio-3">Selmeci Dániel miskolci születésű, az Egyesült Államokban élő technológiai vállalkozó és fotós. Ő alapította a Polymath Sphere LLC-t, amely a Go: TravelApp és a TripLog Mini iOS-alkalmazásokat fejleszti. 2018 és 2026 között Mannheimben élt, és korábban légiutas-kísérőként dolgozott. Fotóival 2024-ben négyszer jutott be a Shoot The Frame havi fotópályázat döntőjébe, és 2022 óta 16 város 20 csoportos kiállítására választották be a képeit.</p>
                 </div>
 
                 <div class="bio-card" lang="de">
-                    <div class="bio-card-head"><h3>Deutsch · kurz</h3><button class="copy-btn" type="button" data-copy="bio-4">Kopieren</button></div>
-                    <p id="bio-4">Daniel Selmeci ist ein in Miskolc (Ungarn) geborener, in den USA lebender Technologieunternehmer und Fotograf. Er gründete die Polymath Sphere LLC, ein Software- und Designstudio, das die iOS-Reise-Apps Go: TravelApp und TripLog Mini entwickelt. Von 2018 bis 2026 lebte er in Mannheim und war früher als Flugbegleiter tätig. Als Fotograf war er 2024 viermal Finalist beim monatlichen Fotowettbewerb Shoot The Frame, und seit 2022 wurden seine Bilder in 20 Gruppenausstellungen in 16 Städten gezeigt.</p>
+                    <div class="bio-card-head"><h3>Deutsch · kurz</h3><button class="copy-btn" type="button" data-copy="bio-4" aria-label="Kopieren: deutsche Kurzbiografie">Kopieren</button></div>
+                    <p id="bio-4">Daniel Selmeci ist ein in Miskolc (Ungarn) geborener, in den USA lebender Technologieunternehmer und Fotograf. Er gründete die Polymath Sphere LLC, ein Software- und Designstudio, das die iOS-Reise-Apps Go: TravelApp und TripLog Mini entwickelt. Von 2018 bis 2026 lebte er in Mannheim und war früher als Flugbegleiter tätig. Als Fotograf war er 2024 viermal Finalist beim monatlichen Fotowettbewerb Shoot The Frame, und seit 2022 wurden seine Bilder für 20 Gruppenausstellungen in 16 Städten ausgewählt.</p>
                 </div>
             </div>
         </section>
@@ -126,7 +129,7 @@
                     <div><dt>Based</dt><dd>United States</dd></div>
                     <div><dt>Also lived</dt><dd>Mannheim, Germany (2018–2026)</dd></div>
                     <div><dt>Company</dt><dd><a href="https://polymathsphere.com" target="_blank" rel="noopener">Polymath Sphere LLC</a> (founded in Rogers, Arkansas)</dd></div>
-                    <div><dt>Apps</dt><dd><a href="https://apps.apple.com/us/app/go-travelapp/id6747101413" target="_blank" rel="noopener">Go: TravelApp</a> · <a href="https://apps.apple.com/no/app/triplog-mini-travel-journal/id6834604078" target="_blank" rel="noopener">TripLog Mini</a> (iOS)</dd></div>
+                    <div><dt>Apps</dt><dd><a href="https://apps.apple.com/us/app/go-travelapp/id6747101413" target="_blank" rel="noopener">Go: TravelApp</a> · <a href="https://apps.apple.com/us/app/triplog-mini-travel-journal/id6834604078" target="_blank" rel="noopener">TripLog Mini</a> (iOS)</dd></div>
                     <div><dt>Photography</dt><dd>4× Shoot The Frame finalist (2024) · 20 group exhibitions in 16 cities (2022–2027)</dd></div>
                     <div><dt>Aviation</dt><dd>Former flight attendant · Training for a pilot license</dd></div>
                     <div><dt>Education</dt><dd>Southern New Hampshire University</dd></div>
@@ -158,7 +161,7 @@
                 <div class="media-grid">
                     <a class="media-item" href="../images/daniel-selmeci-headshot.jpg" target="_blank" rel="noopener">
                         <img src="../images/daniel-selmeci-headshot-720.webp" alt="Daniel Selmeci, portrait" width="720" height="1082" loading="lazy" decoding="async">
-                        <div><h3>Portrait</h3><p>Credit: Daniel Selmeci · JPG, 1023×1537</p></div>
+                        <div><h3>Portrait</h3><p>Credit: Daniel Selmeci, CC BY-SA 4.0 · JPG, 1023×1537</p></div>
                     </a>
                     <a class="media-item" href="../images/daniel-selmeci-red-squirrel-700.webp" target="_blank" rel="noopener">
                         <img src="../images/daniel-selmeci-red-squirrel-700.webp" alt="Red Squirrel, wildlife photograph by Daniel Selmeci" width="700" height="874" loading="lazy" decoding="async">
@@ -207,25 +210,18 @@
             <a href="../press/">Press</a>
             <a href="../#contact">Contact</a>
         </div>
+        <nav class="links legal-links" aria-label="Legal">
+            <a href="../privacy/">Privacy</a>
+            <a href="../cookies/">Cookies</a>
+            <a href="../terms/">Terms</a>
+            <a href="../accessibility/">Accessibility</a>
+            <a href="../legal/">Legal notice</a>
+        </nav>
     </footer>
 
-    <script src="../main.js?v=20261227e" defer></script>
-    <script src="../vendor/gsap.min.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
-    <script src="../vendor/ScrollTrigger.min.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
-    <script src="../motion.js?v=20261227e" defer onerror="document.documentElement.classList.remove('anim')"></script>
-    <script>
-        document.querySelectorAll('.copy-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var el = document.getElementById(btn.dataset.copy);
-                if (!el || !navigator.clipboard) return;
-                var label = btn.textContent;
-                navigator.clipboard.writeText(el.innerText.trim()).then(function () {
-                    var lang = (btn.closest('[lang]') || {}).lang;
-                    btn.textContent = lang === 'hu' ? 'Másolva' : lang === 'de' ? 'Kopiert' : 'Copied';
-                    setTimeout(function () { btn.textContent = label; }, 1600);
-                }).catch(function () {});
-            });
-        });
-    </script>
+    <script src="../main.js?v=20261227f" defer></script>
+    <script src="../vendor/gsap.min.js" defer></script>
+    <script src="../vendor/ScrollTrigger.min.js" defer></script>
+    <script src="../motion.js?v=20261227f" defer></script>
 </body>
 </html>
