@@ -119,44 +119,147 @@
     });
   }
 
-  /* ----- Home: towers grow into the skyline ----- */
-  if ($(".skyline")) {
-    gsap.from(".skyline a", {
-      clipPath: "inset(100% 0% 0% 0%)", yPercent: 14, duration: 1.5, ease: "expo.out", stagger: 0.14,
-      scrollTrigger: { trigger: ".skyline", start: "top 80%" },
+  /* ----- Home: the globe flies to where each photograph was taken ----- */
+  const world = $(".world");
+  const canvas = world && $(".world-globe", world);
+  const stops = world ? $$(".stop", world) : [];
+  let globe = null;
+  try { globe = canvas && window.makeGlobe && window.makeGlobe(canvas, stops.map((s) => [+s.dataset.lon, +s.dataset.lat])); } catch (e) { console.warn(e); }
+  if (globe) {
+    root.classList.add("has-globe");
+    const g = globe.state, pins = $$(".pin", world), plane = $(".plane", world);
+    const at = stops.map((s) => ({ lon: +s.dataset.lon, lat: +s.dataset.lat }));
+    const START = 2.05, STAY = 0.75, FLY = 1.15;
+    const arrive = (i) => START + i * (STAY + FLY);
+    let tl;
+    const build = () => {
+      tl?.scrollTrigger.kill(); tl?.kill();
+      globe.size();
+      const W = canvas.clientWidth, H = canvas.clientHeight, wide = W >= 900;
+      const far = wide ? Math.min(W * 0.27, H * 0.4) : Math.min(W * 0.41, H * 0.24);
+      const near = wide ? Math.min(W * 0.46, H * 0.72) : Math.min(W * 0.95, H * 0.44);
+      const home = wide ? { x: W * 0.72, y: H * 0.5 } : { x: W * 0.5, y: H * 0.36 };
+      const spot = wide ? { x: W * 0.3, y: H * 0.42 } : { x: W * 0.5, y: H * 0.36 };
+      const air = wide ? { x: W * 0.5, y: H * 0.5 } : { x: W * 0.5, y: H * 0.45 };
+      /* the globe rises as a horizon, then draws back until the whole earth hangs there */
+      Object.assign(g, { lon: -95, lat: 8, go: 0, r: Math.max(W, H) * 0.9, x: W * 0.5, y: H * 0.72 + Math.max(W, H) * 0.9 });
+      gsap.set(".world-intro", { autoAlpha: 0, x: -40 });
+      gsap.set(stops, { autoAlpha: 0 });
+      gsap.set($$(".shot", world), { autoAlpha: 0 });
+      tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: { trigger: world, start: "top 85%", end: "bottom bottom", scrub: 0.8 },
+        onUpdate: () => { const t = tl.time(); stops.forEach((s, i) => s.classList.toggle("is-live", t > arrive(i) - 0.1 && t < arrive(i) + STAY + 0.05)); },
+      });
+      tl.to(g, { ...home, r: far, ease: "power2.inOut", duration: 0.85 }, 0)
+        .to(g, { lon: -20, lat: 26, duration: 1.55 }, 0)
+        .to(".world-intro", { autoAlpha: 1, x: 0, ease: "power2.out", duration: 0.2 }, 0.62)
+        .to(".world-intro", { autoAlpha: 0, x: -40, duration: 0.18 }, 1.52)
+        .to(g, { ...spot, r: near, lon: at[0].lon, lat: at[0].lat, ease: "power2.inOut", duration: 0.5 }, 1.55);
+      stops.forEach((s, i) => {
+        const t = arrive(i), shots = $$(".shot", s), last = i === stops.length - 1;
+        tl.fromTo(s, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 }, t - 0.14)
+          .fromTo($(".stop-name", s), { y: 60 }, { y: 0, ease: "power2.out", duration: 0.22 }, t - 0.14);
+        /* photographs unfold out of the pin */
+        shots.forEach((c, k) => {
+          tl.fromTo(c, { autoAlpha: 0, scale: 0.08, xPercent: wide ? -190 - k * 60 : 0, yPercent: wide ? 10 : -170, rotationY: wide ? -80 : 0, rotation: (k - 1) * 14 },
+            { autoAlpha: 1, scale: 1, xPercent: 0, yPercent: 0, rotationY: 0, rotation: 0, ease: "power3.out", duration: 0.34 }, t - 0.14 + k * 0.07);
+        });
+        tl.to(g, { r: near * 1.08, duration: STAY }, t);
+        if (last) return;
+        const off = t + STAY;
+        tl.to(shots, { autoAlpha: 0, yPercent: -40, scale: 0.9, stagger: 0.03, ease: "power1.in", duration: 0.16 }, off - 0.12)
+          .to(s, { autoAlpha: 0, duration: 0.14 }, off)
+          .to(g, { lon: at[i + 1].lon, lat: at[i + 1].lat, ease: "sine.inOut", duration: FLY }, off)
+          .to(g, { go: i + 1, ease: "sine.inOut", duration: FLY - 0.1 }, off + 0.05)
+          .to(g, { ...air, r: far * 1.12, ease: "sine.inOut", duration: FLY / 2 }, off)
+          .to(g, { ...spot, r: near, ease: "sine.inOut", duration: FLY / 2 }, off + FLY / 2);
+      });
+      tl.to({}, { duration: 0.12 });
+    };
+    build();
+    let w0 = innerWidth, h0 = innerHeight;
+    addEventListener("resize", () => {
+      /* phone address bars change the height a little; only rebuild for a real resize */
+      if (innerWidth === w0 && Math.abs(innerHeight - h0) < 140) return globe.size();
+      w0 = innerWidth; h0 = innerHeight; build(); ScrollTrigger.refresh();
     });
-    $$(".skyline img").forEach((img, i) => gsap.fromTo(img, { yPercent: -5 - i, scale: 1.16 }, {
-      yPercent: 5 + i * 0.5, ease: "none", scrollTrigger: { trigger: ".skyline", start: "top bottom", end: "bottom top", scrub: true },
-    }));
-    gsap.set(".skyline img", { transition: "none" });
+
+    let seen = false;
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(world);
+    gsap.ticker.add(() => {
+      if (!seen) return;
+      globe.draw();
+      const here = stops.findIndex((s) => s.classList.contains("is-live"));
+      pins.forEach((p, i) => {
+        const q = globe.project(i);
+        p.style.transform = `translate(${q.x}px, ${q.y}px)`;
+        p.firstChild.style.opacity = here < 0 || here === i ? 1 : 0;
+        p.style.opacity = Math.max(0, Math.min(1, q.z * 5)) * (g.go >= i - 0.02 || g.go === 0 ? 1 : 0.4);
+      });
+      const h = globe.head(), up = Math.min(1, Math.min(h.t, 1 - h.t) * 14);
+      plane.style.opacity = g.go > 0 && h.z > -0.05 ? up : 0;
+      plane.style.transform = `translate(${h.x}px, ${h.y}px) rotate(${h.angle}deg) scale(${0.6 + up * 0.7})`;
+    });
+
+    /* turn it by hand; it swings back when let go */
+    let held = null;
+    canvas.addEventListener("pointerdown", (e) => {
+      held = [e.clientX - g.dragLon * -1 * g.r / 57, e.clientY - g.dragLat * g.r / 57];
+      gsap.killTweensOf(g, "dragLon,dragLat");
+      canvas.setPointerCapture(e.pointerId); canvas.classList.add("is-held");
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!held) return;
+      g.dragLon = (held[0] - e.clientX) * 57 / g.r;
+      if (e.pointerType === "mouse") g.dragLat = Math.max(-60 - g.lat, Math.min(70 - g.lat, (e.clientY - held[1]) * 57 / g.r));
+    });
+    const drop = () => {
+      if (!held) return;
+      held = null; canvas.classList.remove("is-held");
+      g.dragLon = ((g.dragLon + 540) % 360) - 180;
+      gsap.to(g, { dragLon: 0, dragLat: 0, duration: 2.2, ease: "elastic.out(1, 0.75)", delay: 0.5 });
+    };
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach((n) => canvas.addEventListener(n, drop));
+
+    /* keyboard users: fly to the focused photograph */
+    world.addEventListener("focusin", (e) => {
+      const i = stops.indexOf(e.target.closest(".stop"));
+      const t = i >= 0 ? arrive(i) + STAY / 2 : 1.2;
+      if (!e.target.matches(":focus-visible")) return;
+      const st = tl.scrollTrigger;
+      window.scrollTo(0, st.start + (t / tl.duration()) * (st.end - st.start));
+    });
   }
 
-  /* ----- Ventures: rules draw themselves, icons drop in ----- */
+  /* ----- Ventures: glass cards swing in, then lean towards the pointer ----- */
   const reveal = (el, vars) => ({ trigger: el, start: "top 84%", ...vars });
-  $$(".venture").forEach((v) => {
-    gsap.timeline({ scrollTrigger: reveal(v) })
-      .from($("img", v), { scale: 0, rotation: -120, duration: 1.1, ease: "back.out(1.5)" })
-      .from(words($("h3", v)), { yPercent: 110, duration: 0.9, stagger: 0.06, ease: "power4.out" }, 0.1)
-      .from(v.lastElementChild.children, { y: 34, autoAlpha: 0, duration: 0.8, stagger: 0.09 }, 0.25);
-  });
-
-  /* ----- Coloured sections open out to full width ----- */
-  $$(".gold, section.berry:not(.contact)").forEach((s) => {
-    if (s.previousElementSibling?.matches(".paper")) return; // dark corners would flash on white
-    gsap.fromTo(s, { clipPath: "inset(0% 7% 0% 7% round 2.5rem)" }, {
-      clipPath: "inset(0% 0% 0% 0% round 0rem)", ease: "none",
-      scrollTrigger: { trigger: s, start: "top bottom", end: "top 25%", scrub: true },
+  if ($(".venture")) {
+    const cards = $$(".venture");
+    gsap.from(cards, {
+      y: 160, rotationX: -38, autoAlpha: 0, transformOrigin: "50% 100%", duration: 1.3, stagger: 0.14, ease: "expo.out",
+      scrollTrigger: reveal(".venture-grid"),
     });
-  });
+    gsap.from(".venture > img", { scale: 0, rotation: -90, duration: 1.1, delay: 0.35, stagger: 0.14, ease: "back.out(1.6)", scrollTrigger: reveal(".venture-grid") });
+    gsap.fromTo(".ventures-photo", { yPercent: -7 }, { yPercent: 7, ease: "none", scrollTrigger: { trigger: ".ventures", start: "top bottom", end: "bottom top", scrub: true } });
+    if (fine) cards.forEach((c) => {
+      const lean = (rx, ry) => gsap.to(c, { rotationX: rx, rotationY: ry, transformOrigin: "50% 50%", duration: 0.7, overwrite: "auto" });
+      c.addEventListener("pointermove", (e) => {
+        const b = c.getBoundingClientRect();
+        lean(((e.clientY - b.top) / b.height - 0.5) * -9, ((e.clientX - b.left) / b.width - 0.5) * 11);
+      }, { passive: true });
+      c.addEventListener("pointerleave", () => lean(0, 0));
+    });
+  }
 
   /* ----- Contact: the photograph opens from the berry ----- */
   const cp = $(".contact-photo");
   if (cp) {
-    gsap.fromTo(cp, { clipPath: "circle(7% at 50% 55%)" }, {
-      clipPath: "circle(100% at 50% 55%)", ease: "power1.inOut",
-      scrollTrigger: { trigger: cp, start: "top 65%", end: "top 0%", scrub: 0.5 },
+    gsap.fromTo(cp, { clipPath: "circle(5% at 48% 50%)" }, {
+      clipPath: "circle(100% at 48% 50%)", ease: "power1.inOut",
+      scrollTrigger: { trigger: cp, start: "top 75%", end: "top 5%", scrub: 0.5 },
     });
-    gsap.from(".contact-body > :not(h2)", { y: 40, autoAlpha: 0, duration: 0.9, stagger: 0.1, scrollTrigger: reveal(".contact-body", { start: "top 45%" }) });
+    gsap.from(".contact-body", { y: 90, autoAlpha: 0, duration: 1.1, ease: "expo.out", scrollTrigger: reveal(".contact-body", { start: "top 72%" }) });
   }
 
   /* ----- Every page: headlines rise word by word ----- */
