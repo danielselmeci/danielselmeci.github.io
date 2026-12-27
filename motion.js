@@ -49,8 +49,8 @@
       .to(back, { scale: 1.9, ease: "power1.in", duration: 1 }, 0)
       .to(water, { scale: 1.25, duration: 1 }, 0)
       .to(title, { scale: 1.5, ease: "power1.in", duration: 1 }, 0)
-      .to(title, { autoAlpha: 0, duration: 0.2 }, 0.72)
-      .fromTo(hero, { "--dive": 0 }, { "--dive": 1, duration: 0.35 }, 0.65);
+      .to(title, { autoAlpha: 0, duration: 0.2 }, 0.46)
+      .fromTo(hero, { "--dive": 0 }, { "--dive": 1, duration: 0.45 }, 0.55);
 
     /* the branch hangs in a light wind */
     gsap.fromTo(front, { rotation: -0.45 }, { rotation: 0.55, duration: 4.5, ease: "sine.inOut", yoyo: true, repeat: -1 });
@@ -76,46 +76,43 @@
     });
   }
 
-  /* ----- Home: the finalist photographs approach out of the distance ----- */
+  /* ----- Home: finalist plates turn past like slides of glass, the room changes with them ----- */
   const stage = $(".stage");
   if (stage) {
-    const frames = $$(".frame", stage);
-    const track = $(".frames");
-    const STEP = 1, HOLD = 0.34, IN = 1.15, OUT = 0.55;
-    const total = IN + (frames.length - 1) * STEP + HOLD;
-    const live = (t) => frames.forEach((f, i) => {
-      const a = IN + i * STEP;
-      f.classList.toggle("is-live", t > a - 0.3 && t < a + HOLD + 0.15);
-    });
-    const tl = gsap.timeline({
-      defaults: { ease: "none" },
-      onUpdate: () => live(tl.time()),
-      scrollTrigger: { trigger: track, start: "top 60%", end: "bottom bottom", scrub: 0.7 },
-    });
-    frames.forEach((f, i) => {
-      const at = IN + i * STEP, side = i % 2 ? 1 : -1, last = i === frames.length - 1;
-      const text = f.lastElementChild;
-      gsap.set(f, { zIndex: frames.length - i });
-      tl.fromTo(f, { z: -3400, xPercent: side * 62, yPercent: side * -26, rotationY: side * -24 },
-          { z: 0, xPercent: 0, yPercent: 0, rotationY: 0, ease: "power2.out", duration: IN }, at - IN)
-        .fromTo(f, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, at - IN)
-        .fromTo(text, { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, ease: "power2.out", duration: 0.35 }, at - 0.32)
-        .to(stage, { backgroundColor: getComputedStyle(f).getPropertyValue("--c").trim(), duration: 0.5 }, at - 0.55)
-        .to(f, { z: 36, duration: HOLD }, at);
-      if (!last) {
-        tl.to(text, { autoAlpha: 0, duration: 0.2 }, at + HOLD)
-          .to(f, { z: 940, xPercent: side * -30, yPercent: 8, rotationY: side * 14, ease: "power1.in", duration: OUT }, at + HOLD)
-          .to(f, { autoAlpha: 0, duration: 0.13 }, at + HOLD + OUT - 0.14);
-      }
-    });
-    tl.to({}, { duration: 0.001 }, total);
+    const frames = $$(".frame", stage), n = frames.length;
+    const plates = frames.map((f) => $(".plate", f)), rooms = frames.map((f) => $(".frame-room", f));
+    /* each plate rests in front of the visitor for a while before the next one turns in */
+    const settle = gsap.parseEase("power2.inOut");
+    const show = (t) => {
+      const i = Math.min(n - 1, Math.floor(t)), k = t - i;
+      const at = i + settle(gsap.utils.clamp(0, 1, (k - 0.3) / 0.7));
+      frames.forEach((f, j) => {
+        const d = j - at, far = Math.abs(d);
+        const on = far < 1.6;
+        f.classList.toggle("is-live", far < 0.3);
+        gsap.set(plates[j], {
+          visibility: on ? "visible" : "hidden", transformPerspective: 1300,
+          x: d * innerWidth * 0.84, z: -far * 380, rotationY: d * -52, zIndex: 20 - Math.round(far * 5),
+        });
+        const pic = $(".pic img", plates[j]);
+        if (pic) gsap.set(pic, { scale: 1.12, xPercent: d * -5 });
+        gsap.set(rooms[j], { autoAlpha: j === 0 ? 1 : gsap.utils.clamp(0, 1, 1 - d), scale: 1.08 + far * 0.1 });
+      });
+    };
+    const pos = { t: 0 };
+    show(0);
+    const st = gsap.to(pos, {
+      t: n - 1 + 0.3, ease: "none", onUpdate: () => show(pos.t),
+      scrollTrigger: { trigger: ".frames", start: "top top", end: "bottom bottom", scrub: 0.6 },
+    }).scrollTrigger;
+    addEventListener("resize", () => show(pos.t));
 
-    /* keyboard users: bring the focused photograph to the camera */
+    /* keyboard users: bring the focused plate to the front */
     stage.addEventListener("focusin", (e) => {
       const i = frames.indexOf(e.target.closest(".frame"));
-      if (i < 0 || frames[i].classList.contains("is-live") || !e.target.matches(":focus-visible")) return;
-      const st = tl.scrollTrigger;
-      window.scrollTo(0, st.start + ((IN + i * STEP + HOLD / 2) / tl.duration()) * (st.end - st.start));
+      stage.scrollLeft = 0;
+      if (i < 0 || !e.target.matches(":focus-visible")) return;
+      window.scrollTo(0, st.start + ((i + 0.15) / (n - 0.7)) * (st.end - st.start));
     });
   }
 
@@ -237,7 +234,7 @@
   if ($(".venture")) {
     const cards = $$(".venture");
     gsap.from(cards, {
-      y: 160, rotationX: -38, autoAlpha: 0, transformOrigin: "50% 100%", duration: 1.3, stagger: 0.14, ease: "expo.out",
+      x: 220, rotationY: -42, autoAlpha: 0, transformOrigin: "0% 50%", duration: 1.3, stagger: 0.14, ease: "expo.out",
       scrollTrigger: reveal(".venture-grid"),
     });
     gsap.from(".venture > img", { scale: 0, rotation: -90, duration: 1.1, delay: 0.35, stagger: 0.14, ease: "back.out(1.6)", scrollTrigger: reveal(".venture-grid") });
@@ -269,6 +266,11 @@
   $$(".about-text h1, .press-top h1, .lost h1").forEach((h) => {
     gsap.from(words(h), { yPercent: 112, duration: 1.2, stagger: 0.1, ease: "power4.out" });
   });
+
+  /* ----- Glass sheets slide up over the photograph ----- */
+  $$(".sheet").forEach((s) => gsap.from(s, { y: 110, scale: 0.965, transformOrigin: "50% 0%", ease: "none", scrollTrigger: { trigger: s, start: "top bottom", end: "top 55%", scrub: 0.4 } }));
+  if ($(".room:not(.room-blue)")) gsap.fromTo(".room", { scale: 1.02 }, { scale: 1.16, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.6 } });
+  if ($("#blue-series")) gsap.fromTo(".room-blue", { opacity: 0 }, { opacity: 1, ease: "none", scrollTrigger: { trigger: "#blue-series", start: "top 90%", end: "top 25%", scrub: true } });
 
   /* ----- Photography ----- */
   if ($(".duo")) {

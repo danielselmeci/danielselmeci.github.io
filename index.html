@@ -25,9 +25,10 @@
     <link rel="icon" type="image/png" href="images/icon512x512.png">
     <link rel="apple-touch-icon" href="images/icon512x512.png">
     <link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" type="image/webp" href="images/hero-water.webp" fetchpriority="high">
     <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");</script>
-    <link rel="stylesheet" href="style.css?v=20261227d">
+    <link rel="stylesheet" href="style.css?v=20261227e">
     <link rel="canonical" href="https://danielselmeci.com/">
 
     <script type="application/ld+json">
@@ -197,11 +198,11 @@
     </div>
 
     <section class="band statement">
-        <p class="lead">
+        <div class="say glass"><p class="lead">
             I design products for travelers — and photograph the places that teach me what those products should feel like.
             Founder of <a href="https://polymathsphere.com" target="_blank" rel="noopener">Polymath Sphere LLC</a>.
             Creator of <a href="https://gotravelapp.com" target="_blank" rel="noopener">Go: TravelApp</a>.
-        </p>
+        </p></div>
     </section>
 
     <section class="world" id="world">
@@ -250,17 +251,18 @@
     </section>
 
     <section id="photography" class="journey">
-        <div class="band journey-intro">
-            <div class="head split" style="margin-bottom: 0">
-                <h2 class="slide">Frames from a life in motion</h2>
-                <div>
-                    <p>Wildlife and landscape frames, each a Shoot The Frame finalist — shot with a Nikon D780 and DJI Mavic 2 Pro.</p>
-                    <a class="link" href="https://shoottheframe.com/photographers/daniel-selmeci/" target="_blank" rel="noopener">See the finalist profile</a>
-                </div>
+        <div class="frames"><div class="stage">
+        <div class="frame">
+            <img class="frame-room" src="images/room-rabbit.webp" alt="" width="320" height="180" loading="lazy">
+            <div class="plate glass plate-intro">
+                <h2>Frames from a life in motion</h2>
+                <p>Wildlife and landscape frames, each a Shoot The Frame finalist — shot with a Nikon D780 and DJI Mavic 2 Pro.</p>
+                <a class="btn line" href="https://shoottheframe.com/photographers/daniel-selmeci/" target="_blank" rel="noopener">See the finalist profile</a>
             </div>
         </div>
-        <div class="frames"><div class="stage">
-        <article class="frame tall" style="--c: #17150d">
+        <article class="frame">
+            <img class="frame-room" src="images/room-squirrel.webp" alt="" width="320" height="213" loading="lazy">
+            <div class="plate glass tall">
             <a class="pic" href="https://shoottheframe.com/the-archive/2024/wildlife/red-squirrel-by-daniel-selmeci/" target="_blank" rel="noopener">
                 <img src="images/daniel-selmeci-red-squirrel-700.webp" alt="Red squirrel in Mannheim, photographed by Daniel Selmeci" width="700" height="874" loading="lazy" decoding="async" draggable="false">
             </a>
@@ -269,8 +271,11 @@
                 <p>Wildlife · Finalist, Sep 2024</p>
                 <a class="link" href="https://shoottheframe.com/the-archive/2024/wildlife/red-squirrel-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
             </div>
+            </div>
         </article>
-        <article class="frame" style="--c: #081a18">
+        <article class="frame">
+            <img class="frame-room" src="images/room-castle.webp" alt="" width="320" height="213" loading="lazy">
+            <div class="plate glass">
             <a class="pic" href="https://shoottheframe.com/the-archive/2024/landscape/castle-in-the-forest-by-daniel-selmeci/" target="_blank" rel="noopener">
                 <img src="images/daniel-selmeci-castle-in-the-forest-900.webp" alt="Castle in the forest, landscape photograph by Daniel Selmeci" width="900" height="599" loading="lazy" decoding="async" draggable="false">
             </a>
@@ -279,8 +284,11 @@
                 <p>Landscape · Finalist, Sep 2024</p>
                 <a class="link" href="https://shoottheframe.com/the-archive/2024/landscape/castle-in-the-forest-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
             </div>
+            </div>
         </article>
-        <article class="frame" style="--c: #12161f">
+        <article class="frame">
+            <img class="frame-room" src="images/room-lake.webp" alt="" width="320" height="213" loading="lazy">
+            <div class="plate glass">
             <a class="pic" href="https://shoottheframe.com/the-archive/2024/landscape/green-lake-by-daniel-selmeci/" target="_blank" rel="noopener">
                 <img src="images/daniel-selmeci-green-lake-1080.webp" alt="Green Lake with emerald-green water, landscape photograph by Daniel Selmeci" width="1080" height="719" loading="lazy" decoding="async" draggable="false">
             </a>
@@ -289,8 +297,11 @@
                 <p>Landscape · Finalist, Aug 2024</p>
                 <a class="link" href="https://shoottheframe.com/the-archive/2024/landscape/green-lake-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
             </div>
+            </div>
         </article>
-        <article class="frame" style="--c: #14100c">
+        <article class="frame">
+            <img class="frame-room" src="images/room-rabbit.webp" alt="" width="320" height="213" loading="lazy">
+            <div class="plate glass">
             <a class="pic" href="https://shoottheframe.com/the-archive/2024/wildlife/rabbit-in-the-morning-sunshine-by-daniel-selmeci/" target="_blank" rel="noopener">
                 <img src="images/daniel-selmeci-rabbit-in-the-morning-sunshine-1400.webp" alt="Rabbit in the morning sunshine, wildlife photograph by Daniel Selmeci" width="1400" height="788" loading="lazy" decoding="async" draggable="false">
             </a>
@@ -299,14 +310,15 @@
                 <p>Wildlife · Finalist, Oct 2024</p>
                 <a class="link" href="https://shoottheframe.com/the-archive/2024/wildlife/rabbit-in-the-morning-sunshine-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
             </div>
+            </div>
         </article>
         </div></div>
     </section>
 
     <section class="band ventures" id="work">
-        <img class="ventures-photo" src="images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-large.webp" alt="" width="1332" height="2000" loading="lazy" decoding="async" draggable="false">
-        <div class="head split">
-            <h2 class="slide">Built from the road up</h2>
+        <img class="ventures-photo" src="images/photography/daniel-selmeci-the-blue-spring-blaubeuren-large.webp" alt="" width="1500" height="844" loading="lazy" decoding="async" draggable="false">
+        <div class="venture-head glass">
+            <h2>Built from the road up</h2>
             <p>Companies and products shaped by real miles, not slide decks.</p>
         </div>
 
@@ -377,10 +389,10 @@
         </div>
     </footer>
 
-    <script src="main.js?v=20261227d" defer></script>
+    <script src="main.js?v=20261227e" defer></script>
     <script src="vendor/gsap.min.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
     <script src="vendor/ScrollTrigger.min.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
-    <script src="globe.js?v=20261227d" defer></script>
-    <script src="motion.js?v=20261227d" defer onerror="document.documentElement.classList.remove('anim')"></script>
+    <script src="globe.js?v=20261227e" defer></script>
+    <script src="motion.js?v=20261227e" defer onerror="document.documentElement.classList.remove('anim')"></script>
 </body>
 </html>
