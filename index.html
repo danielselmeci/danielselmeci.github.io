@@ -25,8 +25,9 @@
     <link rel="icon" type="image/png" href="images/icon512x512.png">
     <link rel="apple-touch-icon" href="images/icon512x512.png">
     <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" type="image/webp" imagesrcset="images/hero-water-1200.webp 1200w, images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-large.webp 2000w" imagesizes="max(118vw, 150vh)" fetchpriority="high">
-    <link rel="stylesheet" href="style.css?v=20261227a">
+    <link rel="preload" as="image" type="image/webp" href="images/hero-water.webp" fetchpriority="high">
+    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");</script>
+    <link rel="stylesheet" href="style.css?v=20261227c">
     <link rel="canonical" href="https://danielselmeci.com/">
 
     <script type="application/ld+json">
@@ -177,12 +178,14 @@
     </nav>
 
     <main>
-    <!-- Three layers: the photograph, the name, and the yew branches cut from the same photograph.
-         Both images must keep identical proportions and object-position. -->
+    <!-- One photograph split into depth layers: water, far twigs, the name, near branch.
+         All layers must keep identical proportions and object-position. -->
+    <div class="hero-track">
     <section class="hero">
-        <img class="hero-layer" src="images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-large.webp" srcset="images/hero-water-1200.webp 1200w, images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-large.webp 2000w" sizes="max(118vw, 150vh)" alt="" width="2000" height="1332" fetchpriority="high" draggable="false">
-        <h1 class="hero-title" aria-label="Daniel Selmeci"><span>Daniel</span> <span>Selmeci</span></h1>
-        <img class="hero-layer hero-branches" src="images/hero-branches-2000.webp?v=2" srcset="images/hero-branches-1200.webp?v=2 1200w, images/hero-branches-2000.webp?v=2 2000w" sizes="max(118vw, 150vh)" alt="" width="2000" height="1332" draggable="false">
+        <img class="hero-layer hero-water" src="images/hero-water.webp" alt="" width="1600" height="1066" fetchpriority="high" draggable="false">
+        <img class="hero-layer hero-back" src="images/hero-back-2000.webp" srcset="images/hero-back-1200.webp 1200w, images/hero-back-2000.webp 2000w" sizes="max(118vw, 150vh)" alt="" width="2000" height="1332" draggable="false">
+        <h1 class="hero-title" aria-label="Daniel Selmeci"><span aria-hidden="true"><span class="word"><span style="--i: 0">D</span><span style="--i: 1">a</span><span style="--i: 2">n</span><span style="--i: 3">i</span><span style="--i: 4">e</span><span style="--i: 5">l</span></span><span class="word"><span style="--i: 6">S</span><span style="--i: 7">e</span><span style="--i: 8">l</span><span style="--i: 9">m</span><span style="--i: 10">e</span><span style="--i: 11">c</span><span style="--i: 12">i</span></span></span></h1>
+        <img class="hero-layer hero-front" src="images/hero-front-2000.webp" srcset="images/hero-front-1200.webp 1200w, images/hero-front-2000.webp 2000w" sizes="max(118vw, 150vh)" alt="" width="2000" height="1332" draggable="false">
         <div class="hero-copy">
             <p>Tech entrepreneur &amp; award-recognized photographer</p>
             <div class="hero-cta">
@@ -191,8 +194,9 @@
             </div>
         </div>
     </section>
+    </div>
 
-    <section class="band deep">
+    <section class="band deep statement">
         <p class="lead">
             I design products for travelers — and photograph the places that teach me what those products should feel like.
             Founder of <a href="https://polymathsphere.com" target="_blank" rel="noopener">Polymath Sphere LLC</a>.
@@ -200,8 +204,8 @@
         </p>
     </section>
 
-    <section id="photography">
-        <div class="band deep" style="padding-top: 0">
+    <section id="photography" class="journey">
+        <div class="band deep journey-intro">
             <div class="head split" style="margin-bottom: 0">
                 <h2 class="slide">Frames from a life in motion</h2>
                 <div>
@@ -210,8 +214,8 @@
                 </div>
             </div>
         </div>
-        <div class="frames">
-        <article class="frame tall" style="--c: #3d3719">
+        <div class="frames"><div class="stage">
+        <article class="frame tall" style="--c: #5a3f12">
             <a class="pic" href="https://shoottheframe.com/the-archive/2024/wildlife/red-squirrel-by-daniel-selmeci/" target="_blank" rel="noopener">
                 <img src="images/daniel-selmeci-red-squirrel-700.webp" alt="Red squirrel in Mannheim, photographed by Daniel Selmeci" width="700" height="874" loading="lazy" decoding="async" draggable="false">
             </a>
@@ -221,7 +225,7 @@
                 <a class="link" href="https://shoottheframe.com/the-archive/2024/wildlife/red-squirrel-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
             </div>
         </article>
-        <article class="frame dark" style="--c: #d9b98c">
+        <article class="frame" style="--c: #22371c">
             <a class="pic" href="https://shoottheframe.com/the-archive/2024/landscape/castle-in-the-forest-by-daniel-selmeci/" target="_blank" rel="noopener">
                 <img src="images/daniel-selmeci-castle-in-the-forest-900.webp" alt="Castle in the forest, landscape photograph by Daniel Selmeci" width="900" height="599" loading="lazy" decoding="async" draggable="false">
             </a>
@@ -231,7 +235,7 @@
                 <a class="link" href="https://shoottheframe.com/the-archive/2024/landscape/castle-in-the-forest-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
             </div>
         </article>
-        <article class="frame" style="--c: #5d4a3b">
+        <article class="frame" style="--c: #54402f">
             <a class="pic" href="https://shoottheframe.com/the-archive/2024/landscape/green-lake-by-daniel-selmeci/" target="_blank" rel="noopener">
                 <img src="images/daniel-selmeci-green-lake-1080.webp" alt="Green Lake with emerald-green water, landscape photograph by Daniel Selmeci" width="1080" height="719" loading="lazy" decoding="async" draggable="false">
             </a>
@@ -251,7 +255,7 @@
                 <a class="link" href="https://shoottheframe.com/the-archive/2024/wildlife/rabbit-in-the-morning-sunshine-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
             </div>
         </article>
-        </div>
+        </div></div>
     </section>
 
     <section class="night" style="position: relative">
@@ -355,6 +359,9 @@
         </div>
     </footer>
 
-    <script src="main.js?v=20261227a" defer></script>
+    <script src="main.js?v=20261227c" defer></script>
+    <script src="vendor/gsap.min.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
+    <script src="vendor/ScrollTrigger.min.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
+    <script src="motion.js?v=20261227c" defer onerror="document.documentElement.classList.remove('anim')"></script>
 </body>
 </html>

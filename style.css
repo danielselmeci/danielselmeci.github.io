@@ -133,13 +133,14 @@ time { font-variant-numeric: tabular-nums; }
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 35rem; overflow: hidden; background: var(--water); isolation: isolate; }
 /* enlarged from the top right, so the main branch crosses the lower half of the surname */
 .hero-layer { position: absolute; top: 0; right: 0; width: 118%; height: 118%; max-width: none; object-fit: cover; object-position: 100% 0; pointer-events: none; }
-.hero-branches { z-index: 2; }
+.hero-front { z-index: 2; }
 .hero-title {
   position: absolute; z-index: 1; right: var(--gutter); top: 11svh;
   font-size: min(23vw, 42svh); line-height: 0.79; letter-spacing: -0.025em;
   font-stretch: 72%; text-wrap: nowrap;
 }
-.hero-title span { display: block; }
+.hero-title > span, .hero-title .word { display: block; }
+.hero-title .word span { display: inline-block; }
 .hero-copy {
   position: absolute; z-index: 3; right: var(--gutter); bottom: 2.25rem; left: var(--gutter);
   display: flex; flex-wrap: wrap; align-items: end; justify-content: flex-end; gap: 1.25rem 3rem;
@@ -155,7 +156,6 @@ time { font-variant-numeric: tabular-nums; }
 
 /* ---------- Finalist frames: each on its own colour, stacking on scroll ---------- */
 .frame { display: grid; gap: 1.75rem; align-content: center; padding: 5rem var(--gutter); background: var(--c); color: var(--white); }
-.frame.dark { color: var(--ink); }
 .frame a.pic { display: block; overflow: hidden; }
 .frame img { width: 100%; }
 .frame h3 { font-size: clamp(3rem, 7.6vw, 7.4rem); line-height: 0.88; margin-bottom: 1.25rem; }
@@ -389,21 +389,48 @@ dialog.g-box { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 1
 
 /* ---------- Motion: decoration only, content never waits for it ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-title span { animation: surface 1.5s var(--ease) both; }
-  .hero-title span + span { animation-delay: 0.1s; }
-  @keyframes surface { from { transform: translateY(0.35em); opacity: 0; } }
-
-  @supports (animation-timeline: view()) {
-    .hero-title { animation: sink linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
-    @keyframes sink { to { translate: 0 22svh; } }
-    .pic img, .contact-photo img, .g-open img, .about-photo img {
-      animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 55%;
-    }
-    @keyframes settle { from { transform: scale(1.14); } }
-    .slide { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-    @keyframes slide { from { transform: translateX(6vw); } }
-  }
+  /* the name surfaces letter by letter; pure CSS, so it never waits for a script */
+  .hero-title .word span { animation: surface 1.3s calc(0.15s + var(--i) * 55ms) var(--ease) both; }
+  @keyframes surface { from { transform: translateY(0.9em) rotate(9deg); opacity: 0; } }
+  .hero-copy > * { animation: arrive 1s 1.1s var(--ease) both; }
+  @keyframes arrive { from { transform: translateY(1.5rem); opacity: 0; } }
 }
+
+/* ---------- Scroll choreography (motion.js); without the .anim class the page is static ---------- */
+.anim { scroll-behavior: auto; }
+.anim .hero-track { height: 210vh; }
+.anim .hero { position: sticky; top: 0; }
+.anim .hero-layer, .anim .hero-title { will-change: transform; }
+.anim .hero::after { content: ""; position: absolute; inset: 0; z-index: 4; background: var(--deep); opacity: var(--dive, 0); pointer-events: none; }
+.anim .statement { position: relative; z-index: 5; margin-top: -58vh; background: none; min-height: 100vh; display: flex; align-items: center; }
+.anim .statement .lead { font-size: clamp(1.7rem, 4.3vw, 4.2rem); max-width: 22em; }
+
+.anim .journey { background: var(--deep); }
+.anim .frames { height: 620vh; }
+.anim .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 1100px; perspective-origin: 50% 50%; background: var(--deep); }
+.anim .frame, .anim .frame:nth-of-type(even), .anim .frame.tall {
+  position: absolute; inset: 0; min-height: 0; top: 0; padding: 0; color: var(--white);
+  display: grid; grid-template-columns: none; place-items: center; align-content: stretch; background: none;
+  transform-style: preserve-3d; visibility: hidden; pointer-events: none; will-change: transform, opacity;
+}
+.anim .frame.is-live { pointer-events: auto; }
+.anim .frame > * { grid-area: 1 / 1; }
+.anim .frame .pic, .anim .frame.tall .pic { order: 0; justify-self: center; box-shadow: 0 3rem 7rem rgb(0 0 0 / 0.45); }
+.anim .frame img, .anim .frame.tall img { width: auto; height: auto; max-width: min(66vw, 1080px); max-height: 74vh; }
+.anim .frame > div { justify-self: start; align-self: end; padding: 0 var(--gutter) 5vh; transform: translateZ(110px); transform-origin: 0 100%; text-shadow: 0 0 2.5rem rgb(0 0 0 / 0.55); }
+.anim .frame:nth-of-type(even) > div { justify-self: end; text-align: right; transform-origin: 100% 100%; }
+.anim .frame h3 { font-size: clamp(3.2rem, 7.2vw, 7.2rem); margin-bottom: 0.9rem; }
+.anim .frame .pic { margin-bottom: 9vh; }
+.anim .frame:nth-of-type(even) p { margin-left: auto; }
+@media (max-width: 899px) {
+  .anim .frame img, .anim .frame.tall img { max-width: 84vw; max-height: 56svh; }
+  .anim .frame .pic, .anim .frame.tall .pic { margin-bottom: 24svh; }
+  .anim .frame > div, .anim .frame:nth-of-type(even) > div { justify-self: start; text-align: left; transform: none; padding-bottom: 7svh; }
+  .anim .frame h3 { font-size: clamp(2.8rem, 13vw, 5rem); }
+}
+.w { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; vertical-align: top; padding-bottom: 0.16em; margin-bottom: -0.16em; }
+.w > span { display: inline-block; will-change: transform; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
