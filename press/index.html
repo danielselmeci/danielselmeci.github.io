@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Press kit for Daniel Selmeci — approved bios, fast facts, high-resolution photos, story angles and media contact.">
     <meta name="author" content="Daniel Selmeci">
-    <meta name="theme-color" content="#b9141b">
+    <meta name="theme-color" content="#020b14">
 
     <meta property="og:title" content="Press Kit — Daniel Selmeci">
     <meta property="og:description" content="Bios, fast facts, photos and media contact for Daniel Selmeci, tech entrepreneur and photographer.">
@@ -19,8 +19,10 @@
     <title>Press Kit — Daniel Selmeci</title>
     <link rel="icon" type="image/png" href="../images/icon512x512.png">
     <link rel="apple-touch-icon" href="../images/icon512x512.png">
+    <link rel="preload" href="../fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=20261227a">
+    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");</script>
+    <link rel="stylesheet" href="../style.css?v=20261227e">
     <link rel="canonical" href="https://danielselmeci.com/press/">
 
     <script type="application/ld+json">
@@ -75,13 +77,14 @@
     </nav>
 
     <main>
+    <img class="room" src="../images/photography/daniel-selmeci-gold-above-the-frost-berlin-large.webp" alt="" width="2000" height="1125" draggable="false">
     <header class="press-top">
         <h1>Press kit</h1>
         <p>Bios, facts and photos you are free to use. Questions or interview requests: <a href="mailto:info@danielselmeci.com">info@danielselmeci.com</a></p>
     </header>
 
-    <div class="band paper">
-        <section class="press-block">
+    <div class="band">
+        <section class="press-block sheet glass">
             <div>
                 <h2>Bios</h2>
                 <p class="small">Approved for publication as written. Edit for length as needed.</p>
@@ -112,7 +115,7 @@
             </div>
         </section>
 
-        <section class="press-block">
+        <section class="press-block sheet glass">
             <div>
                 <h2>Fast facts</h2>
             </div>
@@ -132,7 +135,7 @@
             </div>
         </section>
 
-        <section class="press-block">
+        <section class="press-block sheet glass">
             <div>
                 <h2>Story angles</h2>
             </div>
@@ -146,7 +149,7 @@
             </div>
         </section>
 
-        <section class="press-block">
+        <section class="press-block sheet glass">
             <div>
                 <h2>Photos</h2>
                 <p class="small">Free to use with the credit shown. Click for the full-size file.</p>
@@ -169,7 +172,7 @@
             </div>
         </section>
 
-        <section class="press-block">
+        <section class="press-block sheet glass">
             <div>
                 <h2>Coverage and recognition</h2>
             </div>
@@ -183,7 +186,7 @@
             </div>
         </section>
 
-        <section class="press-block">
+        <section class="press-block sheet glass">
             <div>
                 <h2>Media contact</h2>
             </div>
@@ -206,7 +209,10 @@
         </div>
     </footer>
 
-    <script src="../main.js?v=20261227a" defer></script>
+    <script src="../main.js?v=20261227e" defer></script>
+    <script src="../vendor/gsap.min.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
+    <script src="../vendor/ScrollTrigger.min.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
+    <script src="../motion.js?v=20261227e" defer onerror="document.documentElement.classList.remove('anim')"></script>
     <script>
         document.querySelectorAll('.copy-btn').forEach(function (btn) {
             btn.addEventListener('click', function () {
