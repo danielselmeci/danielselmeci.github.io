@@ -6,7 +6,7 @@
     <meta name="description" content="Daniel Selmeci — tech entrepreneur and award-recognized photographer. Founder of Polymath Sphere LLC and Go: TravelApp.">
     <meta name="keywords" content="Daniel Selmeci, tech entrepreneur, photographer, Polymath Sphere LLC, Go: TravelApp, travel technology, photography">
     <meta name="author" content="Daniel Selmeci">
-    <meta name="theme-color" content="#0f1210">
+    <meta name="theme-color" content="#0b6f8a">
 
     <meta property="og:title" content="Daniel Selmeci — Tech Entrepreneur & Photographer">
     <meta property="og:description" content="Building travel technology and photographing the world that shapes it. Founder of Polymath Sphere LLC and Go: TravelApp.">
@@ -24,9 +24,9 @@
     <title>Daniel Selmeci — Tech Entrepreneur & Photographer</title>
     <link rel="icon" type="image/png" href="images/icon512x512.png">
     <link rel="apple-touch-icon" href="images/icon512x512.png">
-    <link rel="preload" href="fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=20261114a">
+    <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" type="image/webp" imagesrcset="images/hero-water-1200.webp 1200w, images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-large.webp 2000w" imagesizes="max(118vw, 150vh)" fetchpriority="high">
+    <link rel="stylesheet" href="style.css?v=20261227a">
     <link rel="canonical" href="https://danielselmeci.com/">
 
     <script type="application/ld+json">
@@ -157,18 +157,17 @@
     </script>
 </head>
 <body>
-    <nav class="nav">
+    <nav class="nav" aria-label="Main">
         <a href="./" class="nav-brand">
-            <img src="images/icon512x512.png" alt="" class="nav-logo" width="36" height="36">
+            <img src="images/icon512x512.png" alt="" width="36" height="36">
             <span>Daniel Selmeci</span>
         </a>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
             <span></span>
             <span></span>
-            <span></span>
         </button>
         <ul class="nav-menu" id="navMenu">
-            <li><a href="./" class="nav-link active">Home</a></li>
+            <li><a href="./" class="nav-link active" aria-current="page">Home</a></li>
             <li><a href="about/" class="nav-link">About</a></li>
             <li><a href="#work" class="nav-link">Work</a></li>
             <li><a href="photography/" class="nav-link">Photography</a></li>
@@ -177,190 +176,185 @@
         </ul>
     </nav>
 
+    <main>
+    <!-- Three layers: the photograph, the name, and the yew branches cut from the same photograph.
+         Both images must keep identical proportions and object-position. -->
     <section class="hero">
-        <div class="hero-media" id="heroMedia" aria-hidden="true"></div>
-        <div class="hero-content">
-            <h1 class="hero-title">
-                <span class="line">Daniel</span>
-                <span class="line">Selmeci</span>
-            </h1>
-            <p class="hero-subtitle">Tech entrepreneur &amp; award-recognized photographer</p>
+        <img class="hero-layer" src="images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-large.webp" srcset="images/hero-water-1200.webp 1200w, images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-large.webp 2000w" sizes="max(118vw, 150vh)" alt="" width="2000" height="1332" fetchpriority="high" draggable="false">
+        <h1 class="hero-title" aria-label="Daniel Selmeci"><span>Daniel</span> <span>Selmeci</span></h1>
+        <img class="hero-layer hero-branches" src="images/hero-branches-2000.webp" srcset="images/hero-branches-1200.webp 1200w, images/hero-branches-2000.webp 2000w" sizes="max(118vw, 150vh)" alt="" width="2000" height="1332" draggable="false">
+        <div class="hero-copy">
+            <p>Tech entrepreneur &amp; award-recognized photographer</p>
             <div class="hero-cta">
-                <a href="about/" class="btn btn-primary">My story</a>
-                <a href="#work" class="btn btn-outline">See the work</a>
-            </div>
-        </div>
-        <div class="scroll-indicator">Scroll</div>
-    </section>
-
-    <section class="section intro-section">
-        <div class="container-narrow reveal">
-            <p class="lead">
-                I design products for travelers — and photograph the places that teach me what those products should feel like.
-                Founder of <a href="https://polymathsphere.com" target="_blank" rel="noopener"><strong>Polymath Sphere LLC</strong></a>.
-                Creator of <a href="https://gotravelapp.com" target="_blank" rel="noopener"><strong>Go: TravelApp</strong></a>.
-            </p>
-        </div>
-    </section>
-
-    <section class="section work-section" id="work">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">Ventures</span>
-                <h2 class="section-title">Built from the road up</h2>
-                <p class="section-description">
-                    Companies and products shaped by real miles, not slide decks.
-                </p>
-            </div>
-
-            <div class="work-list">
-                <article class="work-item reveal">
-                    <img class="work-icon" src="images/polymath-sphere-mark.svg" alt="Polymath Sphere logo" width="72" height="72" loading="lazy" draggable="false">
-                    <div class="work-copy">
-                        <span class="work-number">01</span>
-                        <h3 class="work-title">Polymath Sphere LLC</h3>
-                        <p class="work-description">
-                            My studio for creative-technical work — shipping digital tools where product craft
-                            and visual thinking meet.
-                        </p>
-                        <a href="https://polymathsphere.com" class="text-link" target="_blank" rel="noopener">Visit Polymath Sphere →</a>
-                    </div>
-                </article>
-
-                <article class="work-item reveal">
-                    <img class="work-icon" src="images/go-travelapp-icon.webp" alt="Go: TravelApp app icon" width="72" height="72" loading="lazy" decoding="async" draggable="false">
-                    <div class="work-copy">
-                        <span class="work-number">02</span>
-                        <h3 class="work-title">Go: TravelApp</h3>
-                        <p class="work-description">
-                            Journey planning for people who actually go — itineraries, discovery, and the details
-                            between takeoff and the first photograph.
-                        </p>
-                        <a href="https://gotravelapp.com" class="text-link" target="_blank" rel="noopener">Visit Go: TravelApp →</a>
-                        <a href="https://apps.apple.com/no/app/go-travelapp/id6747101413" class="text-link" target="_blank" rel="noopener">Download on the App Store →</a>
-                        <span class="work-meta">Travel · iOS · Ages 16+</span>
-                    </div>
-                </article>
-
-                <article class="work-item reveal">
-                    <img class="work-icon" src="images/triplog-mini-icon.webp" alt="TripLog Mini app icon" width="72" height="72" loading="lazy" decoding="async" draggable="false">
-                    <div class="work-copy">
-                        <span class="work-number">03</span>
-                        <h3 class="work-title">TripLog Mini</h3>
-                        <p class="work-description">
-                            A tiny travel journal that takes 30 seconds a night: one photo, one meal or drink, one sentence. Then share each day as a beautiful Story card.
-                        </p>
-                        <a href="https://apps.apple.com/no/app/triplog-mini-travel-journal/id6834604078" class="text-link" target="_blank" rel="noopener">Download on the App Store →</a>
-                        <span class="work-meta">Travel · iOS</span>
-                    </div>
-                </article>
+                <a href="about/" class="btn">My story</a>
+                <a href="#work" class="btn line">See the work</a>
             </div>
         </div>
     </section>
 
-    <section class="section photo-section" id="photography">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-label">Photography</span>
-                <h2 class="section-title">Frames from a life in motion</h2>
-                <p class="section-description">
-                    Wildlife and landscape frames, each a Shoot The Frame finalist — shot with a Nikon D780 and DJI Mavic 2 Pro.
-                </p>
-            </div>
+    <section class="band deep">
+        <p class="lead">
+            I design products for travelers — and photograph the places that teach me what those products should feel like.
+            Founder of <a href="https://polymathsphere.com" target="_blank" rel="noopener">Polymath Sphere LLC</a>.
+            Creator of <a href="https://gotravelapp.com" target="_blank" rel="noopener">Go: TravelApp</a>.
+        </p>
+    </section>
 
-            <div class="photo-grid reveal">
-                <a class="photo-item photo-item-tall" href="https://shoottheframe.com/the-archive/2024/wildlife/red-squirrel-by-daniel-selmeci/" target="_blank" rel="noopener">
-                    <img src="images/daniel-selmeci-red-squirrel-700.webp" alt="Red squirrel in Mannheim, photographed by Daniel Selmeci" width="700" height="874" loading="lazy" decoding="async" draggable="false">
-                    <div class="photo-overlay">
-                        <h3>Red Squirrel</h3>
-                        <p>Wildlife · Finalist, Sep 2024</p>
-                    </div>
-                </a>
-                <a class="photo-item" href="https://shoottheframe.com/the-archive/2024/landscape/castle-in-the-forest-by-daniel-selmeci/" target="_blank" rel="noopener">
-                    <img src="images/daniel-selmeci-castle-in-the-forest-900.webp" alt="Castle in the forest, landscape photograph by Daniel Selmeci" width="900" height="599" loading="lazy" decoding="async" draggable="false">
-                    <div class="photo-overlay">
-                        <h3>Castle in the forest</h3>
-                        <p>Landscape · Finalist, Sep 2024</p>
-                    </div>
-                </a>
-                <a class="photo-item" href="https://shoottheframe.com/the-archive/2024/landscape/green-lake-by-daniel-selmeci/" target="_blank" rel="noopener">
-                    <img src="images/daniel-selmeci-green-lake-1080.webp" alt="Green Lake with emerald-green water, landscape photograph by Daniel Selmeci" width="1080" height="719" loading="lazy" decoding="async" draggable="false">
-                    <div class="photo-overlay">
-                        <h3>Green Lake</h3>
-                        <p>Landscape · Finalist, Aug 2024</p>
-                    </div>
-                </a>
-                <a class="photo-item photo-item-wide" href="https://shoottheframe.com/the-archive/2024/wildlife/rabbit-in-the-morning-sunshine-by-daniel-selmeci/" target="_blank" rel="noopener">
-                    <img src="images/daniel-selmeci-rabbit-in-the-morning-sunshine-1400.webp" alt="Rabbit in the morning sunshine, wildlife photograph by Daniel Selmeci" width="1400" height="788" loading="lazy" decoding="async" draggable="false">
-                    <div class="photo-overlay">
-                        <h3>Rabbit in the morning sunshine</h3>
-                        <p>Wildlife · Finalist, Oct 2024</p>
-                    </div>
-                </a>
+    <section id="photography">
+        <div class="band deep" style="padding-top: 0">
+            <div class="head split" style="margin-bottom: 0">
+                <h2 class="slide">Frames from a life in motion</h2>
+                <div>
+                    <p>Wildlife and landscape frames, each a Shoot The Frame finalist — shot with a Nikon D780 and DJI Mavic 2 Pro.</p>
+                    <a class="link" href="https://shoottheframe.com/photographers/daniel-selmeci/" target="_blank" rel="noopener">See the finalist profile</a>
+                </div>
             </div>
-
-            <p class="reveal" style="text-align:center;margin-top:var(--space-md)"><a href="photography/" class="text-link">See the Golden series: Havana, San Francisco, Berlin →</a></p>
-
-            <div class="award-grid award-grid--single reveal">
-                <a class="award-link" href="https://shoottheframe.com/photographers/daniel-selmeci/" target="_blank" rel="noopener">
-                    <h3>Shoot The Frame</h3>
-                    <p>4× finalist, monthly photography awards (2024) — Wildlife &amp; Landscape</p>
-                    <span class="award-cta">See the finalist profile →</span>
-                </a>
+        </div>
+        <div class="frames">
+        <article class="frame tall" style="--c: #3d3719">
+            <a class="pic" href="https://shoottheframe.com/the-archive/2024/wildlife/red-squirrel-by-daniel-selmeci/" target="_blank" rel="noopener">
+                <img src="images/daniel-selmeci-red-squirrel-700.webp" alt="Red squirrel in Mannheim, photographed by Daniel Selmeci" width="700" height="874" loading="lazy" decoding="async" draggable="false">
+            </a>
+            <div>
+                <h3><a href="https://shoottheframe.com/the-archive/2024/wildlife/red-squirrel-by-daniel-selmeci/" target="_blank" rel="noopener">Red Squirrel</a></h3>
+                <p>Wildlife · Finalist, Sep 2024</p>
+                <a class="link" href="https://shoottheframe.com/the-archive/2024/wildlife/red-squirrel-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
             </div>
+        </article>
+        <article class="frame dark" style="--c: #d9b98c">
+            <a class="pic" href="https://shoottheframe.com/the-archive/2024/landscape/castle-in-the-forest-by-daniel-selmeci/" target="_blank" rel="noopener">
+                <img src="images/daniel-selmeci-castle-in-the-forest-900.webp" alt="Castle in the forest, landscape photograph by Daniel Selmeci" width="900" height="599" loading="lazy" decoding="async" draggable="false">
+            </a>
+            <div>
+                <h3><a href="https://shoottheframe.com/the-archive/2024/landscape/castle-in-the-forest-by-daniel-selmeci/" target="_blank" rel="noopener">Castle in the forest</a></h3>
+                <p>Landscape · Finalist, Sep 2024</p>
+                <a class="link" href="https://shoottheframe.com/the-archive/2024/landscape/castle-in-the-forest-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
+            </div>
+        </article>
+        <article class="frame" style="--c: #5d4a3b">
+            <a class="pic" href="https://shoottheframe.com/the-archive/2024/landscape/green-lake-by-daniel-selmeci/" target="_blank" rel="noopener">
+                <img src="images/daniel-selmeci-green-lake-1080.webp" alt="Green Lake with emerald-green water, landscape photograph by Daniel Selmeci" width="1080" height="719" loading="lazy" decoding="async" draggable="false">
+            </a>
+            <div>
+                <h3><a href="https://shoottheframe.com/the-archive/2024/landscape/green-lake-by-daniel-selmeci/" target="_blank" rel="noopener">Green Lake</a></h3>
+                <p>Landscape · Finalist, Aug 2024</p>
+                <a class="link" href="https://shoottheframe.com/the-archive/2024/landscape/green-lake-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
+            </div>
+        </article>
+        <article class="frame" style="--c: #1f1810">
+            <a class="pic" href="https://shoottheframe.com/the-archive/2024/wildlife/rabbit-in-the-morning-sunshine-by-daniel-selmeci/" target="_blank" rel="noopener">
+                <img src="images/daniel-selmeci-rabbit-in-the-morning-sunshine-1400.webp" alt="Rabbit in the morning sunshine, wildlife photograph by Daniel Selmeci" width="1400" height="788" loading="lazy" decoding="async" draggable="false">
+            </a>
+            <div>
+                <h3><a href="https://shoottheframe.com/the-archive/2024/wildlife/rabbit-in-the-morning-sunshine-by-daniel-selmeci/" target="_blank" rel="noopener">Rabbit in the morning sunshine</a></h3>
+                <p>Wildlife · Finalist, Oct 2024</p>
+                <a class="link" href="https://shoottheframe.com/the-archive/2024/wildlife/rabbit-in-the-morning-sunshine-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
+            </div>
+        </article>
         </div>
     </section>
 
-    <section class="section contact-section" id="contact">
-        <div class="container-narrow">
-            <div class="section-header text-center reveal">
-                <span class="section-label">Connect</span>
-                <h2 class="section-title">Say hello</h2>
-                <p class="section-description">
-                    Partnerships, photography, or travel tech — send an email or find me where you already are.
-                </p>
+    <section class="night" style="position: relative">
+        <div class="band">
+            <div class="head split" style="margin-bottom: 0">
+                <h2 class="slide">Gold and Blue</h2>
+                <div>
+                    <p>Two series: warm light on old towers, and the cool blues of water and dusk. Havana, San Francisco, Berlin and the Blautopf.</p>
+                    <a class="link" href="photography/">Open the gallery</a>
+                </div>
             </div>
+        </div>
+        <div class="skyline">
+            <a href="photography/#golden-capitolio-havana">
+                <img src="images/photography/daniel-selmeci-golden-capitolio-havana-800.webp?v=2" alt="The golden dome of El Capitolio in Havana under soft evening clouds" width="800" height="1202" loading="lazy" decoding="async" draggable="false">
+                <span>Golden Capitolio<small>Havana</small></span>
+            </a>
+            <a href="photography/#hobart-at-dusk-san-francisco">
+                <img src="images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-800.webp?v=2" alt="The historic Hobart Building in San Francisco in warm dusk light" width="800" height="1203" loading="lazy" decoding="async" draggable="false">
+                <span>Hobart at Dusk<small>San Francisco</small></span>
+            </a>
+            <a href="photography/#telephone-tower-havana">
+                <img src="images/photography/daniel-selmeci-telephone-tower-havana-800.webp?v=3" alt="Ornate tower of the old telephone company building in Havana" width="800" height="1000" loading="lazy" decoding="async" draggable="false">
+                <span>The Telephone Tower<small>Havana</small></span>
+            </a>
+            <a href="photography/#blue-hour-salesforce-tower-san-francisco">
+                <img src="images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-800.webp" alt="Salesforce Tower in San Francisco at blue hour" width="800" height="1201" loading="lazy" decoding="async" draggable="false">
+                <span>Blue Hour, Salesforce Tower<small>San Francisco</small></span>
+            </a>
+        </div>
+    </section>
 
-            <div class="contact-cta reveal">
-                <a href="mailto:info@danielselmeci.com" class="btn btn-primary">Email me</a>
-                <a href="mailto:info@danielselmeci.com" class="contact-email">info@danielselmeci.com</a>
+    <section class="band gold" id="work">
+        <div class="head split">
+            <h2 class="slide">Built from the road up</h2>
+            <p>Companies and products shaped by real miles, not slide decks.</p>
+        </div>
+
+        <article class="venture">
+            <img src="images/polymath-sphere-mark.svg" alt="Polymath Sphere logo" width="88" height="88" loading="lazy" draggable="false">
+            <h3>Polymath Sphere LLC</h3>
+            <div>
+                <p>My studio for creative-technical work — shipping digital tools where product craft and visual thinking meet.</p>
+                <div class="links"><a href="https://polymathsphere.com" target="_blank" rel="noopener">Visit Polymath Sphere</a></div>
             </div>
+        </article>
 
-            <div class="social-row reveal">
-                <a href="https://instagram.com/daniel.selmeci" target="_blank" rel="noopener">Instagram</a>
-                <a href="https://500px.com/p/danielselmeci" target="_blank" rel="noopener">500px</a>
-                <a href="https://linkedin.com/in/danielselmeci" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="https://www.facebook.com/daniel.selmeci.images/" target="_blank" rel="noopener">Facebook</a>
-                <a href="https://my.flightradar24.com/DanielSelmeci" target="_blank" rel="noopener">FlightRadar24</a>
-                <a href="https://crunchbase.com/person/daniel-selmeci" target="_blank" rel="noopener">Crunchbase</a>
+        <article class="venture">
+            <img src="images/go-travelapp-icon.webp" alt="Go: TravelApp app icon" width="88" height="88" loading="lazy" decoding="async" draggable="false">
+            <h3>Go: TravelApp</h3>
+            <div>
+                <p>Journey planning for people who actually go — itineraries, discovery, and the details between takeoff and the first photograph.</p>
+                <div class="links">
+                    <a href="https://gotravelapp.com" target="_blank" rel="noopener">Visit Go: TravelApp</a>
+                    <a href="https://apps.apple.com/no/app/go-travelapp/id6747101413" target="_blank" rel="noopener">Download on the App Store</a>
+                </div>
+                <p class="small">Travel · iOS · Ages 16+</p>
+            </div>
+        </article>
+
+        <article class="venture">
+            <img src="images/triplog-mini-icon.webp" alt="TripLog Mini app icon" width="88" height="88" loading="lazy" decoding="async" draggable="false">
+            <h3>TripLog Mini</h3>
+            <div>
+                <p>A tiny travel journal that takes 30 seconds a night: one photo, one meal or drink, one sentence. Then share each day as a beautiful Story card.</p>
+                <div class="links"><a href="https://apps.apple.com/no/app/triplog-mini-travel-journal/id6834604078" target="_blank" rel="noopener">Download on the App Store</a></div>
+                <p class="small">Travel · iOS</p>
+            </div>
+        </article>
+    </section>
+
+    <section class="contact berry" id="contact">
+        <div class="contact-photo">
+            <img src="images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-large.webp" srcset="images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-900.webp 900w, images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-large.webp 2000w" sizes="(min-width: 900px) max(53vw, 150vh), 100vw" alt="A single red yew berry hanging from a branch, with the turquoise water of the Blautopf behind it" width="2000" height="1332" loading="lazy" decoding="async" draggable="false">
+        </div>
+        <div class="contact-body">
+            <h2>Say hello</h2>
+            <p>Partnerships, photography, or travel tech — send an email or find me where you already are.</p>
+            <p><a class="contact-email" href="mailto:info@danielselmeci.com">info@danielselmeci.com</a></p>
+            <div class="links">
+                    <a href="https://instagram.com/daniel.selmeci" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://500px.com/p/danielselmeci" target="_blank" rel="noopener">500px</a>
+                    <a href="https://linkedin.com/in/danielselmeci" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://www.facebook.com/daniel.selmeci.images/" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://my.flightradar24.com/DanielSelmeci" target="_blank" rel="noopener">FlightRadar24</a>
+                    <a href="https://crunchbase.com/person/daniel-selmeci" target="_blank" rel="noopener">Crunchbase</a>
             </div>
         </div>
     </section>
+    </main>
 
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <img src="images/icon512x512.png" alt="" width="40" height="40">
-                        <span>Daniel Selmeci</span>
-                    </div>
-                    <p>Products for travelers. Photographs from the journey.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="./">Home</a>
-                    <a href="about/">About</a>
-                    <a href="#work">Work</a>
-                    <a href="photography/">Photography</a>
-                    <a href="#contact">Contact</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 <a href="about/">Daniel Selmeci</a>. All rights reserved.</p>
-            </div>
+        <p>&copy; 2026 <a href="about/">Daniel Selmeci</a>. All rights reserved.</p>
+        <div class="links">
+            <a href="./">Home</a>
+            <a href="about/">About</a>
+            <a href="#work">Work</a>
+            <a href="photography/">Photography</a>
+            <a href="press/">Press</a>
+            <a href="#contact">Contact</a>
         </div>
     </footer>
 
-    <script src="main.js?v=20261114a" defer></script>
+    <script src="main.js?v=20261227a" defer></script>
 </body>
 </html>

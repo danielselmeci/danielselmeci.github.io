@@ -4,104 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#0f1210">
+    <meta name="theme-color" content="#1a1610">
     <title>Page not found — Daniel Selmeci</title>
     <link rel="icon" type="image/png" href="/images/icon512x512.png">
     <link rel="apple-touch-icon" href="/images/icon512x512.png">
-    <link rel="preload" href="/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css?v=20261114a">
-    <style>
-        .notfound {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-            padding: 7rem 0 4rem;
-        }
-
-        .notfound-media {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(180deg, rgba(15, 18, 16, 0.55) 0%, rgba(15, 18, 16, 0.86) 70%, var(--bg-primary) 100%),
-                url("/images/daniel-selmeci-moss-and-mushrooms-1080.webp");
-            background-size: cover;
-            background-position: 52% 30%;
-        }
-
-        @media (min-width: 1100px) {
-            .notfound-media {
-                background-image:
-                    linear-gradient(180deg, rgba(15, 18, 16, 0.55) 0%, rgba(15, 18, 16, 0.86) 70%, var(--bg-primary) 100%),
-                    url("/images/daniel-selmeci-moss-and-mushrooms-1920.webp");
-            }
-        }
-
-        .notfound-content {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: var(--max);
-            margin: 0 auto;
-            padding: 0 var(--space-md);
-        }
-
-        .notfound-code {
-            display: block;
-            font-family: var(--font-display);
-            font-size: clamp(4.5rem, 16vw, 9rem);
-            line-height: 1;
-            color: var(--accent);
-            margin-bottom: var(--space-sm);
-        }
-
-        .notfound h1 {
-            font-size: clamp(2rem, 5vw, 3.4rem);
-            margin-bottom: var(--space-sm);
-            max-width: 16ch;
-        }
-
-        .notfound p {
-            max-width: 30rem;
-            color: var(--text-secondary);
-            margin-bottom: var(--space-md);
-        }
-
-        .notfound-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.85rem;
-            margin-bottom: var(--space-md);
-        }
-
-        .notfound-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem 1.5rem;
-            font-size: 0.8rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-
-        .notfound-links a {
-            color: var(--text-secondary);
-        }
-
-        .notfound-links a:hover {
-            color: var(--accent);
-        }
-    </style>
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css?v=20261227a">
 </head>
 <body>
-    <nav class="nav">
+    <nav class="nav" aria-label="Main">
         <a href="/" class="nav-brand">
-            <img src="/images/icon512x512.png" alt="" class="nav-logo" width="36" height="36">
+            <img src="/images/icon512x512.png" alt="" width="36" height="36">
             <span>Daniel Selmeci</span>
         </a>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
-            <span></span>
             <span></span>
             <span></span>
         </button>
@@ -115,17 +31,13 @@
         </ul>
     </nav>
 
-    <main class="notfound">
-        <div class="notfound-media" aria-hidden="true"></div>
-        <div class="notfound-content">
-            <span class="notfound-code" aria-hidden="true">404</span>
+    <main class="lost">
+        <img src="/images/daniel-selmeci-moss-and-mushrooms-1920.webp" srcset="/images/daniel-selmeci-moss-and-mushrooms-1080.webp 1080w, /images/daniel-selmeci-moss-and-mushrooms-1920.webp 1920w" sizes="max(100vw, 150vh)" alt="" width="1920" height="1279" draggable="false">
+        <div>
             <h1>This page wandered off the map.</h1>
-            <p>The link may be old or mistyped. Everything else is still here: the ventures, the photographs, and the exhibitions.</p>
-            <div class="notfound-actions">
-                <a href="/" class="btn btn-primary">Back home</a>
-                <a href="/about/" class="btn btn-outline">About Daniel</a>
-            </div>
-            <div class="notfound-links">
+            <p>404. The link may be old or mistyped. Everything else is still here: the ventures, the photographs, and the exhibitions.</p>
+            <a href="/" class="btn">Back home</a>
+            <div class="links">
                 <a href="/#work">Ventures</a>
                 <a href="/photography/">Photography</a>
                 <a href="/about/#exhibitions">Exhibitions</a>
@@ -135,13 +47,17 @@
     </main>
 
     <footer class="footer">
-        <div class="container">
-            <div class="footer-bottom">
-                <p>&copy; 2026 <a href="/about/">Daniel Selmeci</a>. All rights reserved.</p>
-            </div>
+        <p>&copy; 2026 <a href="/about/">Daniel Selmeci</a>. All rights reserved.</p>
+        <div class="links">
+            <a href="/">Home</a>
+            <a href="/about/">About</a>
+            <a href="/#work">Work</a>
+            <a href="/photography/">Photography</a>
+            <a href="/press/">Press</a>
+            <a href="/#contact">Contact</a>
         </div>
     </footer>
 
-    <script src="/main.js?v=20261114a" defer></script>
+    <script src="/main.js?v=20261227a" defer></script>
 </body>
 </html>

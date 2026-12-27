@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Photography by Daniel Selmeci: the Golden series (Havana, San Francisco, Berlin) and the Blue series (Blautopf, San Francisco), with location and camera details for every frame.">
     <meta name="author" content="Daniel Selmeci">
-    <meta name="theme-color" content="#0f1210">
+    <meta name="theme-color" content="#14100b">
 
     <meta property="og:title" content="Photography — Daniel Selmeci">
     <meta property="og:description" content="Golden and Blue series: Havana, San Francisco, Berlin and the Blautopf, photographed by Daniel Selmeci.">
@@ -19,9 +19,8 @@
     <title>Photography — Daniel Selmeci</title>
     <link rel="icon" type="image/png" href="../images/icon512x512.png">
     <link rel="apple-touch-icon" href="../images/icon512x512.png">
-    <link rel="preload" href="../fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../style.css?v=20261114a">
+    <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css?v=20261227a">
     <link rel="canonical" href="https://danielselmeci.com/photography/">
 
     <script type="application/ld+json">
@@ -792,82 +791,14 @@
   ]
 }
     </script>
-
-    <style>
-        .g-blurb { margin: 0 0 var(--space-md); color: var(--text-secondary); max-width: 42rem; }
-        .g-jump { margin-top: var(--space-sm); font-size: 0.9rem; }
-        .g-jump a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
-        .g-end { padding-top: 0; }
-        .g-series-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: 0.5rem; }
-        .g-series-head h2 { margin: 0; }
-        .g-series-head p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
-        .g-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md) var(--space-sm); }
-        .g-card { margin: 0; min-width: 0; }
-        .g-open { display: block; width: 100%; padding: 0; border: 1px solid var(--border); background: var(--bg-secondary); cursor: zoom-in; overflow: hidden; aspect-ratio: 4 / 5; }
-        .g-open img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform var(--ease-slow); }
-        .g-open:hover img, .g-open:focus-visible img { transform: scale(1.03); }
-        .g-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-        .g-card figcaption { padding-top: 0.85rem; }
-        .g-card h3 { font-size: 1.25rem; margin: 0 0 0.25rem; }
-        .g-place { margin: 0; color: var(--text-secondary); font-size: 0.92rem; }
-        .g-meta { margin: 0.35rem 0 0; color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; }
-        .g-geo { margin: 0.25rem 0 0; font-size: 0.8rem; }
-        .g-geo a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
-        .g-geo a:hover { border-bottom-color: var(--accent); }
-        .g-license { max-width: 42rem; margin: 0 auto; padding: var(--space-md); border: 1px solid var(--border); background: var(--bg-secondary); scroll-margin-top: 6rem; }
-        .g-license h2 { font-size: 1.4rem; margin: 0 0 0.6rem; }
-        .g-license p { margin: 0 0 0.6rem; color: var(--text-secondary); font-size: 0.92rem; }
-        .g-license p:last-child { margin-bottom: 0; }
-        .g-license a { color: var(--accent); }
-        .g-note { margin-top: var(--space-lg); color: var(--text-muted); font-size: 0.85rem; text-align: center; }
-        .g-note a { color: var(--text-secondary); }
-
-        /* Viewer: full screen, normal cursor (the site's custom cursor sits below the top layer) */
-        dialog.g-box { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(7, 9, 8, 0.97); color: var(--text-primary); overflow: hidden; }
-        dialog.g-box, dialog.g-box * { cursor: auto; }
-        dialog.g-box button, dialog.g-box a { cursor: pointer; }
-        dialog.g-box::backdrop { background: rgba(5, 7, 6, 0.95); }
-        .g-box-inner { display: grid; grid-template-columns: minmax(0, 1fr) 340px; width: 100%; height: 100%; }
-        .g-stage { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 3.5rem 4.5rem; touch-action: pan-y; }
-        .g-stage img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
-        .g-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); background: rgba(15, 18, 16, 0.7); color: var(--text-primary); font-size: 1.3rem; line-height: 1; display: flex; align-items: center; justify-content: center; }
-        .g-arrow:hover, .g-arrow:focus-visible { border-color: var(--accent); color: var(--accent); }
-        .g-prev { left: 1rem; }
-        .g-next { right: 1rem; }
-        .g-x { position: absolute; top: 1rem; right: 1rem; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: rgba(15, 18, 16, 0.8); color: var(--text-primary); font-size: 1.4rem; line-height: 1; display: flex; align-items: center; justify-content: center; }
-        .g-x:hover, .g-x:focus-visible { border-color: var(--accent); color: var(--accent); }
-        .g-count { position: absolute; left: 1.25rem; top: 1.2rem; font-size: 0.75rem; letter-spacing: 0.12em; color: var(--text-muted); }
-        .g-box-info { padding: 4.5rem var(--space-md) var(--space-md); overflow-y: auto; border-left: 1px solid var(--border); background: var(--bg-primary); }
-        .g-box-info h2 { font-size: 1.9rem; margin: 0 0 0.6rem; }
-        .g-box-info p { margin: 0 0 1.25rem; color: var(--text-secondary); font-size: 0.95rem; }
-        .g-box-info dl { margin: 0; display: grid; gap: 0.85rem; }
-        .g-box-info dt { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-        .g-box-info dd { margin: 0.15rem 0 0; font-size: 0.9rem; }
-        .g-box-info dd a { color: var(--text-primary); }
-        @media (max-width: 900px) {
-            .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            dialog.g-box { overflow-y: auto; }
-            .g-box-inner { display: block; height: auto; min-height: 100%; }
-            .g-stage { height: 68vh; height: 68dvh; padding: 3.5rem 0.75rem 0.75rem; }
-            .g-arrow { top: auto; bottom: 1rem; transform: none; width: 42px; height: 42px; }
-            .g-prev { left: auto; right: 4rem; }
-            .g-next { right: 1rem; }
-            .g-stage img { box-shadow: none; }
-            .g-box-info { border-left: 0; border-top: 1px solid var(--border); padding: var(--space-md) 1rem var(--space-lg); }
-        }
-        @media (max-width: 560px) {
-            .g-grid { grid-template-columns: 1fr; }
-        }
-    </style>
 </head>
 <body>
-    <nav class="nav">
+    <nav class="nav" aria-label="Main">
         <a href="../" class="nav-brand">
-            <img src="../images/icon512x512.png" alt="" class="nav-logo" width="36" height="36">
+            <img src="../images/icon512x512.png" alt="" width="36" height="36">
             <span>Daniel Selmeci</span>
         </a>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
-            <span></span>
             <span></span>
             <span></span>
         </button>
@@ -875,32 +806,36 @@
             <li><a href="../" class="nav-link">Home</a></li>
             <li><a href="../about/" class="nav-link">About</a></li>
             <li><a href="../#work" class="nav-link">Work</a></li>
-            <li><a href="./" class="nav-link active">Photography</a></li>
+            <li><a href="./" class="nav-link active" aria-current="page">Photography</a></li>
             <li><a href="../press/" class="nav-link">Press</a></li>
             <li><a href="../#contact" class="nav-link">Contact</a></li>
         </ul>
     </nav>
 
-    <section class="about-hero">
-        <div class="container-narrow">
-            <span class="page-label">Photography</span>
-            <h1 class="page-title">Gold and Blue</h1>
-            <p class="page-subtitle">Two series: warm light on old towers, and the cool blues of water and dusk. Every frame lists where it was taken and how.</p>
-            <p class="g-jump"><a href="#golden-series">Golden series</a> · <a href="#blue-series">Blue series</a></p>
+    <main>
+    <header>
+        <h1 class="duo">
+            <a href="#golden-series"><img src="../images/photography/daniel-selmeci-golden-capitolio-havana-large.webp?v=2" alt="" width="1331" height="2000" fetchpriority="high" draggable="false"><span>Gold</span></a>
+            <b>and</b>
+            <a href="#blue-series"><img src="../images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-large.webp" alt="" width="2000" height="1332" draggable="false"><span>Blue</span></a>
+        </h1>
+        <div class="band night">
+            <p class="lead">Two series: warm light on old towers, and the cool blues of water and dusk. Every frame lists where it was taken and how.</p>
         </div>
-    </section>
+    </header>
 
-    <section class="section" id="golden-series">
-        <div class="container">
-            <div class="g-series-head">
-                <h2>Cities in gold</h2>
-                <p>Golden series · 5 photographs · Cuba, United States, Germany</p>
+    <section class="band night" id="golden-series" style="padding-top: 3rem">
+        <div class="head split">
+            <h2 class="slide">Cities in gold</h2>
+            <div>
+                <p>Old towers, gold and warm light, from Havana and San Francisco to a frozen Berlin.</p>
+                <p class="small">Golden series · 5 photographs · Cuba, United States, Germany</p>
             </div>
-            <p class="g-blurb">Old towers, gold and warm light, from Havana and San Francisco to a frozen Berlin.</p>
-            <div class="g-grid">
-                <figure class="g-card" id="golden-capitolio-havana">
+        </div>
+        <div class="g-grid">
+                <figure class="g-card g-crop" id="golden-capitolio-havana">
                     <button class="g-open" type="button" data-index="0" aria-label="Open Golden Capitolio full size">
-                        <img src="../images/photography/daniel-selmeci-golden-capitolio-havana-800.webp?v=2" alt="The golden dome of El Capitolio in Havana under soft evening clouds, with the bronze angel of the Gran Teatro and a Cuban flag in front" width="800" height="1202" loading="eager" decoding="async">
+                        <img src="../images/photography/daniel-selmeci-golden-capitolio-havana-800.webp?v=2" srcset="../images/photography/daniel-selmeci-golden-capitolio-havana-800.webp?v=2 800w, ../images/photography/daniel-selmeci-golden-capitolio-havana-large.webp?v=2 1330w" sizes="(min-width: 760px) 46vw, 92vw" alt="The golden dome of El Capitolio in Havana under soft evening clouds, with the bronze angel of the Gran Teatro and a Cuban flag in front" width="800" height="1202" loading="eager" decoding="async">
                     </button>
                     <figcaption>
                         <h3>Golden Capitolio</h3>
@@ -909,9 +844,9 @@
                         <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=23.1352&mlon=-82.3596#map=17/23.1352/-82.3596" target="_blank" rel="noopener">23.1352° N, 82.3596° W</a></p>
                     </figcaption>
                 </figure>
-                <figure class="g-card" id="telephone-tower-havana">
+                <figure class="g-card g-crop" id="telephone-tower-havana">
                     <button class="g-open" type="button" data-index="1" aria-label="Open The Telephone Tower full size">
-                        <img src="../images/photography/daniel-selmeci-telephone-tower-havana-800.webp?v=3" alt="Ornate tower of the old telephone company building in Havana glowing warm above a weathered facade" width="800" height="1000" loading="eager" decoding="async">
+                        <img src="../images/photography/daniel-selmeci-telephone-tower-havana-800.webp?v=3" srcset="../images/photography/daniel-selmeci-telephone-tower-havana-800.webp?v=3 800w, ../images/photography/daniel-selmeci-telephone-tower-havana-large.webp?v=3 1600w" sizes="(min-width: 760px) 46vw, 92vw" alt="Ornate tower of the old telephone company building in Havana glowing warm above a weathered facade" width="800" height="1000" loading="eager" decoding="async">
                     </button>
                     <figcaption>
                         <h3>The Telephone Tower</h3>
@@ -922,7 +857,7 @@
                 </figure>
                 <figure class="g-card" id="hobart-at-dusk-san-francisco">
                     <button class="g-open" type="button" data-index="2" aria-label="Open Hobart at Dusk full size">
-                        <img src="../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-800.webp?v=2" alt="The historic Hobart Building in San Francisco in warm dusk light between modern glass towers" width="800" height="1203" loading="lazy" decoding="async">
+                        <img src="../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-800.webp?v=2" srcset="../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-800.webp?v=2 800w, ../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-large.webp?v=2 1330w" sizes="(min-width: 760px) 46vw, 92vw" alt="The historic Hobart Building in San Francisco in warm dusk light between modern glass towers" width="800" height="1203" loading="lazy" decoding="async">
                     </button>
                     <figcaption>
                         <h3>Hobart at Dusk</h3>
@@ -933,7 +868,7 @@
                 </figure>
                 <figure class="g-card" id="beaux-arts-on-market-san-francisco">
                     <button class="g-open" type="button" data-index="3" aria-label="Open Beaux-Arts on Market full size">
-                        <img src="../images/photography/daniel-selmeci-beaux-arts-on-market-san-francisco-800.webp" alt="The ornate Beaux-Arts tower of the Humboldt Bank Building with its red dome, between blue glass skyscrapers under a warm cloudy sky" width="800" height="1203" loading="lazy" decoding="async">
+                        <img src="../images/photography/daniel-selmeci-beaux-arts-on-market-san-francisco-800.webp" srcset="../images/photography/daniel-selmeci-beaux-arts-on-market-san-francisco-800.webp 800w, ../images/photography/daniel-selmeci-beaux-arts-on-market-san-francisco-large.webp 1330w" sizes="(min-width: 760px) 46vw, 92vw" alt="The ornate Beaux-Arts tower of the Humboldt Bank Building with its red dome, between blue glass skyscrapers under a warm cloudy sky" width="800" height="1203" loading="lazy" decoding="async">
                     </button>
                     <figcaption>
                         <h3>Beaux-Arts on Market</h3>
@@ -942,9 +877,9 @@
                         <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=37.7856&mlon=-122.4054#map=17/37.7856/-122.4054" target="_blank" rel="noopener">37.7856° N, 122.4054° W</a></p>
                     </figcaption>
                 </figure>
-                <figure class="g-card" id="gold-above-the-frost-berlin">
+                <figure class="g-card g-wide" id="gold-above-the-frost-berlin">
                     <button class="g-open" type="button" data-index="4" aria-label="Open Gold Above the Frost full size">
-                        <img src="../images/photography/daniel-selmeci-gold-above-the-frost-berlin-900.webp" alt="Aerial view of the golden Victory Column in Berlin above the frost-covered trees of the Tiergarten on a foggy winter morning" width="900" height="506" loading="lazy" decoding="async">
+                        <img src="../images/photography/daniel-selmeci-gold-above-the-frost-berlin-900.webp" srcset="../images/photography/daniel-selmeci-gold-above-the-frost-berlin-900.webp 900w, ../images/photography/daniel-selmeci-gold-above-the-frost-berlin-large.webp 2000w" sizes="100vw" alt="Aerial view of the golden Victory Column in Berlin above the frost-covered trees of the Tiergarten on a foggy winter morning" width="900" height="506" loading="lazy" decoding="async">
                     </button>
                     <figcaption>
                         <h3>Gold Above the Frost</h3>
@@ -953,20 +888,21 @@
                         <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=52.5145&mlon=13.3501#map=17/52.5145/13.3501" target="_blank" rel="noopener">52.5145° N, 13.3501° E</a></p>
                     </figcaption>
                 </figure>
-            </div>
         </div>
     </section>
-    <section class="section" id="blue-series">
-        <div class="container">
-            <div class="g-series-head">
-                <h2>Into the blue</h2>
-                <p>Blue series · 4 photographs · Germany, United States</p>
+
+    <section class="band deep" id="blue-series">
+        <div class="head split">
+            <h2 class="slide">Into the blue</h2>
+            <div>
+                <p>Turquoise water, cool shadows and blue hour, from the Blautopf spring to San Francisco.</p>
+                <p class="small">Blue series · 4 photographs · Germany, United States</p>
             </div>
-            <p class="g-blurb">Turquoise water, cool shadows and blue hour, from the Blautopf spring to San Francisco.</p>
-            <div class="g-grid">
-                <figure class="g-card" id="the-blue-spring-blaubeuren">
+        </div>
+        <div class="g-grid">
+                <figure class="g-card g-wide" id="the-blue-spring-blaubeuren">
                     <button class="g-open" type="button" data-index="5" aria-label="Open The Blue Spring full size">
-                        <img src="../images/photography/daniel-selmeci-the-blue-spring-blaubeuren-900.webp" alt="Aerial view of the Blautopf spring in Blaubeuren, a deep turquoise pool surrounded by dense green forest and red-roofed mill buildings" width="900" height="506" loading="lazy" decoding="async">
+                        <img src="../images/photography/daniel-selmeci-the-blue-spring-blaubeuren-900.webp" srcset="../images/photography/daniel-selmeci-the-blue-spring-blaubeuren-900.webp 900w, ../images/photography/daniel-selmeci-the-blue-spring-blaubeuren-large.webp 1500w" sizes="100vw" alt="Aerial view of the Blautopf spring in Blaubeuren, a deep turquoise pool surrounded by dense green forest and red-roofed mill buildings" width="900" height="506" loading="lazy" decoding="async">
                     </button>
                     <figcaption>
                         <h3>The Blue Spring</h3>
@@ -977,7 +913,7 @@
                 </figure>
                 <figure class="g-card" id="red-in-the-blue-blaubeuren">
                     <button class="g-open" type="button" data-index="6" aria-label="Open Red in the Blue full size">
-                        <img src="../images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-900.webp" alt="A single red yew berry hanging from a branch, with the turquoise water of the Blautopf behind it" width="900" height="600" loading="lazy" decoding="async">
+                        <img src="../images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-900.webp" srcset="../images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-900.webp 900w, ../images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-large.webp 2000w" sizes="(min-width: 760px) 46vw, 92vw" alt="A single red yew berry hanging from a branch, with the turquoise water of the Blautopf behind it" width="900" height="600" loading="lazy" decoding="async">
                     </button>
                     <figcaption>
                         <h3>Red in the Blue</h3>
@@ -988,7 +924,7 @@
                 </figure>
                 <figure class="g-card" id="yew-over-blue-water-blaubeuren">
                     <button class="g-open" type="button" data-index="7" aria-label="Open Yew over Blue Water full size">
-                        <img src="../images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-900.webp" alt="Yew branches reaching over the deep cyan water of the Blautopf, which fades into soft blur" width="900" height="600" loading="lazy" decoding="async">
+                        <img src="../images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-900.webp" srcset="../images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-900.webp 900w, ../images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-large.webp 2000w" sizes="(min-width: 760px) 46vw, 92vw" alt="Yew branches reaching over the deep cyan water of the Blautopf, which fades into soft blur" width="900" height="600" loading="lazy" decoding="async">
                     </button>
                     <figcaption>
                         <h3>Yew over Blue Water</h3>
@@ -997,9 +933,9 @@
                         <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=48.4173&mlon=9.7848#map=17/48.4173/9.7848" target="_blank" rel="noopener">48.4173° N, 9.7848° E</a></p>
                     </figcaption>
                 </figure>
-                <figure class="g-card" id="blue-hour-salesforce-tower-san-francisco">
+                <figure class="g-card g-side" id="blue-hour-salesforce-tower-san-francisco">
                     <button class="g-open" type="button" data-index="8" aria-label="Open Blue Hour, Salesforce Tower full size">
-                        <img src="../images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-800.webp" alt="Salesforce Tower in San Francisco at blue hour, with blue-lit floors and warm office windows, next to a dark neighbouring tower" width="800" height="1201" loading="lazy" decoding="async">
+                        <img src="../images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-800.webp" srcset="../images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-800.webp 800w, ../images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-large.webp 1330w" sizes="(min-width: 760px) 46vw, 92vw" alt="Salesforce Tower in San Francisco at blue hour, with blue-lit floors and warm office windows, next to a dark neighbouring tower" width="800" height="1201" loading="lazy" decoding="async">
                     </button>
                     <figcaption>
                         <h3>Blue Hour, Salesforce Tower</h3>
@@ -1008,19 +944,20 @@
                         <p class="g-geo"><a href="https://www.openstreetmap.org/?mlat=37.7897&mlon=-122.3972#map=17/37.7897/-122.3972" target="_blank" rel="noopener">37.7897° N, 122.3972° W</a></p>
                     </figcaption>
                 </figure>
-            </div>
         </div>
     </section>
-    <section class="section g-end">
-        <div class="container">
-            <div class="g-license" id="licensing">
-                <h2>Licensing</h2>
+
+    <section class="band gold">
+        <div class="g-license" id="licensing">
+            <h2>Licensing</h2>
+            <div>
                 <p>All photographs on this page are © Daniel Selmeci. All rights reserved. They may not be copied, published, altered or used commercially without written permission.</p>
                 <p>Prints and editorial or commercial licences are available. To request one, <a href="../#contact">get in touch</a> with the photo title and how you would like to use it.</p>
+                <p>Award-selected work: <a href="../#photography">Shoot The Frame finalists</a>.</p>
             </div>
-            <p class="g-note">Award-selected work: <a href="../#photography">Shoot The Frame finalists</a>.</p>
         </div>
     </section>
+    </main>
 
     <dialog class="g-box" id="gBox" aria-labelledby="gTitle">
         <div class="g-box-inner">
@@ -1046,31 +983,18 @@
     </dialog>
 
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <img src="../images/icon512x512.png" alt="" width="40" height="40">
-                        <span>Daniel Selmeci</span>
-                    </div>
-                    <p>Products for travelers. Photographs from the journey.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="../">Home</a>
-                    <a href="../about/">About</a>
-                    <a href="../#work">Work</a>
-                    <a href="./">Photography</a>
-                    <a href="../press/">Press</a>
-                    <a href="../#contact">Contact</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 <a href="../">Daniel Selmeci</a>. All rights reserved.</p>
-            </div>
+        <p>&copy; 2026 <a href="../about/">Daniel Selmeci</a>. All rights reserved.</p>
+        <div class="links">
+            <a href="../">Home</a>
+            <a href="../about/">About</a>
+            <a href="../#work">Work</a>
+            <a href="../photography/">Photography</a>
+            <a href="../press/">Press</a>
+            <a href="../#contact">Contact</a>
         </div>
     </footer>
 
-    <script src="../main.js?v=20261114a" defer></script>
+    <script src="../main.js?v=20261227a" defer></script>
     <script>
     (function () {
         var photos = [{"title": "Golden Capitolio", "src": "../images/photography/daniel-selmeci-golden-capitolio-havana-large.webp?v=2", "alt": "The golden dome of El Capitolio in Havana under soft evening clouds, with the bronze angel of the Gran Teatro and a Cuban flag in front", "story": "The renovated gold dome catching the last warm light, with the bronze angel of the Gran Teatro rising in front of it.", "place": "El Capitolio · Havana, Cuba", "date": "April 2024", "settings": "Nikon D780 · Sigma 150–600mm · 150mm · f/5.6 · 1/500s · ISO 200", "coords": "23.1352° N, 82.3596° W", "map": "https://www.openstreetmap.org/?mlat=23.1352&mlon=-82.3596#map=17/23.1352/-82.3596", "slug": "golden-capitolio-havana", "thumb": "../images/photography/daniel-selmeci-golden-capitolio-havana-800.webp?v=2", "note": ""}, {"title": "The Telephone Tower", "src": "../images/photography/daniel-selmeci-telephone-tower-havana-large.webp?v=3", "alt": "Ornate tower of the old telephone company building in Havana glowing warm above a weathered facade", "story": "The ornate crown of the 1927 telephone building glows above a weathered, peeling facade: Havana’s beauty and decay in one frame.", "place": "Edificio de Teléfonos · Havana, Cuba", "date": "April 2024", "settings": "Nikon D780 · Sigma 150–600mm · 360mm · f/5.6 · 1/500s · ISO 280", "coords": "23.1363° N, 82.3576° W", "map": "https://www.openstreetmap.org/?mlat=23.1363&mlon=-82.3576#map=17/23.1363/-82.3576", "slug": "telephone-tower-havana", "thumb": "../images/photography/daniel-selmeci-telephone-tower-havana-800.webp?v=3", "note": ""}, {"title": "Hobart at Dusk", "src": "../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-large.webp?v=2", "alt": "The historic Hobart Building in San Francisco in warm dusk light between modern glass towers", "story": "A 1914 tower holding its ground between glass and steel on Market Street, lit warm against the cool blue of dusk.", "place": "Hobart Building, Market Street · San Francisco, United States", "date": "September 2023", "settings": "Nikon D780 · Sigma 150–600mm · 150mm · f/5 · 1/250s · ISO 14400", "coords": "37.7891° N, 122.4016° W", "map": "https://www.openstreetmap.org/?mlat=37.7891&mlon=-122.4016#map=17/37.7891/-122.4016", "slug": "hobart-at-dusk-san-francisco", "thumb": "../images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-800.webp?v=2", "note": ""}, {"title": "Beaux-Arts on Market", "src": "../images/photography/daniel-selmeci-beaux-arts-on-market-san-francisco-large.webp", "alt": "The ornate Beaux-Arts tower of the Humboldt Bank Building with its red dome, between blue glass skyscrapers under a warm cloudy sky", "story": "The carved stone and red dome of the 1908 Humboldt Bank Building, squeezed between the glass towers of Market Street.", "place": "Humboldt Bank Building, Market Street · San Francisco, United States", "date": "September 2023", "settings": "Nikon D780 · Sigma 150–600mm · 220mm · f/5.3 · 1/800s · ISO 250", "coords": "37.7856° N, 122.4054° W", "map": "https://www.openstreetmap.org/?mlat=37.7856&mlon=-122.4054#map=17/37.7856/-122.4054", "slug": "beaux-arts-on-market-san-francisco", "thumb": "../images/photography/daniel-selmeci-beaux-arts-on-market-san-francisco-800.webp", "note": ""}, {"title": "Gold Above the Frost", "src": "../images/photography/daniel-selmeci-gold-above-the-frost-berlin-large.webp", "alt": "Aerial view of the golden Victory Column in Berlin above the frost-covered trees of the Tiergarten on a foggy winter morning", "story": "A frozen December morning from above: the gilded Victoria shines over the frost-white Tiergarten, with the avenue leading into the fog.", "place": "Victory Column, Tiergarten · Berlin, Germany", "date": "December 2022", "settings": "DJI Mavic 2 Pro (Hasselblad L1D-20c) · 28mm · f/4.5 · 1/120s · ISO 100 · −0.7 EV", "coords": "52.5145° N, 13.3501° E", "map": "https://www.openstreetmap.org/?mlat=52.5145&mlon=13.3501#map=17/52.5145/13.3501", "slug": "gold-above-the-frost-berlin", "thumb": "../images/photography/daniel-selmeci-gold-above-the-frost-berlin-900.webp", "note": ""}, {"title": "The Blue Spring", "src": "../images/photography/daniel-selmeci-the-blue-spring-blaubeuren-large.webp", "alt": "Aerial view of the Blautopf spring in Blaubeuren, a deep turquoise pool surrounded by dense green forest and red-roofed mill buildings", "story": "Straight down onto the Blautopf: the karst spring glows turquoise in the middle of the forest, with the old mill roofs at its outflow.", "place": "Blautopf · Blaubeuren, Germany", "date": "Not recorded", "settings": "DJI Mavic 2 Pro (Hasselblad L1D-20c) · 10.26mm (28mm equiv.) · f/4 · 1/100s · ISO 100", "coords": "48.4173° N, 9.7848° E", "map": "https://www.openstreetmap.org/?mlat=48.4173&mlon=9.7848#map=17/48.4173/9.7848", "slug": "the-blue-spring-blaubeuren", "thumb": "../images/photography/daniel-selmeci-the-blue-spring-blaubeuren-900.webp", "note": ""}, {"title": "Red in the Blue", "src": "../images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-large.webp", "alt": "A single red yew berry hanging from a branch, with the turquoise water of the Blautopf behind it", "story": "One red yew berry against the turquoise of the spring, the only warm colour in the frame.", "place": "Blautopf · Blaubeuren, Germany", "date": "August 2022", "settings": "Nikon D780 · Sigma 150–600mm · 600mm · f/6.3 · 1/250s · ISO 2200", "coords": "48.4173° N, 9.7848° E", "map": "https://www.openstreetmap.org/?mlat=48.4173&mlon=9.7848#map=17/48.4173/9.7848", "slug": "red-in-the-blue-blaubeuren", "thumb": "../images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-900.webp", "note": ""}, {"title": "Yew over Blue Water", "src": "../images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-large.webp", "alt": "Yew branches reaching over the deep cyan water of the Blautopf, which fades into soft blur", "story": "Yew branches leaning out over the spring, with the water turned into a soft field of cyan.", "place": "Blautopf · Blaubeuren, Germany", "date": "August 2022", "settings": "Nikon D780 · Sigma 150–600mm · 290mm · f/5.6 · 1/250s · ISO 1000", "coords": "48.4173° N, 9.7848° E", "map": "https://www.openstreetmap.org/?mlat=48.4173&mlon=9.7848#map=17/48.4173/9.7848", "slug": "yew-over-blue-water-blaubeuren", "thumb": "../images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-900.webp", "note": ""}, {"title": "Blue Hour, Salesforce Tower", "src": "../images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-large.webp", "alt": "Salesforce Tower in San Francisco at blue hour, with blue-lit floors and warm office windows, next to a dark neighbouring tower", "story": "Salesforce Tower at blue hour: the blue-lit floors match the sky, while a few warm office windows are still on.", "place": "Salesforce Tower, Mission Street · San Francisco, United States", "date": "September 2023", "settings": "Nikon D780 · Sigma 150–600mm · 150mm · f/5 · 1/200s · ISO 25600", "coords": "37.7897° N, 122.3972° W", "map": "https://www.openstreetmap.org/?mlat=37.7897&mlon=-122.3972#map=17/37.7897/-122.3972", "slug": "blue-hour-salesforce-tower-san-francisco", "thumb": "../images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-800.webp", "note": ""}];
@@ -1094,7 +1018,7 @@
         }
         function open(n) {
             lastFocus = document.activeElement; show(n);
-            root.style.overflow = 'hidden'; document.body.classList.remove('cursor-hover');
+            root.style.overflow = 'hidden';
             box.showModal(); $('gClose').focus();
         }
         document.querySelectorAll('.g-open').forEach(function (b) {
