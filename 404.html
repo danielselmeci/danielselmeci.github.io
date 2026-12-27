@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3onyUbrQ7BDA9QljSYNcDxR3ACFiZoBZtfWZbHg2buk='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#020b14">
@@ -10,10 +12,11 @@
     <link rel="apple-touch-icon" href="/images/icon512x512.png">
     <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");</script>
-    <link rel="stylesheet" href="/style.css?v=20261227e">
+    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); addEventListener("error", (e) => { if (e.target.tagName === "SCRIPT") document.documentElement.classList.remove("anim"); }, true);</script>
+    <link rel="stylesheet" href="/style.css?v=20261227f">
 </head>
 <body>
+    <a class="skip" href="#main">Skip to content</a>
     <nav class="nav" aria-label="Main">
         <a href="/" class="nav-brand">
             <img src="/images/icon512x512.png" alt="" width="36" height="36">
@@ -33,7 +36,7 @@
         </ul>
     </nav>
 
-    <main class="lost">
+    <main id="main" tabindex="-1" class="lost">
         <img src="/images/daniel-selmeci-moss-and-mushrooms-1920.webp" srcset="/images/daniel-selmeci-moss-and-mushrooms-1080.webp 1080w, /images/daniel-selmeci-moss-and-mushrooms-1920.webp 1920w" sizes="max(100vw, 150vh)" alt="" width="1920" height="1279" draggable="false">
         <div class="say glass">
             <h1>This page wandered off the map.</h1>
@@ -58,11 +61,18 @@
             <a href="/press/">Press</a>
             <a href="/#contact">Contact</a>
         </div>
+        <nav class="links legal-links" aria-label="Legal">
+            <a href="/privacy/">Privacy</a>
+            <a href="/cookies/">Cookies</a>
+            <a href="/terms/">Terms</a>
+            <a href="/accessibility/">Accessibility</a>
+            <a href="/legal/">Legal notice</a>
+        </nav>
     </footer>
 
-    <script src="/main.js?v=20261227e" defer></script>
-    <script src="/vendor/gsap.min.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
-    <script src="/vendor/ScrollTrigger.min.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
-    <script src="/motion.js?v=20261227e" defer onerror="document.documentElement.classList.remove('anim')"></script>
+    <script src="/main.js?v=20261227f" defer></script>
+    <script src="/vendor/gsap.min.js" defer></script>
+    <script src="/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="/motion.js?v=20261227f" defer></script>
 </body>
 </html>

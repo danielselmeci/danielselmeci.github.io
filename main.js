@@ -27,8 +27,8 @@
       });
       exhibitionToggle.setAttribute("aria-expanded", String(expanded));
       exhibitionToggle.innerHTML = expanded
-        ? 'Show less <span aria-hidden="true">↑</span>'
-        : 'See more <span aria-hidden="true">↓</span>';
+        ? 'Show fewer exhibitions <span aria-hidden="true">↑</span>'
+        : 'Show all exhibitions <span aria-hidden="true">↓</span>';
     };
 
     setExhibitionsExpanded(false);
@@ -96,6 +96,27 @@
   window.matchMedia("(min-width: 801px)").addEventListener("change", () => {
     if (navMenu?.classList.contains("active")) setMenuOpen(false, { restoreFocus: false });
   });
+
+  /* ----- Press: copy a bio, and say so to screen readers ----- */
+  const copyButtons = document.querySelectorAll(".copy-btn");
+  if (copyButtons.length) {
+    const status = document.createElement("p");
+    status.className = "sr-only";
+    status.setAttribute("role", "status");
+    document.body.append(status);
+    copyButtons.forEach((btn) => {
+      const label = btn.textContent;
+      btn.addEventListener("click", async () => {
+        const lang = btn.closest(".bio-card")?.lang;
+        try {
+          await navigator.clipboard.writeText(document.getElementById(btn.dataset.copy).innerText.trim());
+        } catch { return; }
+        btn.textContent = lang === "hu" ? "Másolva" : lang === "de" ? "Kopiert" : "Copied";
+        status.textContent = btn.textContent;
+        setTimeout(() => { btn.textContent = label; status.textContent = ""; }, 1600);
+      });
+    });
+  }
 
   /* ----- Exhibition map (About) ----- */
   const mapEl = document.getElementById("exhibitionMap");

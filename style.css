@@ -86,13 +86,15 @@ time { font-variant-numeric: tabular-nums; }
 .band { padding: var(--band) var(--gutter); overflow-x: clip; }
 .band { position: relative; }
 .glass {
-  background: rgb(2 16 28 / 0.6); border: 1px solid var(--rim); border-radius: var(--r);
+  background: rgb(2 16 28 / 0.66); border: 1px solid var(--rim); border-radius: var(--r);
   box-shadow: inset 0 1px 0 rgb(220 245 255 / 0.16), 0 2rem 5rem rgb(0 8 16 / 0.35);
   -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
 }
 /* one photograph fills the page and stays put; the glass scrolls over it */
 .room { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; object-fit: cover; pointer-events: none; }
 .room-blue { opacity: 0; }
+.room[src*="yew-over"] { filter: brightness(0.78); }
+.room[src*="room-"] { filter: brightness(0.8); }
 body:has(.room) { background: none; }
 .sheet { margin: 0 var(--gutter) clamp(1rem, 2vw, 1.75rem); padding: clamp(1.5rem, 4.5vw, 4.5rem); scroll-margin-top: 5rem; }
 .lead { font-size: clamp(1.45rem, 3.1vw, 2.9rem); line-height: 1.32; font-weight: 300; letter-spacing: -0.035em; max-width: 25em; }
@@ -124,7 +126,7 @@ body:has(.room) { background: none; }
   color: var(--white);
   transition: transform 0.45s var(--ease), background 0.3s;
 }
-.nav::before { content: ""; position: absolute; inset: 0 0 -60%; z-index: -1; background: linear-gradient(rgb(0 0 0 / 0.42), transparent); pointer-events: none; transition: opacity 0.3s; }
+.nav::before { content: ""; position: absolute; inset: 0 0 -60%; z-index: -1; background: linear-gradient(rgb(0 0 0 / 0.62), transparent); pointer-events: none; transition: opacity 0.3s; }
 .nav.is-solid { background: rgb(2 16 28 / 0.6); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }
 .nav.is-solid::before { opacity: 0; }
 .nav.is-away:not(:focus-within) { transform: translateY(-101%); }
@@ -158,6 +160,7 @@ body:has(.room) { background: none; }
 /* enlarged from the top right, so the main branch crosses the lower half of the surname */
 .hero-layer { position: absolute; top: 0; right: 0; width: 118%; height: 118%; max-width: none; object-fit: cover; object-position: 100% 0; pointer-events: none; }
 .hero-front { z-index: 2; }
+.hero-water { filter: brightness(0.9); } /* keeps the white name at 3:1 or better */
 .hero-title {
   position: absolute; z-index: 1; right: var(--gutter); top: 11svh;
   font-size: min(23vw, 42svh); line-height: 0.79; letter-spacing: -0.025em;
@@ -170,6 +173,7 @@ body:has(.room) { background: none; }
   display: flex; flex-wrap: wrap; align-items: end; justify-content: flex-end; gap: 1.25rem 3rem;
 }
 .hero-copy { font-family: var(--thick); }
+.hero-copy::before { content: ""; position: absolute; z-index: -1; inset: -7rem calc(var(--gutter) * -1) -2.25rem; background: linear-gradient(transparent, rgb(2 34 48 / 0.72) 65%); pointer-events: none; }
 .hero-copy .btn { border-radius: 0; font-weight: 650; }
 .hero-copy p { font-size: clamp(1.2rem, 1.9vw, 1.7rem); line-height: 1.2; font-weight: 550; max-width: 15em; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -286,11 +290,38 @@ body:has(.room) { background: none; }
 .contact-email { font-size: clamp(1.1rem, 1.7vw, 1.5rem); font-weight: 400; }
 @media (max-width: 899px) { .contact-photo img { height: 80%; -webkit-mask: linear-gradient(#000 75%, transparent); mask: linear-gradient(#000 75%, transparent); } .contact { align-items: flex-end; padding-top: 58svh; padding-bottom: var(--gutter); } }
 
+.app-badge { display: block; }
+.app-badge img { height: 44px; width: auto; }
+.links .app-badge, .rows .app-badge { padding: 0.35rem 0; }
+.venture .links { align-items: center; }
+@media (min-width: 900px) { .rows .app-badge { justify-self: end; } }
+
 /* ---------- Footer ---------- */
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem 3rem; padding: 2.5rem var(--gutter); background: var(--ink); color: var(--white); }
 .footer .links a { font-weight: 500; text-decoration: none; }
 .footer .links a:hover { text-decoration: underline; }
 .footer p { font-size: 0.9375rem; }
+
+.footer .legal-links { flex-basis: 100%; font-size: 0.9375rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.footer .legal-line { flex-basis: 100%; max-width: none; font-size: 0.8125rem; color: var(--soft); }
+.motion-toggle { min-height: 44px; padding: 0.4rem 1.2rem; border-radius: 99px; box-shadow: inset 0 0 0 1px currentColor; font-size: 0.9375rem; }
+.motion-toggle:hover { background: var(--white); color: var(--ink); }
+.is-calm .pin::after { animation: none; opacity: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: fixed; z-index: 100; left: 1rem; top: 1rem; padding: 0.8rem 1.4rem; border-radius: 99px; background: var(--white); color: var(--ink); font-weight: 500; }
+.skip:not(:focus) { transform: translateY(-300%); }
+main:focus { outline: none; }
+
+/* ---------- Legal pages ---------- */
+.legal .press-top h1 { font-size: clamp(3rem, 9vw, 8.5rem); line-height: 0.88; }
+.legal-body { padding: 0 0 var(--band); }
+.legal-block { display: grid; gap: 1.25rem 5vw; background: rgb(2 16 28 / 0.78); }
+.legal-block h2 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.1; }
+.legal-block p + p, .legal-block ul + p, .legal-block p + ul { margin-top: 1rem; }
+.legal-block a { overflow-wrap: anywhere; }
+.bullets { list-style: disc; padding-left: 1.2rem; max-width: 38em; }
+.bullets li + li { margin-top: 0.5rem; }
+@media (min-width: 900px) { .legal-block { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
 
 /* ---------- About ---------- */
 .about-top { display: grid; gap: 2rem; padding: 6rem var(--gutter) var(--gutter); }
@@ -364,6 +395,7 @@ body:has(.room) { background: none; }
 @media (min-width: 800px) { .platforms a { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; } }
 
 /* ---------- Photography ---------- */
+.head .g-meta, .head .small { color: inherit; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; height: 100svh; min-height: 32rem; }
 .duo b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .duo a { position: relative; overflow: hidden; display: block; text-decoration: none; }

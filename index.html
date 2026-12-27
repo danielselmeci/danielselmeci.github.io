@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3onyUbrQ7BDA9QljSYNcDxR3ACFiZoBZtfWZbHg2buk='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Daniel Selmeci — tech entrepreneur and award-recognized photographer. Founder of Polymath Sphere LLC and Go: TravelApp.">
     <meta name="keywords" content="Daniel Selmeci, tech entrepreneur, photographer, Polymath Sphere LLC, Go: TravelApp, travel technology, photography">
@@ -27,8 +29,8 @@
     <link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" type="image/webp" href="images/hero-water.webp" fetchpriority="high">
-    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");</script>
-    <link rel="stylesheet" href="style.css?v=20261227e">
+    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); addEventListener("error", (e) => { if (e.target.tagName === "SCRIPT") document.documentElement.classList.remove("anim"); }, true);</script>
+    <link rel="stylesheet" href="style.css?v=20261227f">
     <link rel="canonical" href="https://danielselmeci.com/">
 
     <script type="application/ld+json">
@@ -159,6 +161,7 @@
     </script>
 </head>
 <body>
+    <a class="skip" href="#main">Skip to content</a>
     <nav class="nav" aria-label="Main">
         <a href="./" class="nav-brand">
             <img src="images/icon512x512.png" alt="" width="36" height="36">
@@ -178,7 +181,7 @@
         </ul>
     </nav>
 
-    <main>
+    <main id="main" tabindex="-1">
     <!-- One photograph split into depth layers: water, far twigs, the name, near branch.
          All layers must keep identical proportions and object-position. -->
     <div class="hero-track">
@@ -319,12 +322,12 @@
         <img class="ventures-photo" src="images/photography/daniel-selmeci-the-blue-spring-blaubeuren-large.webp" alt="" width="1500" height="844" loading="lazy" decoding="async" draggable="false">
         <div class="venture-head glass">
             <h2>Built from the road up</h2>
-            <p>Companies and products shaped by real miles, not slide decks.</p>
+            <p>A studio and two apps shaped by real miles, not slide decks.</p>
         </div>
 
         <div class="venture-grid">
         <article class="venture glass">
-            <img src="images/polymath-sphere-mark.svg" alt="Polymath Sphere logo" width="88" height="88" loading="lazy" draggable="false">
+            <img src="images/polymath-sphere-icon.webp" alt="Polymath Sphere logo" width="88" height="88" loading="lazy" draggable="false">
             <h3>Polymath Sphere LLC</h3>
             <div>
                 <p>My studio for creative-technical work — shipping digital tools where product craft and visual thinking meet.</p>
@@ -333,24 +336,24 @@
         </article>
 
         <article class="venture glass">
-            <img src="images/go-travelapp-icon.webp" alt="Go: TravelApp app icon" width="88" height="88" loading="lazy" decoding="async" draggable="false">
+            <img src="images/go-travelapp-icon.webp?v=2" alt="Go: TravelApp app icon" width="88" height="88" loading="lazy" decoding="async" draggable="false">
             <h3>Go: TravelApp</h3>
             <div>
                 <p>Journey planning for people who actually go — itineraries, discovery, and the details between takeoff and the first photograph.</p>
                 <div class="links">
                     <a href="https://gotravelapp.com" target="_blank" rel="noopener">Visit Go: TravelApp</a>
-                    <a href="https://apps.apple.com/no/app/go-travelapp/id6747101413" target="_blank" rel="noopener">Download on the App Store</a>
+                    <a class="app-badge" href="https://apps.apple.com/us/app/go-travelapp/id6747101413" target="_blank" rel="noopener"><img src="images/app-store-badge.svg" alt="Download Go: TravelApp on the App Store" width="132" height="44" loading="lazy" draggable="false"></a>
                 </div>
                 <p class="small">Travel · iOS · Ages 16+</p>
             </div>
         </article>
 
         <article class="venture glass">
-            <img src="images/triplog-mini-icon.webp" alt="TripLog Mini app icon" width="88" height="88" loading="lazy" decoding="async" draggable="false">
+            <img src="images/triplog-mini-icon.webp?v=2" alt="TripLog Mini app icon" width="88" height="88" loading="lazy" decoding="async" draggable="false">
             <h3>TripLog Mini</h3>
             <div>
-                <p>A tiny travel journal that takes 30 seconds a night: one photo, one meal or drink, one sentence. Then share each day as a beautiful Story card.</p>
-                <div class="links"><a href="https://apps.apple.com/no/app/triplog-mini-travel-journal/id6834604078" target="_blank" rel="noopener">Download on the App Store</a></div>
+                <p>A tiny travel journal, one small entry a night: one photo, one meal or drink, one sentence. Then share each day as a beautiful Story card.</p>
+                <div class="links"><a class="app-badge" href="https://apps.apple.com/us/app/triplog-mini-travel-journal/id6834604078" target="_blank" rel="noopener"><img src="images/app-store-badge.svg" alt="Download TripLog Mini on the App Store" width="132" height="44" loading="lazy" draggable="false"></a></div>
                 <p class="small">Travel · iOS</p>
             </div>
         </article>
@@ -365,6 +368,7 @@
             <h2>Say hello</h2>
             <p>Partnerships, photography, or travel tech — send an email or find me where you already are.</p>
             <p><a class="contact-email" href="mailto:info@danielselmeci.com">info@danielselmeci.com</a></p>
+            <p class="small">If you write to me, I use your message and email address to reply. See the <a href="privacy/">privacy policy</a>.</p>
             <div class="links">
                     <a href="https://instagram.com/daniel.selmeci" target="_blank" rel="noopener">Instagram</a>
                     <a href="https://500px.com/p/danielselmeci" target="_blank" rel="noopener">500px</a>
@@ -387,12 +391,20 @@
             <a href="press/">Press</a>
             <a href="#contact">Contact</a>
         </div>
+        <nav class="links legal-links" aria-label="Legal">
+            <a href="privacy/">Privacy</a>
+            <a href="cookies/">Cookies</a>
+            <a href="terms/">Terms</a>
+            <a href="accessibility/">Accessibility</a>
+            <a href="legal/">Legal notice</a>
+        </nav>
+        <p class="legal-line">Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
     </footer>
 
-    <script src="main.js?v=20261227e" defer></script>
-    <script src="vendor/gsap.min.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
-    <script src="vendor/ScrollTrigger.min.js" defer onerror="document.documentElement.classList.remove('anim')"></script>
-    <script src="globe.js?v=20261227e" defer></script>
-    <script src="motion.js?v=20261227e" defer onerror="document.documentElement.classList.remove('anim')"></script>
+    <script src="main.js?v=20261227f" defer></script>
+    <script src="vendor/gsap.min.js" defer></script>
+    <script src="vendor/ScrollTrigger.min.js" defer></script>
+    <script src="globe.js?v=20261227f" defer></script>
+    <script src="motion.js?v=20261227f" defer></script>
 </body>
 </html>
