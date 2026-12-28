@@ -175,6 +175,7 @@
       card.querySelector("b").textContent = d.city;
       card.querySelector("figcaption span").textContent = d.coords;
       focus.querySelector("span").textContent = d.subject;
+      $(".hero-glow").src = buttons[i].querySelector("img").src;
       place();
       fly(origin, pts[i]);
     };

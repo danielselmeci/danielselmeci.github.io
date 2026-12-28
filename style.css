@@ -168,12 +168,25 @@ main:focus { outline: none; }
   .where span { display: none; }
   .frames button { flex: 0 0 4.75rem; height: 4.75rem; }
 }
+/* phones: the photograph ends above the name, so the name never covers its subject;
+   a soft, blurred copy carries its colours down behind the glass */
+.hero-glow { display: none; }
+.ex-view { margin-left: 0.35em; }
+@media (max-width: 599px) {
+  .hero-glow { display: block; position: absolute; z-index: -3; left: -10%; bottom: -10%; width: 120%; height: 70%; max-width: none; object-fit: cover; filter: blur(36px) saturate(1.4) brightness(0.6); }
+  .hero-photo { bottom: 24%; -webkit-mask: linear-gradient(#000 68%, transparent); mask: linear-gradient(#000 68%, transparent); }
+  .hero::after { background: linear-gradient(rgb(5 7 10 / 0.35), transparent 22%, transparent 45%, rgb(5 7 10 / 0.55) 70%, rgb(5 7 10 / 0.35)); }
+  .exif { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title link" "camera camera"; align-items: center; column-gap: 0.5rem; }
+  .ex-title { grid-area: title; }
+  .ex-link { grid-area: link; }
+  .ex-camera { grid-area: camera; font-size: min(0.6875rem, 2.75vw); }
+  .ex-view { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 /* short, narrow phones: keep the globe clear of the name */
 @media (max-width: 599px) and (max-height: 700px) {
   .hero h1 { font-size: 3.4rem; }
   .hero::before { display: none; }
   .where { top: calc(4.25rem + env(safe-area-inset-top)); width: 7rem; }
-  .ex-camera { display: none; }
   .frames button { flex-basis: 4rem; height: 4rem; }
 }
 /* a phone held sideways */
@@ -186,7 +199,7 @@ main:focus { outline: none; }
   .where { top: 4rem; width: 8rem; }
   .film { flex-direction: row; align-items: center; }
   .exif { flex: 0 0 15rem; }
-  .ex-camera { display: none; }
+  .ex-camera { font-size: 0.625rem; line-height: 1.4; }
   .frames { flex: 1; min-width: 0; }
   .frames button { height: 3.5rem; flex-basis: 3.5rem; }
 }
