@@ -1,4 +1,10 @@
 (() => {
+  /* ----- Phone menu: close it after choosing a link on the same page ----- */
+  const menu = document.getElementById("menu");
+  menu?.addEventListener("click", (e) => {
+    if (e.target.closest("a") && menu.matches(":popover-open")) menu.hidePopover();
+  });
+
   /* ----- Keep photos from being dragged out (light touch) ----- */
   document.addEventListener("dragstart", (e) => {
     if (e.target && e.target.closest && e.target.closest("img")) {
@@ -37,65 +43,6 @@
       setExhibitionsExpanded(!expanded);
     });
   }
-
-  /* ----- Nav ----- */
-  const nav = document.querySelector(".nav");
-  const navToggle = document.getElementById("navToggle");
-  const navMenu = document.getElementById("navMenu");
-
-  const setMenuOpen = (open, { restoreFocus = true } = {}) => {
-    if (!navMenu || !navToggle) return;
-    navMenu.classList.toggle("active", open);
-    navToggle.classList.toggle("active", open);
-    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-
-    document.documentElement.style.overflow = open ? "hidden" : "";
-
-    if (open) {
-      navMenu.querySelector("a")?.focus({ preventScroll: true });
-    } else if (restoreFocus) {
-      navToggle.focus();
-    }
-  };
-
-  if (navToggle && navMenu) {
-    navToggle.addEventListener("click", () => {
-      setMenuOpen(!navMenu.classList.contains("active"));
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!navMenu.classList.contains("active")) return;
-      if (navMenu.contains(e.target) || navToggle.contains(e.target)) return;
-      setMenuOpen(false);
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && navMenu.classList.contains("active")) setMenuOpen(false);
-    });
-
-    navMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setMenuOpen(false, { restoreFocus: false }));
-    });
-  }
-
-  // Hide the bar while reading down, bring it back on the way up.
-  let lastY = window.scrollY;
-  const onScrollNav = () => {
-    if (!nav) return;
-    const y = window.scrollY;
-    nav.classList.toggle("is-solid", y > window.innerHeight * 0.6);
-    if (Math.abs(y - lastY) < 6) return;
-    nav.classList.toggle("is-away", y > lastY && y > 120);
-    lastY = y;
-  };
-  onScrollNav();
-  window.addEventListener("scroll", onScrollNav, { passive: true });
-
-  // The menu only covers the page on small screens: release it when resized past that.
-  window.matchMedia("(min-width: 801px)").addEventListener("change", () => {
-    if (navMenu?.classList.contains("active")) setMenuOpen(false, { restoreFocus: false });
-  });
 
   /* ----- Press: copy a bio, and say so to screen readers ----- */
   const copyButtons = document.querySelectorAll(".copy-btn");
