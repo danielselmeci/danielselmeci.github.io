@@ -50,7 +50,8 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--deep); -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body { background: var(--deep); color: var(--white); font: 450 1rem/1.65 "Manrope", "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
+/* no ligatures: Manrope would turn "(c)" in a legal citation into a copyright sign */
+body { background: var(--deep); color: var(--white); font: 450 1rem/1.65 "Manrope", "Helvetica Neue", Arial, sans-serif; font-variant-ligatures: none; overflow-x: clip; }
 
 h1, h2, h3 { font-weight: 200; line-height: 1.05; letter-spacing: -0.045em; text-wrap: balance; }
 h1 b, h2 b { font-weight: 800; }
