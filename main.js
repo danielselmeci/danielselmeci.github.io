@@ -1,4 +1,10 @@
 (() => {
+  /* ----- Phone menu: close it after choosing a link on the same page ----- */
+  const menu = document.getElementById("menu");
+  menu?.addEventListener("click", (e) => {
+    if (e.target.closest("a") && menu.matches(":popover-open")) menu.hidePopover();
+  });
+
   /* ----- Keep photos from being dragged out (light touch) ----- */
   document.addEventListener("dragstart", (e) => {
     if (e.target && e.target.closest && e.target.closest("img")) {
