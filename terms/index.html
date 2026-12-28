@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3onyUbrQ7BDA9QljSYNcDxR3ACFiZoBZtfWZbHg2buk='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Terms for using danielselmeci.com, including photo copyright and licensing.">
@@ -23,36 +23,27 @@
     <link rel="apple-touch-icon" href="../images/icon512x512.png">
     <link rel="preload" href="../fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); addEventListener("error", (e) => { if (e.target.tagName === "SCRIPT") document.documentElement.classList.remove("anim"); }, true);</script>
-    <link rel="stylesheet" href="../style.css?v=20261227f">
+    <link rel="stylesheet" href="../style.css?v=20261228a">
     <link rel="canonical" href="https://danielselmeci.com/terms/">
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
-    <nav class="nav" aria-label="Main">
-        <a href="../" class="nav-brand">
-            <img src="../images/icon512x512.png" alt="" width="36" height="36">
-            <span>Daniel Selmeci</span>
-        </a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
-            <span></span>
-            <span></span>
-        </button>
-        <ul class="nav-menu" id="navMenu">
-            <li><a href="../" class="nav-link">Home</a></li>
-            <li><a href="../about/" class="nav-link">About</a></li>
-            <li><a href="../#work" class="nav-link">Work</a></li>
-            <li><a href="../photography/" class="nav-link">Photography</a></li>
-            <li><a href="./" class="nav-link">Press</a></li>
-            <li><a href="../#contact" class="nav-link">Contact</a></li>
-        </ul>
-    </nav>
+    <header class="top">
+        <a href="../" class="brand"><img src="../images/icon512x512.png" alt="" width="30" height="30"><span>Daniel Selmeci</span></a>
+        <nav class="dock glass" aria-label="Main">
+            <a href="../#work">Work</a>
+            <a href="../photography/">Photos</a>
+            <a href="../about/">About</a>
+            <a href="../press/">Press</a>
+            <a href="../#contact">Hello</a>
+        </nav>
+    </header>
 
     <main id="main" tabindex="-1" class="legal">
     <img class="room" src="../images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-large.webp" alt="" width="2000" height="1332" draggable="false">
     <header class="press-top">
         <h1>Terms and conditions</h1>
-        <p>The rules for using this site and the photographs on it. Last updated: December 27, 2026.</p>
+        <p>The rules for using this site and the photographs on it. Last updated: December 28, 2026.</p>
     </header>
     <div class="band legal-body">
         <section class="sheet glass legal-block">
@@ -85,7 +76,7 @@
             <h2>Trademarks and third-party work</h2>
             <div>
 <p>Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Other names belong to their owners. Mentioning or linking to a company, gallery or publication does not mean that it endorses this site.</p>
-<p>The site uses the fonts Archivo and Sora under the SIL Open Font License, GSAP under its standard licence, and public-domain map data from Natural Earth.</p>
+<p>The site uses the fonts Archivo and Sora under the SIL Open Font License, and public-domain map data from Natural Earth.</p>
             </div>
         </section>
         <section class="sheet glass legal-block">
@@ -118,14 +109,6 @@
 
     <footer class="footer">
         <p>&copy; 2026 <a href="../about/">Daniel Selmeci</a>. All rights reserved.</p>
-        <div class="links">
-            <a href="../">Home</a>
-            <a href="../about/">About</a>
-            <a href="../#work">Work</a>
-            <a href="../photography/">Photography</a>
-            <a href="../press/">Press</a>
-            <a href="../#contact">Contact</a>
-        </div>
         <nav class="links legal-links" aria-label="Legal">
             <a href="../privacy/">Privacy</a>
             <a href="../cookies/">Cookies</a>
@@ -135,9 +118,6 @@
         </nav>
     </footer>
 
-    <script src="../main.js?v=20261227f" defer></script>
-    <script src="../vendor/gsap.min.js" defer></script>
-    <script src="../vendor/ScrollTrigger.min.js" defer></script>
-    <script src="../motion.js?v=20261227f" defer></script>
+    <script src="../main.js?v=20261228a" defer></script>
 </body>
 </html>

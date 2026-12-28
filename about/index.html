@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3onyUbrQ7BDA9QljSYNcDxR3ACFiZoBZtfWZbHg2buk='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="About Daniel Selmeci — tech entrepreneur, award-recognized photographer, founder of Polymath Sphere LLC and Go: TravelApp.">
@@ -29,8 +29,7 @@
     <link rel="preload" href="../fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../images/daniel-selmeci-headshot-720.webp" as="image" type="image/webp" fetchpriority="high">
-    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); addEventListener("error", (e) => { if (e.target.tagName === "SCRIPT") document.documentElement.classList.remove("anim"); }, true);</script>
-    <link rel="stylesheet" href="../style.css?v=20261227f">
+    <link rel="stylesheet" href="../style.css?v=20261228a">
     <link rel="canonical" href="https://danielselmeci.com/about/">
 
     <!-- Structured data describing Daniel Selmeci and related projects -->
@@ -177,24 +176,16 @@
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
-    <nav class="nav" aria-label="Main">
-        <a href="../" class="nav-brand">
-            <img src="../images/icon512x512.png" alt="" width="36" height="36">
-            <span>Daniel Selmeci</span>
-        </a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
-            <span></span>
-            <span></span>
-        </button>
-        <ul class="nav-menu" id="navMenu">
-            <li><a href="../" class="nav-link">Home</a></li>
-            <li><a href="./" class="nav-link active" aria-current="page">About</a></li>
-            <li><a href="../#work" class="nav-link">Work</a></li>
-            <li><a href="../photography/" class="nav-link">Photography</a></li>
-            <li><a href="../press/" class="nav-link">Press</a></li>
-            <li><a href="../#contact" class="nav-link">Contact</a></li>
-        </ul>
-    </nav>
+    <header class="top">
+        <a href="../" class="brand"><img src="../images/icon512x512.png" alt="" width="30" height="30"><span>Daniel Selmeci</span></a>
+        <nav class="dock glass" aria-label="Main">
+            <a href="../#work">Work</a>
+            <a href="../photography/">Photos</a>
+            <a href="../about/" aria-current="page">About</a>
+            <a href="../press/">Press</a>
+            <a href="../#contact">Hello</a>
+        </nav>
+    </header>
 
     <main id="main" tabindex="-1">
     <img class="room" src="../images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-large.webp" alt="" width="2000" height="1332" draggable="false">
@@ -233,7 +224,7 @@
     </section>
 
     <section class="band sheet glass">
-        <div class="head"><h2 class="slide">Three lines of work</h2></div>
+        <div class="head"><h2>Three lines of work</h2></div>
         <div class="three cards">
             <div>
                 <h3>Travel technology</h3>
@@ -251,7 +242,7 @@
     </section>
 
     <section class="band sheet glass">
-        <div class="head"><h2 class="slide">What stands so far</h2></div>
+        <div class="head"><h2>What stands so far</h2></div>
         <!-- One <li> per milestone: tag, title, detail, link -->
         <ul class="rows">
             <li>
@@ -319,7 +310,7 @@
 
     <section class="band sheet glass" id="exhibitions">
         <div class="head split">
-            <h2 class="slide">On gallery walls</h2>
+            <h2>On gallery walls</h2>
             <p>20 exhibitions in 16 cities across five continents, 2022–2027.</p>
         </div>
             <div class="exhibition-map" id="exhibitionMap">
@@ -485,7 +476,7 @@
 
     <section class="band sheet glass">
         <div class="head split">
-            <h2 class="slide">Elsewhere online</h2>
+            <h2>Elsewhere online</h2>
             <p>Photography, ventures, and travel — pick the channel that fits.</p>
         </div>
         <div class="platforms">
@@ -519,14 +510,6 @@
 
     <footer class="footer">
         <p>&copy; 2026 <a href="../about/">Daniel Selmeci</a>. All rights reserved.</p>
-        <div class="links">
-            <a href="../">Home</a>
-            <a href="../about/">About</a>
-            <a href="../#work">Work</a>
-            <a href="../photography/">Photography</a>
-            <a href="../press/">Press</a>
-            <a href="../#contact">Contact</a>
-        </div>
         <nav class="links legal-links" aria-label="Legal">
             <a href="../privacy/">Privacy</a>
             <a href="../cookies/">Cookies</a>
@@ -537,9 +520,6 @@
         <p class="legal-line">Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
     </footer>
 
-    <script src="../main.js?v=20261227f" defer></script>
-    <script src="../vendor/gsap.min.js" defer></script>
-    <script src="../vendor/ScrollTrigger.min.js" defer></script>
-    <script src="../motion.js?v=20261227f" defer></script>
+    <script src="../main.js?v=20261228a" defer></script>
 </body>
 </html>

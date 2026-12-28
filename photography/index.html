@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3onyUbrQ7BDA9QljSYNcDxR3ACFiZoBZtfWZbHg2buk='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Photography by Daniel Selmeci: the Golden series (Havana, San Francisco, Berlin) and the Blue series (Blautopf, San Francisco), with location and camera details for every frame.">
@@ -23,8 +23,7 @@
     <link rel="apple-touch-icon" href="../images/icon512x512.png">
     <link rel="preload" href="../fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); addEventListener("error", (e) => { if (e.target.tagName === "SCRIPT") document.documentElement.classList.remove("anim"); }, true);</script>
-    <link rel="stylesheet" href="../style.css?v=20261227f">
+    <link rel="stylesheet" href="../style.css?v=20261228a">
     <link rel="canonical" href="https://danielselmeci.com/photography/">
 
     <script type="application/ld+json">
@@ -798,28 +797,18 @@
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
-    <nav class="nav" aria-label="Main">
-        <a href="../" class="nav-brand">
-            <img src="../images/icon512x512.png" alt="" width="36" height="36">
-            <span>Daniel Selmeci</span>
-        </a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
-            <span></span>
-            <span></span>
-        </button>
-        <ul class="nav-menu" id="navMenu">
-            <li><a href="../" class="nav-link">Home</a></li>
-            <li><a href="../about/" class="nav-link">About</a></li>
-            <li><a href="../#work" class="nav-link">Work</a></li>
-            <li><a href="./" class="nav-link active" aria-current="page">Photography</a></li>
-            <li><a href="../press/" class="nav-link">Press</a></li>
-            <li><a href="../#contact" class="nav-link">Contact</a></li>
-        </ul>
-    </nav>
+    <header class="top">
+        <a href="../" class="brand"><img src="../images/icon512x512.png" alt="" width="30" height="30"><span>Daniel Selmeci</span></a>
+        <nav class="dock glass" aria-label="Main">
+            <a href="../#work">Work</a>
+            <a href="../photography/" aria-current="page">Photos</a>
+            <a href="../about/">About</a>
+            <a href="../press/">Press</a>
+            <a href="../#contact">Hello</a>
+        </nav>
+    </header>
 
     <main id="main" tabindex="-1">
-    <img class="room" src="../images/room-gold.webp" alt="" width="320" height="481">
-    <img class="room room-blue" src="../images/room-blue.webp" alt="" width="320" height="213">
     <header>
         <h1 class="duo">
             <a href="#golden-series"><img src="../images/photography/daniel-selmeci-golden-capitolio-havana-large.webp?v=2" alt="" width="1331" height="2000" fetchpriority="high" draggable="false"><span>Gold</span></a>
@@ -833,7 +822,7 @@
 
     <section class="band" id="golden-series" style="padding-top: 3rem">
         <div class="head split">
-            <h2 class="slide">Cities in gold</h2>
+            <h2>Cities in gold</h2>
             <div>
                 <p>Old towers, gold and warm light, from Havana and San Francisco to a frozen Berlin.</p>
                 <p class="small">Golden series · 5 photographs · Cuba, United States, Germany</p>
@@ -900,7 +889,7 @@
 
     <section class="band" id="blue-series">
         <div class="head split">
-            <h2 class="slide">Into the blue</h2>
+            <h2>Into the blue</h2>
             <div>
                 <p>Turquoise water, cool shadows and blue hour, from the Blautopf spring to San Francisco.</p>
                 <p class="small">Blue series · 4 photographs · Germany, United States</p>
@@ -991,14 +980,6 @@
 
     <footer class="footer">
         <p>&copy; 2026 <a href="../about/">Daniel Selmeci</a>. All rights reserved.</p>
-        <div class="links">
-            <a href="../">Home</a>
-            <a href="../about/">About</a>
-            <a href="../#work">Work</a>
-            <a href="../photography/">Photography</a>
-            <a href="../press/">Press</a>
-            <a href="../#contact">Contact</a>
-        </div>
         <nav class="links legal-links" aria-label="Legal">
             <a href="../privacy/">Privacy</a>
             <a href="../cookies/">Cookies</a>
@@ -1008,10 +989,7 @@
         </nav>
     </footer>
 
-    <script src="../main.js?v=20261227f" defer></script>
-    <script src="../vendor/gsap.min.js" defer></script>
-    <script src="../vendor/ScrollTrigger.min.js" defer></script>
-    <script src="../motion.js?v=20261227f" defer></script>
-    <script src="../gallery.js?v=20261227f" defer></script>
+    <script src="../main.js?v=20261228a" defer></script>
+    <script src="../gallery.js?v=20261228a" defer></script>
 </body>
 </html>

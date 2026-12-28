@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3onyUbrQ7BDA9QljSYNcDxR3ACFiZoBZtfWZbHg2buk='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Daniel Selmeci — tech entrepreneur and award-recognized photographer. Founder of Polymath Sphere LLC and Go: TravelApp.">
@@ -29,8 +29,7 @@
     <link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" type="image/webp" href="images/hero-water.webp" fetchpriority="high">
-    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); addEventListener("error", (e) => { if (e.target.tagName === "SCRIPT") document.documentElement.classList.remove("anim"); }, true);</script>
-    <link rel="stylesheet" href="style.css?v=20261227f">
+    <link rel="stylesheet" href="style.css?v=20261228a">
     <link rel="canonical" href="https://danielselmeci.com/">
 
     <script type="application/ld+json">
@@ -162,180 +161,51 @@
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
-    <nav class="nav" aria-label="Main">
-        <a href="./" class="nav-brand">
-            <img src="images/icon512x512.png" alt="" width="36" height="36">
-            <span>Daniel Selmeci</span>
-        </a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
-            <span></span>
-            <span></span>
-        </button>
-        <ul class="nav-menu" id="navMenu">
-            <li><a href="./" class="nav-link active" aria-current="page">Home</a></li>
-            <li><a href="about/" class="nav-link">About</a></li>
-            <li><a href="#work" class="nav-link">Work</a></li>
-            <li><a href="photography/" class="nav-link">Photography</a></li>
-            <li><a href="press/" class="nav-link">Press</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-    </nav>
+    <header class="top">
+        <a href="./" class="brand"><img src="images/icon512x512.png" alt="" width="30" height="30"><span>Daniel Selmeci</span></a>
+        <nav class="dock glass" aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="photography/">Photos</a>
+            <a href="about/">About</a>
+            <a href="press/">Press</a>
+            <a href="#contact">Hello</a>
+        </nav>
+    </header>
 
     <main id="main" tabindex="-1">
-    <!-- One photograph split into depth layers: water, far twigs, the name, near branch.
-         All layers must keep identical proportions and object-position. -->
-    <div class="hero-track">
+    <!-- One photograph split into depth layers: water, far twigs, the name, near branch. -->
     <section class="hero">
         <img class="hero-layer hero-water" src="images/hero-water.webp" alt="" width="1600" height="1066" fetchpriority="high" draggable="false">
         <img class="hero-layer hero-back" src="images/hero-back-2000.webp" srcset="images/hero-back-1200.webp 1200w, images/hero-back-2000.webp 2000w" sizes="max(118vw, 150vh)" alt="" width="2000" height="1332" draggable="false">
-        <h1 class="hero-title" aria-label="Daniel Selmeci"><span aria-hidden="true"><span class="word"><span style="--i: 0">D</span><span style="--i: 1">a</span><span style="--i: 2">n</span><span style="--i: 3">i</span><span style="--i: 4">e</span><span style="--i: 5">l</span></span><span class="word"><span style="--i: 6">S</span><span style="--i: 7">e</span><span style="--i: 8">l</span><span style="--i: 9">m</span><span style="--i: 10">e</span><span style="--i: 11">c</span><span style="--i: 12">i</span></span></span></h1>
+        <h1 class="hero-title" aria-label="Daniel Selmeci"><span aria-hidden="true">Daniel</span><span aria-hidden="true">Selmeci</span></h1>
         <img class="hero-layer hero-front" src="images/hero-front-2000.webp" srcset="images/hero-front-1200.webp 1200w, images/hero-front-2000.webp 2000w" sizes="max(118vw, 150vh)" alt="" width="2000" height="1332" draggable="false">
         <div class="hero-copy">
             <p>Tech entrepreneur &amp; award-recognized photographer</p>
             <div class="hero-cta">
-                <a href="about/" class="btn">My story</a>
-                <a href="#work" class="btn line">See the work</a>
-            </div>
-        </div>
-    </section>
-    </div>
-
-    <section class="band statement">
-        <div class="say glass"><p class="lead">
-            I design products for travelers — and photograph the places that teach me what those products should feel like.
-            Founder of <a href="https://polymathsphere.com" target="_blank" rel="noopener">Polymath Sphere LLC</a>.
-            Creator of <a href="https://gotravelapp.com" target="_blank" rel="noopener">Go: TravelApp</a>.
-        </p></div>
-    </section>
-
-    <section class="world" id="world">
-        <div class="world-stage">
-            <canvas class="world-globe" aria-hidden="true"></canvas>
-            <div class="world-pins" aria-hidden="true"><i class="pin"><b>Blaubeuren</b></i><i class="pin"><b>Berlin</b></i><i class="pin"><b>San Francisco</b></i><i class="pin"><b>Havana</b></i>
-                <svg class="plane" viewBox="0 0 24 24" width="30" height="30"><path fill="#fff" d="M22 12c0-.9-.9-1.5-2-1.5h-5.2L9.5 2H7.4l2.6 8.5H5.3L3.6 8.2H2L3.1 12 2 15.8h1.6l1.7-2.3H10L7.4 22h2.1l5.3-8.5H20c1.1 0 2-.6 2-1.5z"/></svg>
-            </div>
-            <div class="world-intro">
-                <h2>Every frame has a place</h2>
-                <p>Two series, Gold and Blue: warm light on old towers, and the cool blues of water and dusk. Fly to where each photograph was taken.</p>
-                <a class="btn line" href="photography/">Open the gallery</a>
-            </div>
-            <div class="stops">
-                <article class="stop" data-lon="9.7848" data-lat="48.4173">
-                    <div class="stop-name"><h3>Blaubeuren</h3><p>Germany<br>48.4173° N, 9.7848° E</p></div>
-                    <div class="shots" data-n="3">
-                        <a class="shot glass" href="photography/#the-blue-spring-blaubeuren"><img src="images/photography/daniel-selmeci-the-blue-spring-blaubeuren-900.webp" alt="Aerial view of the Blautopf spring in Blaubeuren, a deep turquoise pool in dense forest" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>The Blue Spring</span></a>
-                        <a class="shot glass" href="photography/#red-in-the-blue-blaubeuren"><img src="images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-900.webp" alt="A single red yew berry in front of the turquoise water of the Blautopf" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Red in the Blue</span></a>
-                        <a class="shot glass" href="photography/#yew-over-blue-water-blaubeuren"><img src="images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-900.webp" alt="Yew branches over the deep cyan water of the Blautopf" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Yew over Blue Water</span></a>
-                    </div>
-                </article>
-                <article class="stop" data-lon="13.3501" data-lat="52.5145">
-                    <div class="stop-name"><h3>Berlin</h3><p>Germany<br>52.5145° N, 13.3501° E</p></div>
-                    <div class="shots" data-n="1">
-                        <a class="shot glass" href="photography/#gold-above-the-frost-berlin"><img src="images/photography/daniel-selmeci-gold-above-the-frost-berlin-900.webp" alt="Aerial view of the golden Victory Column above the frosted Tiergarten" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Gold Above the Frost</span></a>
-                    </div>
-                </article>
-                <article class="stop" data-lon="-122.4016" data-lat="37.7891">
-                    <div class="stop-name"><h3>San Francisco</h3><p>United States<br>37.7891° N, 122.4016° W</p></div>
-                    <div class="shots" data-n="3">
-                        <a class="shot glass" href="photography/#hobart-at-dusk-san-francisco"><img src="images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-800.webp?v=2" alt="The historic Hobart Building in warm dusk light" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Hobart at Dusk</span></a>
-                        <a class="shot glass" href="photography/#beaux-arts-on-market-san-francisco"><img src="images/photography/daniel-selmeci-beaux-arts-on-market-san-francisco-800.webp" alt="The ornate tower of the Humboldt Bank Building" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Beaux-Arts on Market</span></a>
-                        <a class="shot glass" href="photography/#blue-hour-salesforce-tower-san-francisco"><img src="images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-800.webp" alt="Salesforce Tower at blue hour" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Blue Hour, Salesforce Tower</span></a>
-                    </div>
-                </article>
-                <article class="stop" data-lon="-82.3596" data-lat="23.1352">
-                    <div class="stop-name"><h3>Havana</h3><p>Cuba<br>23.1352° N, 82.3596° W</p></div>
-                    <div class="shots" data-n="2">
-                        <a class="shot glass" href="photography/#golden-capitolio-havana"><img src="images/photography/daniel-selmeci-golden-capitolio-havana-800.webp?v=2" alt="The golden dome of El Capitolio under soft evening clouds" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Golden Capitolio</span></a>
-                        <a class="shot glass" href="photography/#telephone-tower-havana"><img src="images/photography/daniel-selmeci-telephone-tower-havana-800.webp?v=3" alt="Ornate tower of the old telephone company building" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>The Telephone Tower</span></a>
-                    </div>
-                </article>
+                <a href="#work" class="btn">What I build</a>
+                <a href="#places" class="btn line">What I photograph</a>
             </div>
         </div>
     </section>
 
-    <section id="photography" class="journey">
-        <div class="frames"><div class="stage">
-        <div class="frame">
-            <img class="frame-room" src="images/room-rabbit.webp" alt="" width="320" height="180" loading="lazy">
-            <div class="plate glass plate-intro">
-                <h2>Frames from a life in motion</h2>
-                <p>Wildlife and landscape frames, each a Shoot The Frame finalist — shot with a Nikon D780 and DJI Mavic 2 Pro.</p>
-                <a class="btn line" href="https://shoottheframe.com/photographers/daniel-selmeci/" target="_blank" rel="noopener">See the finalist profile</a>
-            </div>
-        </div>
-        <article class="frame">
-            <img class="frame-room" src="images/room-squirrel.webp" alt="" width="320" height="213" loading="lazy">
-            <div class="plate glass tall">
-            <a class="pic" href="https://shoottheframe.com/the-archive/2024/wildlife/red-squirrel-by-daniel-selmeci/" target="_blank" rel="noopener">
-                <img src="images/daniel-selmeci-red-squirrel-700.webp" alt="Red squirrel in Mannheim, photographed by Daniel Selmeci" width="700" height="874" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <div>
-                <h3><a href="https://shoottheframe.com/the-archive/2024/wildlife/red-squirrel-by-daniel-selmeci/" target="_blank" rel="noopener">Red Squirrel</a></h3>
-                <p>Wildlife · Finalist, Sep 2024</p>
-                <a class="link" href="https://shoottheframe.com/the-archive/2024/wildlife/red-squirrel-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
-            </div>
-            </div>
-        </article>
-        <article class="frame">
-            <img class="frame-room" src="images/room-castle.webp" alt="" width="320" height="213" loading="lazy">
-            <div class="plate glass">
-            <a class="pic" href="https://shoottheframe.com/the-archive/2024/landscape/castle-in-the-forest-by-daniel-selmeci/" target="_blank" rel="noopener">
-                <img src="images/daniel-selmeci-castle-in-the-forest-900.webp" alt="Castle in the forest, landscape photograph by Daniel Selmeci" width="900" height="599" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <div>
-                <h3><a href="https://shoottheframe.com/the-archive/2024/landscape/castle-in-the-forest-by-daniel-selmeci/" target="_blank" rel="noopener">Castle in the forest</a></h3>
-                <p>Landscape · Finalist, Sep 2024</p>
-                <a class="link" href="https://shoottheframe.com/the-archive/2024/landscape/castle-in-the-forest-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
-            </div>
-            </div>
-        </article>
-        <article class="frame">
-            <img class="frame-room" src="images/room-lake.webp" alt="" width="320" height="213" loading="lazy">
-            <div class="plate glass">
-            <a class="pic" href="https://shoottheframe.com/the-archive/2024/landscape/green-lake-by-daniel-selmeci/" target="_blank" rel="noopener">
-                <img src="images/daniel-selmeci-green-lake-1080.webp" alt="Green Lake with emerald-green water, landscape photograph by Daniel Selmeci" width="1080" height="719" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <div>
-                <h3><a href="https://shoottheframe.com/the-archive/2024/landscape/green-lake-by-daniel-selmeci/" target="_blank" rel="noopener">Green Lake</a></h3>
-                <p>Landscape · Finalist, Aug 2024</p>
-                <a class="link" href="https://shoottheframe.com/the-archive/2024/landscape/green-lake-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
-            </div>
-            </div>
-        </article>
-        <article class="frame">
-            <img class="frame-room" src="images/room-rabbit.webp" alt="" width="320" height="213" loading="lazy">
-            <div class="plate glass">
-            <a class="pic" href="https://shoottheframe.com/the-archive/2024/wildlife/rabbit-in-the-morning-sunshine-by-daniel-selmeci/" target="_blank" rel="noopener">
-                <img src="images/daniel-selmeci-rabbit-in-the-morning-sunshine-1400.webp" alt="Rabbit in the morning sunshine, wildlife photograph by Daniel Selmeci" width="1400" height="788" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <div>
-                <h3><a href="https://shoottheframe.com/the-archive/2024/wildlife/rabbit-in-the-morning-sunshine-by-daniel-selmeci/" target="_blank" rel="noopener">Rabbit in the morning sunshine</a></h3>
-                <p>Wildlife · Finalist, Oct 2024</p>
-                <a class="link" href="https://shoottheframe.com/the-archive/2024/wildlife/rabbit-in-the-morning-sunshine-by-daniel-selmeci/" target="_blank" rel="noopener">View on Shoot The Frame</a>
-            </div>
-            </div>
-        </article>
-        </div></div>
+    <section class="sec intro">
+        <p class="lead">I design products for travelers, and photograph the places that teach me what those products should feel like. Founder of <a href="https://polymathsphere.com" target="_blank" rel="noopener">Polymath Sphere LLC</a>, creator of <a href="https://gotravelapp.com" target="_blank" rel="noopener">Go: TravelApp</a> and TripLog Mini.</p>
+        <ul class="stats">
+            <li><b>2</b> <span>iOS apps for travelers</span></li>
+            <li><b>4×</b> <span>Shoot The Frame finalist</span></li>
+            <li><b>20</b> <span>group exhibitions since 2022</span></li>
+            <li><b>16</b> <span>exhibition cities</span></li>
+        </ul>
     </section>
 
-    <section class="band ventures" id="work">
-        <img class="ventures-photo" src="images/photography/daniel-selmeci-the-blue-spring-blaubeuren-large.webp" alt="" width="1500" height="844" loading="lazy" decoding="async" draggable="false">
-        <div class="venture-head glass">
-            <h2>Built from the road up</h2>
+    <section class="sec has-backdrop" id="work" aria-labelledby="work-title">
+        <div class="backdrop"><picture><source media="(max-width: 860px)" srcset="images/photography/daniel-selmeci-the-blue-spring-blaubeuren-900.webp"><img src="images/photography/daniel-selmeci-the-blue-spring-blaubeuren-large.webp" alt="" width="1500" height="844" loading="lazy" decoding="async" draggable="false"></picture></div>
+        <div class="sec-head">
+            <h2 id="work-title">Things I build</h2>
             <p>A studio and two apps shaped by real miles, not slide decks.</p>
         </div>
-
-        <div class="venture-grid">
-        <article class="venture glass">
-            <img src="images/polymath-sphere-icon.webp" alt="Polymath Sphere logo" width="88" height="88" loading="lazy" draggable="false">
-            <h3>Polymath Sphere LLC</h3>
-            <div>
-                <p>My studio for creative-technical work — shipping digital tools where product craft and visual thinking meet.</p>
-                <div class="links"><a href="https://polymathsphere.com" target="_blank" rel="noopener">Visit Polymath Sphere</a></div>
-            </div>
-        </article>
-
-        <article class="venture glass">
+        <div class="bento">
+        <article class="venture glass feature">
             <img src="images/go-travelapp-icon.webp?v=2" alt="Go: TravelApp app icon" width="88" height="88" loading="lazy" decoding="async" draggable="false">
             <h3>Go: TravelApp</h3>
             <div>
@@ -347,7 +217,6 @@
                 <p class="small">Travel · iOS · Ages 16+</p>
             </div>
         </article>
-
         <article class="venture glass">
             <img src="images/triplog-mini-icon.webp?v=2" alt="TripLog Mini app icon" width="88" height="88" loading="lazy" decoding="async" draggable="false">
             <h3>TripLog Mini</h3>
@@ -357,6 +226,123 @@
                 <p class="small">Travel · iOS</p>
             </div>
         </article>
+        <article class="venture glass">
+            <img src="images/polymath-sphere-icon.webp" alt="Polymath Sphere logo" width="88" height="88" loading="lazy" draggable="false">
+            <h3>Polymath Sphere LLC</h3>
+            <div>
+                <p>My studio for creative-technical work — shipping digital tools where product craft and visual thinking meet.</p>
+                <div class="links"><a href="https://polymathsphere.com" target="_blank" rel="noopener">Visit Polymath Sphere</a></div>
+            </div>
+        </article>
+        </div>
+    </section>
+
+    <section class="sec places" id="places" aria-labelledby="places-title">
+        <div class="places-grid">
+            <div class="sec-head">
+                <h2 id="places-title">Every frame has a place</h2>
+                <p>Nine photographs from four places. Pick a city and fly there, or turn the globe.</p>
+            </div>
+            <div class="globe-box">
+                <canvas class="globe" aria-hidden="true"></canvas>
+                <button class="tour glass" type="button" hidden>Play the route</button>
+            </div>
+            <div class="route">
+                <div class="cities" role="group" aria-label="Choose a city">
+                    <button type="button" aria-pressed="true">Blaubeuren</button>
+                    <button type="button" aria-pressed="false">Berlin</button>
+                    <button type="button" aria-pressed="false">San Francisco</button>
+                    <button type="button" aria-pressed="false">Havana</button>
+                </div>
+                <div class="route-list">
+                    <article class="place glass" data-lon="9.7848" data-lat="48.4173">
+                        <h3>Blaubeuren</h3>
+                        <p>Germany · 48.4173° N, 9.7848° E</p>
+                        <div class="shots" data-n="3">
+                        <a class="shot" href="photography/#the-blue-spring-blaubeuren"><img src="images/thumbs/the-blue-spring-blaubeuren.webp" srcset="images/thumbs/the-blue-spring-blaubeuren.webp 420w, images/photography/daniel-selmeci-the-blue-spring-blaubeuren-900.webp 900w" sizes="(min-width: 960px) 12vw, (min-width: 620px) 30vw, 28vw" alt="Aerial view of the Blautopf spring in Blaubeuren, a deep turquoise pool in dense forest" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>The Blue Spring</span></a>
+                        <a class="shot" href="photography/#red-in-the-blue-blaubeuren"><img src="images/thumbs/red-in-the-blue-blaubeuren.webp" srcset="images/thumbs/red-in-the-blue-blaubeuren.webp 420w, images/photography/daniel-selmeci-red-in-the-blue-blaubeuren-900.webp 900w" sizes="(min-width: 960px) 12vw, (min-width: 620px) 30vw, 28vw" alt="A single red yew berry in front of the turquoise water of the Blautopf" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Red in the Blue</span></a>
+                        <a class="shot" href="photography/#yew-over-blue-water-blaubeuren"><img src="images/thumbs/yew-over-blue-water-blaubeuren.webp" srcset="images/thumbs/yew-over-blue-water-blaubeuren.webp 420w, images/photography/daniel-selmeci-yew-over-blue-water-blaubeuren-900.webp 900w" sizes="(min-width: 960px) 12vw, (min-width: 620px) 30vw, 28vw" alt="Yew branches over the deep cyan water of the Blautopf" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Yew over Blue Water</span></a>
+                        </div>
+                    </article>
+                    <article class="place glass" data-lon="13.3501" data-lat="52.5145">
+                        <h3>Berlin</h3>
+                        <p>Germany · 52.5145° N, 13.3501° E</p>
+                        <div class="shots" data-n="1">
+                        <a class="shot" href="photography/#gold-above-the-frost-berlin"><img src="images/thumbs/gold-above-the-frost-berlin.webp" srcset="images/thumbs/gold-above-the-frost-berlin.webp 420w, images/photography/daniel-selmeci-gold-above-the-frost-berlin-900.webp 900w" sizes="(min-width: 960px) 36vw, 88vw" alt="Aerial view of the golden Victory Column above the frosted Tiergarten" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Gold Above the Frost</span></a>
+                        </div>
+                    </article>
+                    <article class="place glass" data-lon="-122.4016" data-lat="37.7891">
+                        <h3>San Francisco</h3>
+                        <p>United States · 37.7891° N, 122.4016° W</p>
+                        <div class="shots" data-n="3">
+                        <a class="shot" href="photography/#hobart-at-dusk-san-francisco"><img src="images/thumbs/hobart-at-dusk-san-francisco.webp" srcset="images/thumbs/hobart-at-dusk-san-francisco.webp 420w, images/photography/daniel-selmeci-hobart-at-dusk-san-francisco-800.webp?v=2 800w" sizes="(min-width: 960px) 12vw, (min-width: 620px) 30vw, 28vw" alt="The historic Hobart Building in warm dusk light" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Hobart at Dusk</span></a>
+                        <a class="shot" href="photography/#beaux-arts-on-market-san-francisco"><img src="images/thumbs/beaux-arts-on-market-san-francisco.webp" srcset="images/thumbs/beaux-arts-on-market-san-francisco.webp 420w, images/photography/daniel-selmeci-beaux-arts-on-market-san-francisco-800.webp 800w" sizes="(min-width: 960px) 12vw, (min-width: 620px) 30vw, 28vw" alt="The ornate tower of the Humboldt Bank Building" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Beaux-Arts on Market</span></a>
+                        <a class="shot" href="photography/#blue-hour-salesforce-tower-san-francisco"><img src="images/thumbs/blue-hour-salesforce-tower-san-francisco.webp" srcset="images/thumbs/blue-hour-salesforce-tower-san-francisco.webp 420w, images/photography/daniel-selmeci-blue-hour-salesforce-tower-san-francisco-800.webp 800w" sizes="(min-width: 960px) 12vw, (min-width: 620px) 30vw, 28vw" alt="Salesforce Tower at blue hour" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Blue Hour, Salesforce Tower</span></a>
+                        </div>
+                    </article>
+                    <article class="place glass" data-lon="-82.3596" data-lat="23.1352">
+                        <h3>Havana</h3>
+                        <p>Cuba · 23.1352° N, 82.3596° W</p>
+                        <div class="shots" data-n="2">
+                        <a class="shot" href="photography/#golden-capitolio-havana"><img src="images/thumbs/golden-capitolio-havana.webp" srcset="images/thumbs/golden-capitolio-havana.webp 420w, images/photography/daniel-selmeci-golden-capitolio-havana-800.webp?v=2 800w" sizes="(min-width: 960px) 12vw, (min-width: 620px) 30vw, 28vw" alt="The golden dome of El Capitolio under soft evening clouds" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>Golden Capitolio</span></a>
+                        <a class="shot" href="photography/#telephone-tower-havana"><img src="images/thumbs/telephone-tower-havana.webp" srcset="images/thumbs/telephone-tower-havana.webp 420w, images/photography/daniel-selmeci-telephone-tower-havana-800.webp?v=3 800w" sizes="(min-width: 960px) 12vw, (min-width: 620px) 30vw, 28vw" alt="Ornate tower of the old telephone company building" width="600" height="800" loading="lazy" decoding="async" draggable="false"><span>The Telephone Tower</span></a>
+                        </div>
+                    </article>
+                </div>
+                <a class="btn line" href="photography/">Open the full gallery</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="sec" id="photography" aria-labelledby="frames-title">
+        <div class="sec-head">
+            <h2 id="frames-title">Selected frames</h2>
+            <p>Four Shoot The Frame finalists, shot with a Nikon D780 and DJI Mavic 2 Pro. <a href="https://shoottheframe.com/photographers/daniel-selmeci/" target="_blank" rel="noopener">See the finalist profile</a></p>
+        </div>
+        <ul class="rail">
+            <li style="--ar: 0.801"><a href="https://shoottheframe.com/the-archive/2024/wildlife/red-squirrel-by-daniel-selmeci/" target="_blank" rel="noopener">
+                <img src="images/daniel-selmeci-red-squirrel-700.webp" alt="Red squirrel in Mannheim, photographed by Daniel Selmeci" width="700" height="874" loading="lazy" decoding="async" draggable="false">
+                <h3>Red Squirrel</h3>
+                <p>Wildlife · Finalist, Sep 2024</p>
+            </a></li>
+            <li style="--ar: 1.503"><a href="https://shoottheframe.com/the-archive/2024/landscape/castle-in-the-forest-by-daniel-selmeci/" target="_blank" rel="noopener">
+                <img src="images/daniel-selmeci-castle-in-the-forest-900.webp" alt="Castle in the forest, landscape photograph by Daniel Selmeci" width="900" height="599" loading="lazy" decoding="async" draggable="false">
+                <h3>Castle in the forest</h3>
+                <p>Landscape · Finalist, Sep 2024</p>
+            </a></li>
+            <li style="--ar: 1.502"><a href="https://shoottheframe.com/the-archive/2024/landscape/green-lake-by-daniel-selmeci/" target="_blank" rel="noopener">
+                <img src="images/daniel-selmeci-green-lake-1080.webp" alt="Green Lake with emerald-green water, landscape photograph by Daniel Selmeci" width="1080" height="719" loading="lazy" decoding="async" draggable="false">
+                <h3>Green Lake</h3>
+                <p>Landscape · Finalist, Aug 2024</p>
+            </a></li>
+            <li style="--ar: 1.777"><a href="https://shoottheframe.com/the-archive/2024/wildlife/rabbit-in-the-morning-sunshine-by-daniel-selmeci/" target="_blank" rel="noopener">
+                <img src="images/daniel-selmeci-rabbit-in-the-morning-sunshine-1400.webp" alt="Rabbit in the morning sunshine, wildlife photograph by Daniel Selmeci" width="1400" height="788" loading="lazy" decoding="async" draggable="false">
+                <h3>Rabbit in the morning sunshine</h3>
+                <p>Wildlife · Finalist, Oct 2024</p>
+            </a></li>
+        </ul>
+    </section>
+
+    <section class="sec has-backdrop" aria-labelledby="walls-title">
+        <div class="backdrop"><picture><source media="(max-width: 860px)" srcset="images/photography/daniel-selmeci-gold-above-the-frost-berlin-900.webp"><img src="images/photography/daniel-selmeci-gold-above-the-frost-berlin-large.webp" alt="" width="2000" height="1125" loading="lazy" decoding="async" draggable="false"></picture></div>
+        <div class="sec-head">
+            <h2 id="walls-title">On walls and in print</h2>
+        </div>
+        <div class="walls-grid">
+            <div class="glass">
+                <h3>Exhibition cities</h3>
+                <ul class="chips"><li>New York</li><li>Chicago</li><li>Philadelphia</li><li>Santa Cruz</li><li>London</li><li>Berlin</li><li>Athens</li><li>Barcelona</li><li>Lisbon</li><li>Budapest</li><li>Tbilisi</li><li>Aït Benhaddou</li><li>Johannesburg</li><li>Bangkok</li><li>Manila</li><li>Melbourne</li></ul>
+                <a class="link" href="about/#exhibitions">See every exhibition on the map</a>
+            </div>
+            <div class="glass">
+                <h3>Published and featured</h3>
+                <ul class="press-list">
+                    <li><a href="https://shop.shoottheframe.com/product/the-2024-2025-monthly-awards/" target="_blank" rel="noopener">The 2024–2025 Monthly Awards</a><span>Print anthology · Shoot The Frame</span></li>
+                    <li><a href="https://www.dodho.com/gurushots-minimalism-and-magnificent-animals/2/" target="_blank" rel="noopener">Minimalism and Magnificent Animals</a><span>Dodho Magazine · August 2026</span></li>
+                    <li><a href="https://121clicks.com/inspirations/gurushots-still-life-photo-challenge-winners-2/" target="_blank" rel="noopener">Still Life photo challenge results</a><span>121clicks · August 2026</span></li>
+                </ul>
+                <a class="link" href="press/">Press kit</a>
+            </div>
         </div>
     </section>
 
@@ -383,14 +369,6 @@
 
     <footer class="footer">
         <p>&copy; 2026 <a href="about/">Daniel Selmeci</a>. All rights reserved.</p>
-        <div class="links">
-            <a href="./">Home</a>
-            <a href="about/">About</a>
-            <a href="#work">Work</a>
-            <a href="photography/">Photography</a>
-            <a href="press/">Press</a>
-            <a href="#contact">Contact</a>
-        </div>
         <nav class="links legal-links" aria-label="Legal">
             <a href="privacy/">Privacy</a>
             <a href="cookies/">Cookies</a>
@@ -401,10 +379,7 @@
         <p class="legal-line">Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
     </footer>
 
-    <script src="main.js?v=20261227f" defer></script>
-    <script src="vendor/gsap.min.js" defer></script>
-    <script src="vendor/ScrollTrigger.min.js" defer></script>
-    <script src="globe.js?v=20261227f" defer></script>
-    <script src="motion.js?v=20261227f" defer></script>
+    <script src="main.js?v=20261228a" defer></script>
+    <script src="globe.js?v=20261228a" defer></script>
 </body>
 </html>
